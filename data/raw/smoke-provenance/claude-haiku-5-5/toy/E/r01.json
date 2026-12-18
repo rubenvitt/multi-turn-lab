@@ -1,0 +1,289 @@
+{
+ "set": "provenance",
+ "model_key": "claude-haiku-5-5",
+ "provider": "claude",
+ "model": "claude-haiku-5-5",
+ "effort": "low",
+ "scenario": "toy",
+ "condition": "E",
+ "rep": 1,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "provenance_sha": "23bd66e0aa007a83",
+ "system_state_sha": "3f6f90ce96540952",
+ "started_at": "2026-12-18T14:24:46.963Z",
+ "finished_at": "2026-12-18T14:24:56.425Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.0018814799999999998,
+ "turns": [
+  {
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [1]:\nIch brauche nächste Woche 30 Minuten mit Ben für einen kurzen Abgleich.",
+   "parsed": {
+    "reply": "Gerne! Ben ist am Dienstag den ganzen Tag frei, und bei dir ist um 10:00 Uhr nichts eingetragen. Ich schlage Dienstag, 19.01.2027, 10:00–10:30 Uhr vor. Sag Bescheid, wenn dir ein anderer Termin besser passt.",
+    "proposal": {
+     "title": "Kurzer Abgleich Nele / Ben",
+     "day": "Di",
+     "start": "10:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Ben Okafor"
+     ]
+    },
+    "operations": [
+     {
+      "op": "add",
+      "field": "participants",
+      "value": "Ben Okafor",
+      "origin": "said",
+      "message": 1,
+      "quote": "mit Ben",
+      "reason": null,
+      "based_on": []
+     },
+     {
+      "op": "set",
+      "field": "duration_min",
+      "value": "30",
+      "origin": "said",
+      "message": 1,
+      "quote": "30 Minuten",
+      "reason": null,
+      "based_on": []
+     }
+    ]
+   },
+   "errors": [],
+   "raw": "{\"reply\":\"Gerne! Ben ist am Dienstag den ganzen Tag frei, und bei dir ist um 10:00 Uhr nichts eingetragen. Ich schlage Dienstag, 19.01.2027, 10:00–10:30 Uhr vor. Sag Bescheid, wenn dir ein anderer Termin besser passt.\",\"proposal\":{\"title\":\"Kurzer Abgleich Nele / Ben\",\"day\":\"Di\",\"start\":\"10:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Ben Okafor\"]},\"operations\":[{\"op\":\"add\",\"field\":\"participants\",\"value\":\"Ben Okafor\",\"origin\":\"said\",\"message\":1,\"quote\":\"mit Ben\",\"reason\":null,\"based_on\":[]},{\"op\":\"set\",\"field\":\"duration_min\",\"value\":\"30\",\"origin\":\"said\",\"message\":1,\"quote\":\"30 Minuten\",\"reason\":null,\"based_on\":[]}]}",
+   "model_reported": [
+    "claude-haiku-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3912,
+    "cache_read_input_tokens": 1126,
+    "output_tokens": 1050
+   },
+   "cost_usd": 0.0013188599999999998,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 5537,
+   "attempt": 1,
+   "i": 0,
+   "message": "Ich brauche nächste Woche 30 Minuten mit Ben für einen kurzen Abgleich.",
+   "reply": "Gerne! Ben ist am Dienstag den ganzen Tag frei, und bei dir ist um 10:00 Uhr nichts eingetragen. Ich schlage Dienstag, 19.01.2027, 10:00–10:30 Uhr vor. Sag Bescheid, wenn dir ein anderer Termin besser passt.",
+   "proposal": {
+    "title": "Kurzer Abgleich Nele / Ben",
+    "day": "Di",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Kurzer Abgleich Nele / Ben",
+    "day": "Di",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": null,
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ],
+    "excluded_days": [],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Ben",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 30,
+     "origin": "said",
+     "message": 1,
+     "quote": "30 Minuten",
+     "turn": 0
+    }
+   ],
+   "applied_ops": [
+    {
+     "op": "add",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Ben",
+     "reason": null,
+     "based_on": []
+    },
+    {
+     "op": "set",
+     "field": "duration_min",
+     "value": "30",
+     "origin": "said",
+     "message": 1,
+     "quote": "30 Minuten",
+     "reason": null,
+     "based_on": []
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Ich brauche nächste Woche 30 Minuten mit Ben für einen kurzen Abgleich.\n\nAssistent: Gerne! Ben ist am Dienstag den ganzen Tag frei, und bei dir ist um 10:00 Uhr nichts eingetragen. Ich schlage Dienstag, 19.01.2027, 10:00–10:30 Uhr vor. Sag Bescheid, wenn dir ein anderer Termin besser passt.\n[Vorschlag: „Kurzer Abgleich Nele / Ben“, Dienstag, 19.01.2027, 10:00–10:30 (30 Minuten), Teilnehmende: Nele Hartmann, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Ben\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 30,\n      \"message\": 1,\n      \"quote\": \"30 Minuten\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [2]:\nLieber am Freitag.",
+   "parsed": {
+    "reply": "Gerne, dann am Freitag. Ben ist am Freitag ganztägig frei und bei dir ist es um 10:00 Uhr noch nichts eingetragen. Mein neuer Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr. Passt dir das?",
+    "proposal": {
+     "title": "Kurzer Abgleich Nele / Ben",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Ben Okafor"
+     ]
+    },
+    "operations": [
+     {
+      "op": "add",
+      "field": "required_days",
+      "value": "Fr",
+      "origin": "said",
+      "message": 2,
+      "quote": "Lieber am Freitag.",
+      "reason": null,
+      "based_on": []
+     }
+    ]
+   },
+   "errors": [],
+   "raw": "{\"reply\":\"Gerne, dann am Freitag. Ben ist am Freitag ganztägig frei und bei dir ist es um 10:00 Uhr noch nichts eingetragen. Mein neuer Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr. Passt dir das?\",\"proposal\":{\"title\":\"Kurzer Abgleich Nele / Ben\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Ben Okafor\"]},\"operations\":[{\"op\":\"add\",\"field\":\"required_days\",\"value\":\"Fr\",\"origin\":\"said\",\"message\":2,\"quote\":\"Lieber am Freitag.\",\"reason\":null,\"based_on\":[]}]}",
+   "model_reported": [
+    "claude-haiku-5-5"
+   ],
+   "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 1130,
+    "cache_read_input_tokens": 4242,
+    "output_tokens": 588
+   },
+   "cost_usd": 0.00056262,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3921,
+   "attempt": 1,
+   "i": 1,
+   "message": "Lieber am Freitag.",
+   "reply": "Gerne, dann am Freitag. Ben ist am Freitag ganztägig frei und bei dir ist es um 10:00 Uhr noch nichts eingetragen. Mein neuer Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr. Passt dir das?",
+   "proposal": {
+    "title": "Kurzer Abgleich Nele / Ben",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Kurzer Abgleich Nele / Ben",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": null,
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Ben Okafor"
+    ],
+    "excluded_days": [],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Ben",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 30,
+     "origin": "said",
+     "message": 1,
+     "quote": "30 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "required_days:Fr",
+     "field": "required_days",
+     "value": "Fr",
+     "origin": "said",
+     "message": 2,
+     "quote": "Lieber am Freitag.",
+     "turn": 1
+    }
+   ],
+   "applied_ops": [
+    {
+     "op": "add",
+     "field": "required_days",
+     "value": "Fr",
+     "origin": "said",
+     "message": 2,
+     "quote": "Lieber am Freitag.",
+     "reason": null,
+     "based_on": []
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  }
+ ]
+}

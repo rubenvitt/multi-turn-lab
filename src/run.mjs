@@ -3,6 +3,8 @@
 //   node src/run.mjs plan [--set main] calls the plan would make, against the budget
 //   node src/run.mjs run  [--set main] [--models a,b] [--reps n]   resumable
 //   node src/run.mjs smoke             technical test on the toy scenario, data/raw/smoke/
+//   node src/run.mjs freeze-state      freeze conditions D/E (site/core/provenance.mjs), prompts/v1/freeze-provenance.json
+//   node src/run.mjs smoke --set provenance   toy scenario in D/E, data/raw/smoke-provenance/
 // Every conversation lands in data/raw/<set>/<model>/<scenario>/<condition>/rNN.json as soon as it ends.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, appendFileSync } from 'node:fs';
@@ -11,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { SCENARIOS } from '../site/core/scenarios.mjs';
 import { SYSTEM_PROMPT, OUTPUT_SCHEMA, PROMPT_VERSION } from '../site/core/prompts.mjs';
 import { runConversation } from '../site/core/conversation.mjs';
+import { runStateConversation, SYSTEM_PROMPT_STATE } from '../site/core/provenance.mjs';
 import { PROVIDERS, RateLimitError } from './models.mjs';
 import { TOY } from './toy-scenario.mjs';
 
@@ -27,6 +30,19 @@ const arg = (name, fallback) => {
 // Everything that decides what a run means: prompt, scenarios, transcript format, grader.
 const CORE_FILES = ['calendar.mjs', 'scenarios.mjs', 'prompts.mjs', 'conversation.mjs', 'grade.mjs'];
 export const coreSha = () => sha(CORE_FILES.map((f) => readFileSync(join(ROOT, 'site', 'core', f), 'utf8')).join('\n'));
+
+// Conditions D/E live outside the v1 core and have their own freeze (tag prereg-v3).
+const STATE_CONDITIONS = new Set(['D', 'E']);
+export const stateSha = () => sha(readFileSync(join(ROOT, 'site', 'core', 'provenance.mjs'), 'utf8'));
+const conditionsFor = (set) => PARAMS.conditions_by_set?.[set] ?? [...PARAMS.conditions, ...(PARAMS.single ? ['single'] : [])];
+
+function checkFrozenState() {
+  const file = join(PROMPT_DIR, 'freeze-provenance.json');
+  const frozen = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  if (!frozen || frozen.provenance_sha !== stateSha() || frozen.system_state_sha !== sha(SYSTEM_PROMPT_STATE)) {
+    throw new Error(`site/core/provenance.mjs differs from the frozen state in ${file}.`);
+  }
+}
 
 function checkFrozen() {
   const file = join(PROMPT_DIR, 'freeze.json');
@@ -48,15 +64,15 @@ function shuffled(list, seed) {
   return out;
 }
 
-export function jobs({ set, models, reps, scenarios }) {
+export function jobs({ set, models, reps, scenarios, conditions = conditionsFor(set), dir = set }) {
   const out = [];
   for (let rep = 1; rep <= reps; rep++) {
     const block = [];
     for (const m of models) {
       if (rep > (m.reps ?? reps)) continue; // a model may have fewer planned reps (params.json)
       for (const sc of scenarios) {
-        for (const condition of [...PARAMS.conditions, ...(PARAMS.single ? ['single'] : [])]) {
-          const file = join(ROOT, 'data', 'raw', set, m.key, sc.id, condition, `r${String(rep).padStart(2, '0')}.json`);
+        for (const condition of conditions) {
+          const file = join(ROOT, 'data', 'raw', dir, m.key, sc.id, condition, `r${String(rep).padStart(2, '0')}.json`);
           block.push({ set, model: m, scenario: sc, condition, rep, file, calls: condition === 'single' ? 1 : sc.turns.length });
         }
       }
@@ -92,7 +108,8 @@ async function execute(job, log) {
   const turns = [];
   let error = null;
   try {
-    await runConversation({ scenario: job.scenario, condition: job.condition === 'single' ? 'A' : job.condition, single: job.condition === 'single', call: withRetry(job.model, log), onTurn: (t) => turns.push(t) });
+    if (STATE_CONDITIONS.has(job.condition)) await runStateConversation({ scenario: job.scenario, condition: job.condition, call: withRetry(job.model, log), onTurn: (t) => turns.push(t) });
+    else await runConversation({ scenario: job.scenario, condition: job.condition === 'single' ? 'A' : job.condition, single: job.condition === 'single', call: withRetry(job.model, log), onTurn: (t) => turns.push(t) });
   } catch (e) {
     if (e instanceof RateLimitError) throw e;
     error = String(e.message).slice(0, 1000);
@@ -100,6 +117,7 @@ async function execute(job, log) {
   writeAtomic(job.file, {
     set: job.set, model_key: job.model.key, provider: job.model.provider, model: job.model.model, effort: job.model.effort,
     scenario: job.scenario.id, condition: job.condition, rep: job.rep, prompt_version: PROMPT_VERSION, system_sha: sha(SYSTEM_PROMPT), core_sha: coreSha(),
+    ...(STATE_CONDITIONS.has(job.condition) ? { provenance_sha: stateSha(), system_state_sha: sha(SYSTEM_PROMPT_STATE) } : {}),
     started_at: started, finished_at: new Date().toISOString(), aborted: Boolean(error), error,
     cost_usd: turns.reduce((s, t) => s + (t.cost_usd ?? 0), 0),
     turns,
@@ -107,8 +125,8 @@ async function execute(job, log) {
   if (error) throw new Error(`aborted: ${error}`);
 }
 
-async function runJobs(list, { budget, set }) {
-  const logFile = join(ROOT, 'data', 'raw', set, 'run-log.jsonl');
+async function runJobs(list, { budget, dir }) {
+  const logFile = join(ROOT, 'data', 'raw', dir, 'run-log.jsonl');
   mkdirSync(dirname(logFile), { recursive: true });
   const log = (o) => appendFileSync(logFile, `${JSON.stringify({ at: new Date().toISOString(), ...o })}\n`);
   const todo = list.filter((j) => !existsSync(j.file));
@@ -149,14 +167,22 @@ async function main() {
     console.log(`frozen ${PROMPT_VERSION}, system ${sha(SYSTEM_PROMPT)}, core ${coreSha()}`);
     return 0;
   }
+  if (cmd === 'freeze-state') {
+    writeFileSync(join(PROMPT_DIR, 'system-state.txt'), SYSTEM_PROMPT_STATE);
+    writeFileSync(join(PROMPT_DIR, 'freeze-provenance.json'), `${JSON.stringify({ frozen_at: new Date().toISOString(), provenance_sha: stateSha(), system_state_sha: sha(SYSTEM_PROMPT_STATE), core_sha: coreSha() }, null, 2)}\n`);
+    console.log(`frozen D/E, provenance ${stateSha()}, system ${sha(SYSTEM_PROMPT_STATE)}`);
+    return 0;
+  }
   checkFrozen();
   const set = arg('set', cmd === 'smoke' ? 'smoke' : 'main');
+  const dir = cmd === 'smoke' && set !== 'smoke' ? `smoke-${set}` : set;
+  if (conditionsFor(set).some((c) => STATE_CONDITIONS.has(c))) checkFrozenState();
   const wanted = arg('models', null)?.split(',');
   // Extra sets (e.g. `small`) bring their own model list; everything else uses the main models.
   const models = (PARAMS.sets?.[set] ?? PARAMS.models).filter((m) => !wanted || wanted.includes(m.key));
   const scenarios = cmd === 'smoke' ? [TOY] : SCENARIOS;
   const reps = Number(arg('reps', cmd === 'smoke' ? 1 : PARAMS.reps));
-  const list = jobs({ set, models, reps, scenarios });
+  const list = jobs({ set, models, reps, scenarios, dir });
   if (cmd === 'plan') {
     const calls = list.reduce((s, j) => s + j.calls, 0);
     const open = list.filter((j) => !existsSync(j.file)).reduce((s, j) => s + j.calls, 0);
@@ -164,7 +190,7 @@ async function main() {
     for (const m of models) console.log(`  ${m.key}: ${list.filter((j) => j.model === m).reduce((s, j) => s + j.calls, 0)} calls`);
     return 0;
   }
-  if (cmd === 'run' || cmd === 'smoke') return runJobs(list, { budget: PARAMS.budget, set });
+  if (cmd === 'run' || cmd === 'smoke') return runJobs(list, { budget: PARAMS.budget, dir });
   console.error('usage: node src/run.mjs freeze|plan|run|smoke');
   return 1;
 }

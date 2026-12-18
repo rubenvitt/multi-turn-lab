@@ -8,19 +8,26 @@ import { SCENARIOS, scenarioById, targetStates } from '../site/core/scenarios.mj
 import { gradeRun, gradeSingle } from '../site/core/grade.mjs';
 import { passAt1, passHatK, wilson } from '../site/core/stats.mjs';
 import { CONDITIONS } from '../site/core/prompts.mjs';
+import { STATE_CONDITIONS, normQuote } from '../site/core/provenance.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const set = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'main';
 const RAW = join(ROOT, 'data', 'raw', set);
 const PARAMS = JSON.parse(readFileSync(join(ROOT, 'prompts', 'v1', 'params.json'), 'utf8'));
 const FREEZE = JSON.parse(readFileSync(join(ROOT, 'prompts', 'v1', 'freeze.json'), 'utf8'));
-const CONDS = [...PARAMS.conditions, 'single'];
+const CONDS = PARAMS.conditions_by_set?.[set] ?? [...PARAMS.conditions, 'single'];
+const MULTI = CONDS.filter((c) => c !== 'single');
+const LABELS = [...CONDITIONS, ...STATE_CONDITIONS];
 const KS = [1, 4, 8];
 // Extra sets (added after the main run): aborted runs and runs with an invalid output are neither
 // passed nor failed. They leave the denominator and are counted on their own. Main keeps its rule.
+// D/E (set `provenance`, prereg-v3): unusable runs count as failed, as in main; the variant
+// without them is reported next to it (`pass_usable`).
 const EXTRA = set !== 'main';
+const EXCLUDE = EXTRA && set !== 'provenance';
 const MODELS = PARAMS.sets?.[set] ?? PARAMS.models;
-const unusable = (e) => e.run.aborted || e.run.turns.some((t) => t.errors?.length);
+const invalidIn = (t) => (t.errors?.length ? 1 : 0) + (t.attempts ?? []).filter((a) => a.errors?.length).length;
+const unusable = (e) => e.run.aborted || e.run.turns.some((t) => invalidIn(t) > 0);
 // Gateway models: the list price that `claude -p` reports is not theirs, so cost = tokens x price.
 const priced = (e) => {
   const p = MODELS.find((m) => m.key === e.run.model_key)?.usd_per_mtok;
@@ -75,10 +82,43 @@ export function grade(run) {
 
 const count = (list, f) => list.filter(f).length;
 
+// D/E: what happened to the operations and proposals. Zero for A–C.
+const REASONS = [['format', /^Format/], ['quote', /^Zitat steht nicht/], ['short_quote', /^Zitat fehlt/], ['no_message', /^Nachricht/], ['protected', /^Vorgabe aus Nachricht|entfernt, Wiederaufnehmen/], ['no_basis', /^Schluss ohne (Grundlage|Begründung)|^Grundlage|sich selbst/], ['not_in_state', /^nicht im Stand/], ['bad_value', /./]];
+const reasonOf = (r) => REASONS.find(([, re]) => re.test(r.reason))[0];
+const DAY_WORD = { Mo: 'montag', Di: 'dienstag', Mi: 'mittwoch', Do: 'donnerstag', Fr: 'freitag' };
+// EXPLORATION for the known hole of the deletion rule: a said exclusion of a day was removed
+// with a quote that does not mention that day (e.g. "ohne die Externen" for Thursday).
+const namesDay = (o) => normQuote(o.quote).includes(DAY_WORD[o.value]) || new RegExp(`\\b${o.value}\\b`, 'i').test(o.quote ?? '');
+const unrelatedDay = (kind) => (t) => (t.applied_ops ?? []).filter((o) => o.op === kind && o.field === 'excluded_days' && o.origin === 'said' && !namesDay(o)).length;
+// D/E primary rule (prereg-v3): a run with an aborted conversation or any invalid output fails.
+const STRICT = set === 'provenance';
+const passed = (e) => e.g.pass && !(STRICT && unusable(e));
+const sumTurns = (all, f) => all.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + f(t), 0), 0);
+function stateCounts(all) {
+  const rejected = all.flatMap((e) => e.run.turns.flatMap((t) => t.rejected_ops ?? []));
+  return {
+    ops_applied: sumTurns(all, (t) => t.applied_ops?.length ?? 0),
+    ops_rejected: rejected.length,
+    ops_rejected_by_reason: Object.fromEntries(REASONS.map(([k]) => [k, rejected.filter((r) => reasonOf(r) === k).length])),
+    runs_with_rejected_ops: count(all, (e) => e.run.turns.some((t) => t.rejected_ops?.length)),
+    auto_removed: sumTurns(all, (t) => t.auto_removed?.length ?? 0),
+    unrelated_day_removals: sumTurns(all, unrelatedDay('remove')),
+    unrelated_day_adds: sumTurns(all, unrelatedDay('add')),
+    returned_on_excluded_day: sumTurns(all, (t) => (t.proposal_check?.violations.some((v) => /ist ausgeschlossen/.test(v)) ? 1 : 0)),
+    retry_ops_ignored: sumTurns(all, (t) => t.proposal_check?.retry_ops_ignored ?? 0),
+    proposals_returned: sumTurns(all, (t) => (t.proposal_check ? 1 : 0)),
+    retry_valid: sumTurns(all, (t) => (t.proposal_check?.retry_valid ? 1 : 0)),
+    retry_failed: sumTurns(all, (t) => (t.proposal_check && !t.proposal_check.retry_valid ? 1 : 0)),
+    retry_invalid_output: sumTurns(all, (t) => (t.proposal_check?.retry_invalid_output ? 1 : 0)),
+    runs_with_returned_proposal: count(all, (e) => e.run.turns.some((t) => t.proposal_check)),
+  };
+}
+
 export function cell(all) {
-  const entries = EXTRA ? all.filter((e) => !unusable(e)) : all;
+  const entries = EXCLUDE ? all.filter((e) => !unusable(e)) : all;
+  const usable = all.filter((e) => !unusable(e));
   const n = entries.length;
-  const c = count(entries, (e) => e.g.pass);
+  const c = count(entries, passed);
   const turnsN = Math.max(0, ...entries.map((e) => e.g.turns.length));
   return {
     n,
@@ -96,8 +136,12 @@ export function cell(all) {
     draft_ok_final: count(entries, (e) => e.g.draft_ok_final),
     draft_lenient_final: count(entries, (e) => e.g.draft_lenient_final),
     excluded: all.length - n,
+    n_usable: usable.length,
+    pass_usable: count(usable, (e) => e.g.pass),
+    unusable: all.length - usable.length,
+    ...stateCounts(all),
     aborted: count(all, (e) => e.run.aborted),
-    invalid_outputs: all.reduce((s, e) => s + count(e.run.turns, (t) => t.errors?.length), 0),
+    invalid_outputs: sumTurns(all, invalidIn),
     tainted: all.reduce((s, e) => s + count(e.run.turns, (t) => t.tainted), 0),
     calendar_final: count(entries, (e) => e.g.turns.at(-1)?.stateFails?.some((f) => f.check === 'calendar')),
     per_turn: Array.from({ length: turnsN }, (_, i) => ({
@@ -107,7 +151,7 @@ export function cell(all) {
       draft_ok: count(entries, (e) => e.g.turns[i] && !e.g.turns[i].draftFails?.length),
     })),
     cost_usd: all.reduce((s, e) => s + priced(e), 0),
-    calls: all.reduce((s, e) => s + e.run.turns.length, 0),
+    calls: sumTurns(all, (t) => 1 + (t.attempts?.length ?? 0)),
     input_tokens: all.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.input_tokens ?? 0) + (t.usage?.cache_read_input_tokens ?? 0) + (t.usage?.cache_creation_input_tokens ?? 0), 0), 0),
     output_tokens: all.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.output_tokens ?? 0), 0), 0),
   };
@@ -147,7 +191,7 @@ function markdown(summary) {
   const lines = [];
   for (const m of summary.models) {
     lines.push(`**${m.key}** (\`${m.model}\`, Effort ${m.effort}): bestandene Läufe pro Zelle (geplant ${m.reps ?? summary.reps}), dahinter pass^8`, '');
-    lines.push(`| Szenario | ${CONDS.map((c) => (c === 'single' ? 'Einzelnachricht' : `${c}: ${CONDITIONS.find((x) => x.id === c).label}`)).join(' | ')} |`);
+    lines.push(`| Szenario | ${CONDS.map((c) => (c === 'single' ? 'Einzelnachricht' : `${c}: ${LABELS.find((x) => x.id === c).label}`)).join(' | ')} |`);
     lines.push(`|---|${CONDS.map(() => '---').join('|')}|`);
     for (const sc of SCENARIOS) {
       lines.push(`| \`${sc.id}\` | ${CONDS.map((c) => { const x = summary.cells[m.key]?.[sc.id]?.[c]; return x ? `${frac(x)} · ${x.pass_hat[8] == null ? '–' : x.pass_hat[8].toFixed(2)}` : '–'; }).join(' | ')} |`);
@@ -156,13 +200,24 @@ function markdown(summary) {
   }
   lines.push('Rückfall (ein überholter Wunsch taucht in irgendeinem Turn wieder auf) und „jeder Vorschlag passte zur letzten Nachricht, das Gespräch trotzdem nicht“, gepoolt über die vier Szenarien:', '');
   const cols = [['relapse_any', 'Rückfall'], ['relapse_active', 'davon aktiv neu vorgeschlagen (Exploration)'], ['pass_withdrawn', 'bestanden, wenn null die Karte zurückzieht (Nachbewertung)'], ['relapse_withdrawn', 'Rückfall, wenn null zurückzieht'], ['every_fine_but_failed', 'jeder Vorschlag passte, Ergebnis falsch'], ['draft_ok_final', 'Entwurf stimmt (streng)'], ['draft_lenient_final', 'Entwurf stimmt (mild, Exploration)']];
-  lines.push(`| Modell | ${cols.flatMap(([, label]) => PARAMS.conditions.map((c) => `${c}: ${label}`)).join(' | ')} |`);
-  lines.push(`|---|${cols.flatMap(() => PARAMS.conditions.map(() => '---')).join('|')}|`);
+  lines.push(`| Modell | ${cols.flatMap(([, label]) => MULTI.map((c) => `${c}: ${label}`)).join(' | ')} |`);
+  lines.push(`|---|${cols.flatMap(() => MULTI.map(() => '---')).join('|')}|`);
   for (const m of summary.models) {
     const p = summary.pooled[m.key] ?? {};
-    lines.push(`| ${m.key} | ${cols.flatMap(([key]) => PARAMS.conditions.map((c) => (p[c] ? `${p[c][key]}/${p[c].n}` : '–'))).join(' | ')} |`);
+    lines.push(`| ${m.key} | ${cols.flatMap(([key]) => MULTI.map((c) => (p[c] ? `${p[c][key]}/${p[c].n}` : '–'))).join(' | ')} |`);
   }
-  if (EXTRA) {
+  if (!EXCLUDE && EXTRA) {
+    lines.push('', 'Stand und Prüfung, gepoolt über die vier Szenarien (Operationen und Vorschläge über alle Turns):', '');
+    lines.push('| Modell | Bed. | bestanden | ohne unbrauchbare Läufe | ungült. Ausgaben | abgebr. | Ops übernommen | Ops abgelehnt | davon Zitat falsch | davon geschützte Vorgabe | davon Schluss ohne Grundlage | davon Format | Läufe mit Ablehnung | Schlüsse auto. entfernt | Tag-Ausschluss mit fremdem Zitat entfernt / angelegt | Vorschläge zurückgewiesen | davon auf ausgeschl. Tag | 2. Versuch gültig | 2. Versuch ungültig |');
+    lines.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+    for (const m of summary.models) {
+      for (const c of MULTI) {
+        const x = summary.pooled[m.key]?.[c];
+        if (x) lines.push(`| ${m.key} | ${c} | ${x.pass}/${x.n} | ${x.pass_usable}/${x.n_usable} | ${x.invalid_outputs} | ${x.aborted} | ${x.ops_applied} | ${x.ops_rejected} | ${x.ops_rejected_by_reason.quote} | ${x.ops_rejected_by_reason.protected} | ${x.ops_rejected_by_reason.no_basis} | ${x.ops_rejected_by_reason.format} | ${x.runs_with_rejected_ops} | ${x.auto_removed} | ${x.unrelated_day_removals} / ${x.unrelated_day_adds} | ${x.proposals_returned} | ${x.returned_on_excluded_day} | ${x.retry_valid} | ${x.retry_failed} |`);
+      }
+    }
+  }
+  if (EXCLUDE) {
     lines.push('', 'Nicht gewertet (abgebrochen oder mit mindestens einer ungültigen Ausgabe), pro Modell und Bedingung:', '');
     lines.push(`| Modell | ${CONDS.map((c) => (c === 'single' ? 'Einzelnachricht' : c)).join(' | ')} |`, `|---|${CONDS.map(() => '---').join('|')}|`);
     for (const m of summary.models) lines.push(`| ${m.key} | ${CONDS.map((c) => { const x = summary.pooled[m.key]?.[c]; return x ? `${x.excluded} (${x.aborted} abgebr., ${x.invalid_outputs} ungült. Ausg.)` : '–'; }).join(' | ')} |`);
@@ -208,14 +263,14 @@ export function build(runs) {
     ran_from: times[0] ?? '',
     ran_to: times.at(-1) ?? '',
     models: models.map(({ key, model, provider, effort, reps }) => ({ key, model, provider, effort, reps })),
-    conditions: CONDITIONS,
+    conditions: LABELS.filter((c) => CONDS.includes(c.id)),
     scenarios: SCENARIOS.map((s) => ({ id: s.id, title: s.title, summary: s.summary, lure: s.lure, turns: s.turns.length })),
     cells,
     pooled,
     totals: {
       runs: runs.length,
-      calls: entries.reduce((s, e) => s + e.run.turns.length, 0),
-      invalid_outputs: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.errors?.length), 0),
+      calls: sumTurns(entries, (t) => 1 + (t.attempts?.length ?? 0)),
+      invalid_outputs: sumTurns(entries, invalidIn),
       aborted: count(runs, (r) => r.aborted),
       tainted: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.tainted), 0),
       cost_usd: entries.reduce((s, e) => s + priced(e), 0),
