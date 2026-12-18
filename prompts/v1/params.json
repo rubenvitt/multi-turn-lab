@@ -10,5 +10,14 @@
   "single": true,
   "reps": 20,
   "budget": 6000,
-  "concurrency": { "claude": 6, "codex": 4 }
+  "concurrency": { "claude": 6, "codex": 4, "claude-gateway": 6 },
+  "sets": {
+    "small": [
+      { "key": "eu.qwen3.8-flash-next", "provider": "claude-gateway", "model": "eu.qwen3.8-flash-next", "effort": "low", "usd_per_mtok": { "input": 0.20, "output": 0.50 } },
+      { "key": "eu.glm-53-flash", "provider": "claude-gateway", "model": "eu.glm-53-flash", "effort": "low", "usd_per_mtok": { "input": 0.20, "output": 0.50 } },
+      { "key": "eu.minimax-m3.1-flash", "provider": "claude-gateway", "model": "eu.minimax-m3.1-flash", "effort": "low", "usd_per_mtok": { "input": 0.30, "output": 1.20 } },
+      { "key": "eu.mistral-large-4", "provider": "claude-gateway", "model": "eu.mistral-large-4", "effort": "low", "usd_per_mtok": { "input": 0.68, "output": 2.09 } },
+      { "key": "world.amazon-ergo-1.0", "provider": "claude-gateway", "model": "world.amazon-ergo-1.0", "effort": "low", "reps": 10, "usd_per_mtok": { "input": 1.00, "output": 3.00 } }
+    ]
+  }
 }

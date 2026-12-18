@@ -135,6 +135,33 @@
           <h3>Weitere Kennzahlen, über alle vier Gespräche</h3>
         </div>
         <div id="secondary" class="table-wrap"></div>
+
+        <div class="section-head prose" id="small-models">
+          <h3>Zusatzlauf: kleinere Modelle</h3>
+          <p>
+            Nachträglich ergänzt, nach Sicht der Ergebnisse oben: dieselben Gespräche, Prompts und Bewertung, fünf kleinere Modelle über ein EU-Gateway mit Anthropic-kompatibler API. Abgebrochene Läufe zählen hier nicht mit (einer, bei Qwen mit A). Die Zahlen gehören nicht zur vorab geplanten Messung.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Bestandene Läufe, über alle vier Gespräche</caption>
+            <thead>
+              <tr><th scope="col">Modell</th><th scope="col">A: Voller Verlauf</th><th scope="col">B: Entwurf + letzte Nachricht</th><th scope="col">C: Verlauf + Entwurf</th><th scope="col">Einzelnachricht</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Mistral Large 4</th><td>75/80</td><td>62/80</td><td>69/80</td><td>80/80</td></tr>
+              <tr><th scope="row">GLM 5.3 Flash</th><td>73/80</td><td>62/80</td><td>71/80</td><td>73/80</td></tr>
+              <tr><th scope="row">Qwen 3.8 Flash Next</th><td>46/79</td><td>43/80</td><td>54/80</td><td>33/80</td></tr>
+              <tr><th scope="row">MiniMax M3.1 Flash</th><td>44/80</td><td>35/80</td><td>45/80</td><td>36/80</td></tr>
+              <tr><th scope="row">Amazon Ergo 1.0 (10 statt 20 Läufe)</th><td>40/40</td><td>40/40</td><td>40/40</td><td>40/40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-head prose" style="margin-top: 1.25rem">
+          <p>
+            Hier kommt das Fehlerbild vor: Mistral Large 4 löst alles als Einzelnachricht, mit vollem Verlauf landet der finale Vorschlag in 5 von 80 Läufen wieder auf Donnerstag, jedes Mal nach „Erst mal nur intern, ohne die Externen“. Qwen und MiniMax scheitern schon an der Einzelnachricht oft, meist an belegten Personen. Einordnung und ein Transkript im <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md#zusatzlauf-kleinere-modelle">Befund</a>.
+          </p>
+        </div>
       </section>
 
       <section class="week-section" id="week" aria-labelledby="week-title">

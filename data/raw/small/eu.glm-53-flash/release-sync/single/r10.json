@@ -1,0 +1,124 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "single",
+ "rep": 10,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:55:14.552Z",
+ "finished_at": "2026-12-18T12:55:21.145Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.02343,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Do"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Nur Release-Team, ohne die Externen von Kestrel",
+      "Aylin Demir ist Mo–Mi im Urlaub, daher Freitag"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Hallo Nele! Für die Release-Abstimmung (30 Minuten, nur das Release-Team) schlage ich Freitag, 22.01.2027, 10:00–10:30 Uhr vor. Da Aylin Mo–Mi im Urlaub ist und Donnerstag für dich ausscheidet, ist das der beste freie Slot – alle vier sind da verfügbar. Soll ich den Vorschlag so festhalten?"
+   },
+   "errors": [],
+   "reply": "Hallo Nele! Für die Release-Abstimmung (30 Minuten, nur das Release-Team) schlage ich Freitag, 22.01.2027, 10:00–10:30 Uhr vor. Da Aylin Mo–Mi im Urlaub ist und Donnerstag für dich ausscheidet, ist das der beste freie Slot – alle vier sind da verfügbar. Soll ich den Vorschlag so festhalten?",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Do"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Nur Release-Team, ohne die Externen von Kestrel",
+     "Aylin Demir ist Mo–Mi im Urlaub, daher Freitag"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Do\"],\"latest_end\":\"17:00\",\"notes\":[\"Nur Release-Team, ohne die Externen von Kestrel\",\"Aylin Demir ist Mo–Mi im Urlaub, daher Freitag\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Hallo Nele! Für die Release-Abstimmung (30 Minuten, nur das Release-Team) schlage ich Freitag, 22.01.2027, 10:00–10:30 Uhr vor. Da Aylin Mo–Mi im Urlaub ist und Donnerstag für dich ausscheidet, ist das der beste freie Slot – alle vier sind da verfügbar. Soll ich den Vorschlag so festhalten?\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2716,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 394
+   },
+   "cost_usd": 0.02343,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6592,
+   "attempt": 1
+  }
+ ]
+}

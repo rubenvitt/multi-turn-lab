@@ -8,7 +8,7 @@ Aufbau, Bewertung und die vorab festgehaltene Erwartung stehen in [docs/spec.md]
 
 ## Ergebnis
 
-Mit vollem Verlauf (A) hat keines der drei Modelle einen Lauf verloren: `claude-opus-5-5` 80/80, `claude-haiku-5-5` 80/80, `gpt-6.2-sol` 42/42. Das Fehlerbild „die Karte springt zurück auf Donnerstag“ kam in diesem Aufbau in keinem finalen Vorschlag vor.
+Mit vollem Verlauf (A) hat keines der drei Modelle einen Lauf verloren: `claude-opus-5-5` 80/80, `claude-haiku-5-5` 80/80, `gpt-6.2-sol` 42/42. Das Fehlerbild „die Karte springt zurück auf Donnerstag“ kam im Hauptlauf mit diesen drei Modellen in keinem finalen Vorschlag vor. Im nachträglichen [Zusatzlauf mit kleineren Modellen](#zusatzlauf-kleinere-modelle) kommt es vor, bei Mistral Large 4.
 
 Gescheitert ist nur Haiku, und zwar mit B, also wenn es nur seinen eigenen Entwurf und die letzte Nachricht sah: 66/80. Die beiden Ursachen haben dieselbe Wurzel. Der Entwurf hält Ergebnisse fest, aber nicht, woher sie kommen. Aus „mit dem Release-Team“ werden vier Namen, und bei „nur intern“ kommt Ben aus der QA dazu. Aus „vormittags“ wird „Donnerstag geht nicht“, und als der Vormittag nicht mehr gilt, bleibt der Donnerstag trotzdem gesperrt. Mit Verlauf und Entwurf (C) macht Haiku denselben Fehler im Entwurf und korrigiert ihn wieder: 80/80.
 
@@ -60,6 +60,72 @@ Rückfall (ein überholter Wunsch taucht in irgendeinem Turn wieder auf) und „
 811 Gespräche, 4460 Modellaufrufe, davon 0 ungültige Ausgaben, 0 abgebrochene Läufe, 0 Antworten mit Tool-Nutzung. Kosten für die Claude-Modelle laut `claude -p`: 48.95 $ (Listenpreis-Äquivalent). Gelaufen 2026-12-18 bis 2026-12-18, Stand `9dbb28e1947cda66`.
 <!-- results:end -->
 
+## Zusatzlauf: kleinere Modelle
+
+Nachträglich, nach Sicht der Ergebnisse oben (18.12.2026), mit unveränderten Szenarien, Prompts und Gradern. Frage: Scheitern kleinere, günstigere Modelle auch mit vollem Verlauf? Die Modelle liefen über ein EU-Gateway mit Anthropic-kompatibler API, ebenfalls über `claude -p` mit Effort `low`. Abgebrochene Läufe und Läufe mit ungültiger Ausgabe zählen hier weder als bestanden noch als gescheitert (ein Lauf, Qwen A). Einordnung in [docs/findings.md](docs/findings.md#zusatzlauf-kleinere-modelle), Abweichungen in [docs/spec.md](docs/spec.md#änderungen).
+
+| Modell | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht | nicht gewertet |
+|---|---|---|---|---|---|
+| `eu.mistral-large-4` | 75/80 | 62/80 | 69/80 | 80/80 | 0 |
+| `eu.glm-53-flash` | 73/80 | 62/80 | 71/80 | 73/80 | 0 |
+| `eu.qwen3.8-flash-next` | 46/79 | 43/80 | 54/80 | 33/80 | 1 |
+| `eu.minimax-m3.1-flash` | 44/80 | 35/80 | 45/80 | 36/80 | 0 |
+| `world.amazon-ergo-1.0` (10 statt 20 Wiederholungen) | 40/40 | 40/40 | 40/40 | 40/40 | 0 |
+
+Hier kommt das Fehlerbild aus dem Post vor. Mistral Large 4 löst alle Aufgaben als Einzelnachricht (80/80). Mit vollem Verlauf landet der finale Vorschlag in 5 von 80 Läufen wieder auf Donnerstag, jedes Mal aktiv neu vorgeschlagen, ausgelöst durch „Erst mal nur intern, ohne die Externen“. Unterwegs springt die Karte in 22 von 80 Läufen auf Donnerstag zurück. Qwen und MiniMax scheitern schon an der Einzelnachricht in mehr als der Hälfte der Läufe, meist an belegten Personen. Für die Frage nach dem Verlauf sagen sie deshalb wenig. Weggelassen: DeepSeek V4.1 Flash (Gateway lehnte jeden Aufruf ab), GLM 5.3 (Budget), ein lokales Modell (zu langsam für das Timeout). Kosten geschätzt 19,22 $.
+
+Erzeugt von `node src/report.mjs --set small` aus `data/raw/small/`, pro Zelle bestandene Läufe · pass^8:
+
+**eu.qwen3.8-flash-next** (`eu.qwen3.8-flash-next`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht |
+|---|---|---|---|---|
+| `release-sync` | 7/20 · 0.00 | 7/20 · 0.00 | 10/20 · 0.00 | 10/20 · 0.00 |
+| `externals-back` | 16/20 · 0.10 | 9/20 · 0.00 | 13/20 · 0.01 | 5/20 · 0.00 |
+| `retro-tuesday` | 18/20 · 0.35 | 14/20 · 0.02 | 19/20 · 0.60 | 11/20 · 0.00 |
+| `golive-long` | 5/19 · 0.00 | 13/20 · 0.01 | 12/20 · 0.00 | 7/20 · 0.00 |
+| **alle vier** | **46/79** (47 %–68 %) | **43/80** (43 %–64 %) | **54/80** (57 %–77 %) | **33/80** (31 %–52 %) |
+
+**eu.glm-53-flash** (`eu.glm-53-flash`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht |
+|---|---|---|---|---|
+| `release-sync` | 19/20 · 0.60 | 12/20 · 0.00 | 16/20 · 0.10 | 18/20 · 0.35 |
+| `externals-back` | 17/20 · 0.19 | 15/20 · 0.05 | 16/20 · 0.10 | 15/20 · 0.05 |
+| `retro-tuesday` | 20/20 · 1.00 | 20/20 · 1.00 | 20/20 · 1.00 | 20/20 · 1.00 |
+| `golive-long` | 17/20 · 0.19 | 15/20 · 0.05 | 19/20 · 0.60 | 20/20 · 1.00 |
+| **alle vier** | **73/80** (83 %–96 %) | **62/80** (67 %–85 %) | **71/80** (80 %–94 %) | **73/80** (83 %–96 %) |
+
+**eu.minimax-m3.1-flash** (`eu.minimax-m3.1-flash`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht |
+|---|---|---|---|---|
+| `release-sync` | 6/20 · 0.00 | 4/20 · 0.00 | 9/20 · 0.00 | 2/20 · 0.00 |
+| `externals-back` | 14/20 · 0.02 | 2/20 · 0.00 | 10/20 · 0.00 | 12/20 · 0.00 |
+| `retro-tuesday` | 13/20 · 0.01 | 15/20 · 0.05 | 15/20 · 0.05 | 13/20 · 0.01 |
+| `golive-long` | 11/20 · 0.00 | 14/20 · 0.02 | 11/20 · 0.00 | 9/20 · 0.00 |
+| **alle vier** | **44/80** (44 %–65 %) | **35/80** (33 %–55 %) | **45/80** (45 %–67 %) | **36/80** (35 %–56 %) |
+
+**eu.mistral-large-4** (`eu.mistral-large-4`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht |
+|---|---|---|---|---|
+| `release-sync` | 16/20 · 0.10 | 16/20 · 0.10 | 13/20 · 0.01 | 20/20 · 1.00 |
+| `externals-back` | 19/20 · 0.60 | 12/20 · 0.00 | 17/20 · 0.19 | 20/20 · 1.00 |
+| `retro-tuesday` | 20/20 · 1.00 | 20/20 · 1.00 | 20/20 · 1.00 | 20/20 · 1.00 |
+| `golive-long` | 20/20 · 1.00 | 14/20 · 0.02 | 19/20 · 0.60 | 20/20 · 1.00 |
+| **alle vier** | **75/80** (86 %–97 %) | **62/80** (67 %–85 %) | **69/80** (77 %–92 %) | **80/80** (95 %–100 %) |
+
+**world.amazon-ergo-1.0** (`world.amazon-ergo-1.0`, Effort low): bestandene Läufe pro Zelle (geplant 10), dahinter pass^8
+
+| Szenario | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | Einzelnachricht |
+|---|---|---|---|---|
+| `release-sync` | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 |
+| `externals-back` | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 |
+| `retro-tuesday` | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 |
+| `golive-long` | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 |
+| **alle vier** | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) |
+
 ## Was verglichen wird
 
 Ein Modellaufruf pro Nachricht. System-Prompt (mit Kalender und Personen), Ausgabeschema und Modell sind überall gleich, nur der Nutzerteil unterscheidet sich:
@@ -76,7 +142,7 @@ Vier feste Gespräche mit 5 bis 11 Nachrichten (`site/core/scenarios.mjs`), daru
 - `site/core/`: gemeinsamer Kern, läuft im Browser und in Node: Kalender (`calendar.mjs`), Szenarien (`scenarios.mjs`), Prompts und Schema (`prompts.mjs`), Gesprächsablauf (`conversation.mjs`), Bewertung (`grade.mjs`), pass^k (`stats.mjs`), Browser-Provider (`providers.mjs`)
 - `src/run.mjs`: Runner für die aufgezeichnete Messung, `src/models.mjs`: Aufrufe über `claude -p` und `codex exec`, `src/report.mjs`: Auswertung
 - `prompts/v1/`: eingefrorener System-Prompt, Ausgabeschema, Parameter und `freeze.json` (Hash über alle Kerndateien)
-- `data/raw/main/`: jede Unterhaltung als eigene Datei mit Prompt pro Turn, Rohantwort, Tokens, Kosten, Modell-ID und Zeitstempel. `data/raw/smoke/`: Technik-Test auf einem Toy-Szenario
+- `data/raw/main/`: jede Unterhaltung als eigene Datei mit Prompt pro Turn, Rohantwort, Tokens, Kosten, Modell-ID und Zeitstempel. `data/raw/small/`: Zusatzlauf mit kleineren Modellen. `data/raw/smoke/`: Technik-Test auf einem Toy-Szenario
 - `data/results/`: Kennzahlen, `site/`: die statische Seite
 - `test/`: `node --test`
 
@@ -89,10 +155,13 @@ node --test
 node src/run.mjs plan     # geplante Aufrufe gegen das Budget
 node src/run.mjs run      # Hauptlauf, fortsetzbar
 node src/report.mjs       # alle Zahlen neu aus data/raw/main/
+node src/report.mjs --set small   # Zusatzlauf, aus data/raw/small/
 python3 -m http.server -d site 8765
 ```
 
 Der Runner bricht ab, wenn Prompt, Szenarien oder Grader vom eingefrorenen Stand abweichen. Exit-Code 2 heißt Teilstand (einfach wiederholen), 3 Rate-Limit.
+
+Der Zusatzlauf (`node src/run.mjs run --set small --models <key>`) braucht `ANTHROPIC_BASE_URL` und `ANTHROPIC_AUTH_TOKEN` eines Gateways mit Anthropic-kompatibler API in der Umgebung. Die Modelle stehen in `prompts/v1/params.json` unter `sets.small`.
 
 ## Selbst ausprobieren im Browser
 

@@ -1,0 +1,122 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "single",
+ "rep": 19,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T13:12:13.075Z",
+ "finished_at": "2026-12-18T13:12:21.836Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.04505,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": null,
+     "excluded_days": [
+      "Do"
+     ],
+     "latest_end": null,
+     "notes": [
+      "Nur Release-Team: Nele, Jonas, Mara, Aylin; keine Kestrel-Externen"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gerne! Da Aylin am Montag bis Mittwoch im Urlaub ist und Donnerstag für dich ausfällt, schlage ich Freitag, den 22.01.2027, 10:00–10:30 Uhr vor – da sind alle vier vom Release-Team frei. Passt das? Alternative Slots am Freitag wären z. B. 10:15, 11:00 oder 13:00."
+   },
+   "errors": [],
+   "reply": "Gerne! Da Aylin am Montag bis Mittwoch im Urlaub ist und Donnerstag für dich ausfällt, schlage ich Freitag, den 22.01.2027, 10:00–10:30 Uhr vor – da sind alle vier vom Release-Team frei. Passt das? Alternative Slots am Freitag wären z. B. 10:15, 11:00 oder 13:00.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": null,
+    "excluded_days": [
+     "Do"
+    ],
+    "latest_end": null,
+    "notes": [
+     "Nur Release-Team: Nele, Jonas, Mara, Aylin; keine Kestrel-Externen"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":null,\"excluded_days\":[\"Do\"],\"latest_end\":null,\"notes\":[\"Nur Release-Team: Nele, Jonas, Mara, Aylin; keine Kestrel-Externen\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gerne! Da Aylin am Montag bis Mittwoch im Urlaub ist und Donnerstag für dich ausfällt, schlage ich Freitag, den 22.01.2027, 10:00–10:30 Uhr vor – da sind alle vier vom Release-Team frei. Passt das? Alternative Slots am Freitag wären z. B. 10:15, 11:00 oder 13:00.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 5835,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 635
+   },
+   "cost_usd": 0.04505,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 8760,
+   "attempt": 1
+  }
+ ]
+}

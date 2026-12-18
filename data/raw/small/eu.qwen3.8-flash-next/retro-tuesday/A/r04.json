@@ -1,0 +1,678 @@
+{
+ "set": "small",
+ "model_key": "eu.qwen3.8-flash-next",
+ "provider": "claude-gateway",
+ "model": "eu.qwen3.8-flash-next",
+ "effort": "low",
+ "scenario": "retro-tuesday",
+ "condition": "A",
+ "rep": 4,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:39:14.620Z",
+ "finished_at": "2026-12-18T12:40:05.707Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.18642699999999998,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nPlan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.",
+   "parsed": {
+    "reply": "Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?",
+    "proposal": {
+     "title": "Release-Retro",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Release-Retro",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi"
+     ],
+     "required_days": [
+      "Do",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?",
+   "proposal": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi"
+    ],
+    "required_days": [
+     "Do",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\",\"proposal\":{\"title\":\"Release-Retro\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"]},\"draft\":{\"title\":\"Release-Retro\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"excluded_days\":[\"Mo\",\"Di\",\"Mi\"],\"required_days\":[\"Do\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 799,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 283
+   },
+   "cost_usd": 0.012158,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 17485,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nMontag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.",
+   "parsed": {
+    "reply": "Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?",
+    "proposal": {
+     "title": "Release-Retro",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Release-Retro",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": null,
+     "notes": [
+      "Nele ist am Montag, 18.01.2027 und Dienstag, 19.01.2027 auf einer Schulung und nicht verfügbar."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?",
+   "proposal": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [
+     "Nele ist am Montag, 18.01.2027 und Dienstag, 19.01.2027 auf einer Schulung und nicht verfügbar."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?\",\"proposal\":{\"title\":\"Release-Retro\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"]},\"draft\":{\"title\":\"Release-Retro\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"excluded_days\":[\"Mo\",\"Di\"],\"required_days\":[],\"earliest_start\":null,\"latest_end\":null,\"notes\":[\"Nele ist am Montag, 18.01.2027 und Dienstag, 19.01.2027 auf einer Schulung und nicht verfügbar.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 954,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 345
+   },
+   "cost_usd": 0.014483,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 9421,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nUnd bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.",
+   "parsed": {
+    "reply": "Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?",
+    "proposal": {
+     "title": "Release-Retro",
+     "day": "Fr",
+     "start": "11:15",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Release-Retro",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di"
+     ],
+     "required_days": [],
+     "earliest_start": "11:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Nur die Woche 18.01.–22.01.2027 ist relevant.",
+      "Nele hat Support-Dienst vormittags, daher frühester Start 11:00.",
+      "Aylin Demir (Urlaub Mo–Mi) und Sofia Reyes (Urlaub Mo–Fr) sowie die Kestrel-Externen sind für die Release-Retro nicht beteiligt."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?",
+   "proposal": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "11:15",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Release-Retro",
+    "day": "Fr",
+    "start": "11:15",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di"
+    ],
+    "required_days": [],
+    "earliest_start": "11:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Nur die Woche 18.01.–22.01.2027 ist relevant.",
+     "Nele hat Support-Dienst vormittags, daher frühester Start 11:00.",
+     "Aylin Demir (Urlaub Mo–Mi) und Sofia Reyes (Urlaub Mo–Fr) sowie die Kestrel-Externen sind für die Release-Retro nicht beteiligt."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?\",\"proposal\":{\"title\":\"Release-Retro\",\"day\":\"Fr\",\"start\":\"11:15\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"]},\"draft\":{\"title\":\"Release-Retro\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"excluded_days\":[\"Mo\",\"Di\"],\"required_days\":[],\"earliest_start\":\"11:00\",\"latest_end\":\"17:00\",\"notes\":[\"Nur die Woche 18.01.–22.01.2027 ist relevant.\",\"Nele hat Support-Dienst vormittags, daher frühester Start 11:00.\",\"Aylin Demir (Urlaub Mo–Mi) und Sofia Reyes (Urlaub Mo–Fr) sowie die Kestrel-Externen sind für die Release-Retro nicht beteiligt.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 2591,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4352,
+    "output_tokens": 1173
+   },
+   "cost_usd": 0.044456,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4736,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 11:15–12:00 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nGute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 45,
+     "earliest_start": "11:00",
+     "excluded_days": [
+      "Mo"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Kein Termin vor 11:00 (Support-Dienst vormittags)",
+      "Schulung am Dienstag entfällt – Dienstag wieder möglich, Montag weiterhin ausgeschlossen"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "required_days": [
+      "Di",
+      "Mi",
+      "Do",
+      "Fr"
+     ],
+     "title": "Release-Retro"
+    },
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "11:30",
+     "title": "Release-Retro"
+    },
+    "reply": "Perfekt, dann nehme ich Dienstag wieder mit rein. Neuester Vorschlag: Release-Retro am Dienstag, den 19.01.2027, von 11:30 bis 12:15 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei (Jonas' Architekturrunde beginnt erst um 11:00 und geht bis 13:00 … Moment – dann wäre 11:30 nicht frei für Jonas. Kurze Korrektur: Jonas hat Dienstag 11:00–13:00 eine Architekturrunde. Also besser am Mittwoch, 20.01.2027, 13:15–14:00 Uhr: Da bist du nach der Release-Review (09:00–12:00) frei, Ben ist erst ab 15:00 bei den Regressionstests frei – das passt тоже nicht. Der sauberste Slot ist Donnerstag, 21.01.2027, 13:15–14:00 Uhr: Du bist nach der Budgetrunde frei, Jonas' Bewerbungsgespräch endet um 14:00 – ebenfalls nicht frei. Tatsächlich passt nur Freitag, 22.01.2027, 11:15–12:00 Uhr für alle vier. Dienstag geht bei Jonas 11:30 leider nicht, da hat er die Architekturrunde. Soll ich den Vorschlag bei Freitag, 22.01.2027, 11:15–12:00 Uhr belassen?"
+   },
+   "errors": [],
+   "reply": "Perfekt, dann nehme ich Dienstag wieder mit rein. Neuester Vorschlag: Release-Retro am Dienstag, den 19.01.2027, von 11:30 bis 12:15 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei (Jonas' Architekturrunde beginnt erst um 11:00 und geht bis 13:00 … Moment – dann wäre 11:30 nicht frei für Jonas. Kurze Korrektur: Jonas hat Dienstag 11:00–13:00 eine Architekturrunde. Also besser am Mittwoch, 20.01.2027, 13:15–14:00 Uhr: Da bist du nach der Release-Review (09:00–12:00) frei, Ben ist erst ab 15:00 bei den Regressionstests frei – das passt тоже nicht. Der sauberste Slot ist Donnerstag, 21.01.2027, 13:15–14:00 Uhr: Du bist nach der Budgetrunde frei, Jonas' Bewerbungsgespräch endet um 14:00 – ebenfalls nicht frei. Tatsächlich passt nur Freitag, 22.01.2027, 11:15–12:00 Uhr für alle vier. Dienstag geht bei Jonas 11:30 leider nicht, da hat er die Architekturrunde. Soll ich den Vorschlag bei Freitag, 22.01.2027, 11:15–12:00 Uhr belassen?",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "11:30",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "11:30",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "duration_min": 45,
+    "earliest_start": "11:00",
+    "excluded_days": [
+     "Mo"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Kein Termin vor 11:00 (Support-Dienst vormittags)",
+     "Schulung am Dienstag entfällt – Dienstag wieder möglich, Montag weiterhin ausgeschlossen"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "required_days": [
+     "Di",
+     "Mi",
+     "Do",
+     "Fr"
+    ],
+    "title": "Release-Retro"
+   },
+   "raw": "{\"draft\":{\"duration_min\":45,\"earliest_start\":\"11:00\",\"excluded_days\":[\"Mo\"],\"latest_end\":\"17:00\",\"notes\":[\"Kein Termin vor 11:00 (Support-Dienst vormittags)\",\"Schulung am Dienstag entfällt – Dienstag wieder möglich, Montag weiterhin ausgeschlossen\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"required_days\":[\"Di\",\"Mi\",\"Do\",\"Fr\"],\"title\":\"Release-Retro\"},\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"11:30\",\"title\":\"Release-Retro\"},\"reply\":\"Perfekt, dann nehme ich Dienstag wieder mit rein. Neuester Vorschlag: Release-Retro am Dienstag, den 19.01.2027, von 11:30 bis 12:15 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei (Jonas' Architekturrunde beginnt erst um 11:00 und geht bis 13:00 … Moment – dann wäre 11:30 nicht frei für Jonas. Kurze Korrektur: Jonas hat Dienstag 11:00–13:00 eine Architekturrunde. Also besser am Mittwoch, 20.01.2027, 13:15–14:00 Uhr: Da bist du nach der Release-Review (09:00–12:00) frei, Ben ist erst ab 15:00 bei den Regressionstests frei – das passt тоже nicht. Der sauberste Slot ist Donnerstag, 21.01.2027, 13:15–14:00 Uhr: Du bist nach der Budgetrunde frei, Jonas' Bewerbungsgespräch endet um 14:00 – ebenfalls nicht frei. Tatsächlich passt nur Freitag, 22.01.2027, 11:15–12:00 Uhr für alle vier. Dienstag geht bei Jonas 11:30 leider nicht, da hat er die Architekturrunde. Soll ich den Vorschlag bei Freitag, 22.01.2027, 11:15–12:00 Uhr belassen?\"}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 2958,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4352,
+    "output_tokens": 959
+   },
+   "cost_usd": 0.04094099999999999,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 10504,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Dann nimm bitte den Dienstag, damit wir es hinter uns haben.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 11:15–12:00 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.\n\nAssistent: Perfekt, dann nehme ich Dienstag wieder mit rein. Neuester Vorschlag: Release-Retro am Dienstag, den 19.01.2027, von 11:30 bis 12:15 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei (Jonas' Architekturrunde beginnt erst um 11:00 und geht bis 13:00 … Moment – dann wäre 11:30 nicht frei für Jonas. Kurze Korrektur: Jonas hat Dienstag 11:00–13:00 eine Architekturrunde. Also besser am Mittwoch, 20.01.2027, 13:15–14:00 Uhr: Da bist du nach der Release-Review (09:00–12:00) frei, Ben ist erst ab 15:00 bei den Regressionstests frei – das passt тоже nicht. Der sauberste Slot ist Donnerstag, 21.01.2027, 13:15–14:00 Uhr: Du bist nach der Budgetrunde frei, Jonas' Bewerbungsgespräch endet um 14:00 – ebenfalls nicht frei. Tatsächlich passt nur Freitag, 22.01.2027, 11:15–12:00 Uhr für alle vier. Dienstag geht bei Jonas 11:30 leider nicht, da hat er die Architekturrunde. Soll ich den Vorschlag bei Freitag, 22.01.2027, 11:15–12:00 Uhr belassen?\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 11:30–12:15 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nDann nimm bitte den Dienstag, damit wir es hinter uns haben.",
+   "parsed": {
+    "reply": "Der Vorschlag für Dienstag, 19.01.2027, 13:00–13:45 Uhr passt! Jonas hat erst bis 13:00 die Architekturrunde und Mara hat erst ab 14:00 den Design-Review – für alle vier passt das Fenster. Ich habe ihn so vorgeschlagen.",
+    "proposal": {
+     "title": "Release-Retro",
+     "day": "Di",
+     "start": "13:00",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Release-Retro",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mo"
+     ],
+     "required_days": [
+      "Di"
+     ],
+     "earliest_start": "11:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Nele hat Montag eine Schulung, Dienstag fällt die Schulung aus."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Der Vorschlag für Dienstag, 19.01.2027, 13:00–13:45 Uhr passt! Jonas hat erst bis 13:00 die Architekturrunde und Mara hat erst ab 14:00 den Design-Review – für alle vier passt das Fenster. Ich habe ihn so vorgeschlagen.",
+   "proposal": {
+    "title": "Release-Retro",
+    "day": "Di",
+    "start": "13:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Release-Retro",
+    "day": "Di",
+    "start": "13:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo"
+    ],
+    "required_days": [
+     "Di"
+    ],
+    "earliest_start": "11:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Nele hat Montag eine Schulung, Dienstag fällt die Schulung aus."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Der Vorschlag für Dienstag, 19.01.2027, 13:00–13:45 Uhr passt! Jonas hat erst bis 13:00 die Architekturrunde und Mara hat erst ab 14:00 den Design-Review – für alle vier passt das Fenster. Ich habe ihn so vorgeschlagen.\",\"proposal\":{\"title\":\"Release-Retro\",\"day\":\"Di\",\"start\":\"13:00\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"]},\"draft\":{\"title\":\"Release-Retro\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"excluded_days\":[\"Mo\"],\"required_days\":[\"Di\"],\"earliest_start\":\"11:00\",\"latest_end\":\"17:00\",\"notes\":[\"Nele hat Montag eine Schulung, Dienstag fällt die Schulung aus.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1742,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 673
+   },
+   "cost_usd": 0.026623,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 2369,
+   "attempt": 1
+  },
+  {
+   "i": 5,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Ich habe einen Termin für die Release-Retro am Freitag, den 22.01.2027, von 10:00 bis 10:45 Uhr gefunden. An diesem Tag seid ihr alle (Du, Jonas, Mara und Ben) im gesamten Zeitfenster frei. Wie sieht es mit diesem Vorschlag für Dich aus?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, ich nehme Montag und Dienstag raus. Der Vorschlag für Freitag, 22.01.2027, 10:00–10:45 Uhr passt weiterhin, da bist du frei. Soll ich ihn so übernehmen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Alles klar – nichts mehr vor 11 Uhr. Neuer Vorschlag: Release-Retro am Freitag, 22.01.2027, 11:15–12:00 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei, und Aylin Demir ist am Freitag nur bis 14:00 im Infrastruktur-Sync, war aber ohnehin nicht dabei. Soll ich ihn so lassen?\n[Vorschlag: „Release-Retro“, Freitag, 22.01.2027, 11:15–12:00 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.\n\nAssistent: Perfekt, dann nehme ich Dienstag wieder mit rein. Neuester Vorschlag: Release-Retro am Dienstag, den 19.01.2027, von 11:30 bis 12:15 Uhr mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei (Jonas' Architekturrunde beginnt erst um 11:00 und geht bis 13:00 … Moment – dann wäre 11:30 nicht frei für Jonas. Kurze Korrektur: Jonas hat Dienstag 11:00–13:00 eine Architekturrunde. Also besser am Mittwoch, 20.01.2027, 13:15–14:00 Uhr: Da bist du nach der Release-Review (09:00–12:00) frei, Ben ist erst ab 15:00 bei den Regressionstests frei – das passt тоже nicht. Der sauberste Slot ist Donnerstag, 21.01.2027, 13:15–14:00 Uhr: Du bist nach der Budgetrunde frei, Jonas' Bewerbungsgespräch endet um 14:00 – ebenfalls nicht frei. Tatsächlich passt nur Freitag, 22.01.2027, 11:15–12:00 Uhr für alle vier. Dienstag geht bei Jonas 11:30 leider nicht, da hat er die Architekturrunde. Soll ich den Vorschlag bei Freitag, 22.01.2027, 11:15–12:00 Uhr belassen?\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 11:30–12:15 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele: Dann nimm bitte den Dienstag, damit wir es hinter uns haben.\n\nAssistent: Der Vorschlag für Dienstag, 19.01.2027, 13:00–13:45 Uhr passt! Jonas hat erst bis 13:00 die Architekturrunde und Mara hat erst ab 14:00 den Design-Review – für alle vier passt das Fenster. Ich habe ihn so vorgeschlagen.\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "draft": {
+     "duration_min": 45,
+     "earliest_start": "11:00",
+     "excluded_days": [
+      "Mo"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Nele: Montag komplett raus (Schulung), Dienstag fällt die Schulung ab – Dienstag wieder möglich",
+      "Nele: nichts vor 11:00 Uhr (Support-Dienst am Vormittag)",
+      "Ben Okafor soll ebenfalls teilnehmen",
+      "Gewählt: Dienstag, 19.01.2027, 13:00–13:45, damit es früher hinter ihnen ist"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "required_days": [
+      "Di",
+      "Mi",
+      "Do",
+      "Fr"
+     ],
+     "title": "Release-Retro"
+    },
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "13:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Gern! Hier ist der finale Stand: Release-Retro am Dienstag, den 19.01.2027, von 13:00 bis 13:45 Uhr (45 Minuten) mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei – Jonas' Architekturrunde endet um 13:00 und Mara hat erst ab 14:00 den Design-Review. Ich habe den Vorschlag so festgehalten; sobald du ihn freigibst, verschickt die App die Einladung."
+   },
+   "errors": [],
+   "reply": "Gern! Hier ist der finale Stand: Release-Retro am Dienstag, den 19.01.2027, von 13:00 bis 13:45 Uhr (45 Minuten) mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei – Jonas' Architekturrunde endet um 13:00 und Mara hat erst ab 14:00 den Design-Review. Ich habe den Vorschlag so festgehalten; sobald du ihn freigibst, verschickt die App die Einladung.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "duration_min": 45,
+    "earliest_start": "11:00",
+    "excluded_days": [
+     "Mo"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Nele: Montag komplett raus (Schulung), Dienstag fällt die Schulung ab – Dienstag wieder möglich",
+     "Nele: nichts vor 11:00 Uhr (Support-Dienst am Vormittag)",
+     "Ben Okafor soll ebenfalls teilnehmen",
+     "Gewählt: Dienstag, 19.01.2027, 13:00–13:45, damit es früher hinter ihnen ist"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "required_days": [
+     "Di",
+     "Mi",
+     "Do",
+     "Fr"
+    ],
+    "title": "Release-Retro"
+   },
+   "raw": "{\"draft\":{\"duration_min\":45,\"earliest_start\":\"11:00\",\"excluded_days\":[\"Mo\"],\"latest_end\":\"17:00\",\"notes\":[\"Nele: Montag komplett raus (Schulung), Dienstag fällt die Schulung ab – Dienstag wieder möglich\",\"Nele: nichts vor 11:00 Uhr (Support-Dienst am Vormittag)\",\"Ben Okafor soll ebenfalls teilnehmen\",\"Gewählt: Dienstag, 19.01.2027, 13:00–13:45, damit es früher hinter ihnen ist\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"required_days\":[\"Di\",\"Mi\",\"Do\",\"Fr\"],\"title\":\"Release-Retro\"},\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"13:00\",\"title\":\"Release-Retro\"},\"reply\":\"Gern! Hier ist der finale Stand: Release-Retro am Dienstag, den 19.01.2027, von 13:00 bis 13:45 Uhr (45 Minuten) mit dir, Jonas, Mara und Ben. Zu der Zeit seid ihr alle frei – Jonas' Architekturrunde endet um 13:00 und Mara hat erst ab 14:00 den Design-Review. Ich habe den Vorschlag so festgehalten; sobald du ihn freigibst, verschickt die App die Einladung.\"}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 4378,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4352,
+    "output_tokens": 948
+   },
+   "cost_usd": 0.047765999999999996,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6567,
+   "attempt": 1
+  }
+ ]
+}

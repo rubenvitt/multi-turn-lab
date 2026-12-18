@@ -53,6 +53,7 @@ export function jobs({ set, models, reps, scenarios }) {
   for (let rep = 1; rep <= reps; rep++) {
     const block = [];
     for (const m of models) {
+      if (rep > (m.reps ?? reps)) continue; // a model may have fewer planned reps (params.json)
       for (const sc of scenarios) {
         for (const condition of [...PARAMS.conditions, ...(PARAMS.single ? ['single'] : [])]) {
           const file = join(ROOT, 'data', 'raw', set, m.key, sc.id, condition, `r${String(rep).padStart(2, '0')}.json`);
@@ -151,7 +152,8 @@ async function main() {
   checkFrozen();
   const set = arg('set', cmd === 'smoke' ? 'smoke' : 'main');
   const wanted = arg('models', null)?.split(',');
-  const models = PARAMS.models.filter((m) => !wanted || wanted.includes(m.key));
+  // Extra sets (e.g. `small`) bring their own model list; everything else uses the main models.
+  const models = (PARAMS.sets?.[set] ?? PARAMS.models).filter((m) => !wanted || wanted.includes(m.key));
   const scenarios = cmd === 'smoke' ? [TOY] : SCENARIOS;
   const reps = Number(arg('reps', cmd === 'smoke' ? 1 : PARAMS.reps));
   const list = jobs({ set, models, reps, scenarios });

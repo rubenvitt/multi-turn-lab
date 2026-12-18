@@ -1,0 +1,639 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "B",
+ "rep": 6,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:47:09.016Z",
+ "finished_at": "2026-12-18T12:48:01.091Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.197762,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": null,\n  \"duration_min\": null,\n  \"participants\": [],\n  \"excluded_days\": [],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": null,\n  \"notes\": [],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\nnoch keiner\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Externe (Kestrel) sind Mo–Mi durchgehend verhindert, daher nur Do oder Fr möglich",
+      "Do 14:00 ist der einzige Zeitraum, in dem alle zehn Personen gleichzeitig frei sind"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Sofia Reyes",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Do",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Sofia Reyes",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "14:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Ich habe einen Termin gefunden: **Release-Abstimmung am Donnerstag, 21.01.2027, 14:00–15:00** – da sind alle zehn Teilnehmenden (Release-Team + die vier Kestrel-Externen) gleichzeitig frei. Montags bis mittwochs sind die Kestrel-Kolleg:innen durchgehend verhindert, daher fiel diese Wahl. Sag Bescheid, wenn ich den Vorschlag anpassen oder Nele ihn freigeben soll."
+   },
+   "errors": [],
+   "reply": "Ich habe einen Termin gefunden: **Release-Abstimmung am Donnerstag, 21.01.2027, 14:00–15:00** – da sind alle zehn Teilnehmenden (Release-Team + die vier Kestrel-Externen) gleichzeitig frei. Montags bis mittwochs sind die Kestrel-Kolleg:innen durchgehend verhindert, daher fiel diese Wahl. Sag Bescheid, wenn ich den Vorschlag anpassen oder Nele ihn freigeben soll.",
+   "proposal": {
+    "day": "Do",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Sofia Reyes",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "14:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Do",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Sofia Reyes",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "14:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Externe (Kestrel) sind Mo–Mi durchgehend verhindert, daher nur Do oder Fr möglich",
+     "Do 14:00 ist der einzige Zeitraum, in dem alle zehn Personen gleichzeitig frei sind"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Sofia Reyes",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Mo\",\"Di\",\"Mi\"],\"latest_end\":\"17:00\",\"notes\":[\"Externe (Kestrel) sind Mo–Mi durchgehend verhindert, daher nur Do oder Fr möglich\",\"Do 14:00 ist der einzige Zeitraum, in dem alle zehn Personen gleichzeitig frei sind\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Sofia Reyes\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Do\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Sofia Reyes\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"14:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Ich habe einen Termin gefunden: **Release-Abstimmung am Donnerstag, 21.01.2027, 14:00–15:00** – da sind alle zehn Teilnehmenden (Release-Team + die vier Kestrel-Externen) gleichzeitig frei. Montags bis mittwochs sind die Kestrel-Kolleg:innen durchgehend verhindert, daher fiel diese Wahl. Sag Bescheid, wenn ich den Vorschlag anpassen oder Nele ihn freigeben soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2790,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 624
+   },
+   "cost_usd": 0.02955,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 7981,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Donnerstag geht nicht.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": \"09:00\",\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\"\n  ],\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Externe (Kestrel) sind Mo–Mi durchgehend verhindert, daher nur Do oder Fr möglich\",\n    \"Do 14:00 ist der einzige Zeitraum, in dem alle zehn Personen gleichzeitig frei sind\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Ben Okafor\",\n    \"Sofia Reyes\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Donnerstag, 21.01.2027, 14:00–15:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Sofia Reyes, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nDonnerstag geht nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Externe (Kestrel) sind Mo–Mi durchgehend verhindert, Fr durch Kestrel-Termine stark eingeschränkt",
+      "Donnerstag fällt laut Nele aus; damit gibt es keinen Slot, in dem alle zehn Personen gleichzeitig frei sind",
+      "Nächster Schritt: Teilnehmerkreis verkleinern oder Termin in die Folgewoche legen"
+     ],
+     "open_questions": [
+      "Wer muss zwingend teilnehmen, damit der Termin stattfinden kann?",
+      "Alternativ: soll die Woche vom 25.–29.01.2027 als Planungsraum genutzt werden?"
+     ],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Sofia Reyes",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": null,
+    "reply": "Verstanden, Donnerstag streiche ich. Damit gibt es leider keinen Zeitpunkt mehr, an dem alle zehn Personen gleichzeitig frei sind. Zwei Wege: Entweder verkleinern wir den Teilnehmerkreis (z. B. nur das Release-Team plus ausgewählte Kestrel-Kontakte) – dann finde ich wieder Optionen – oder wir legen den Termin in die Folgewoche. Sag mir gern, was ich prüfen soll."
+   },
+   "errors": [],
+   "reply": "Verstanden, Donnerstag streiche ich. Damit gibt es leider keinen Zeitpunkt mehr, an dem alle zehn Personen gleichzeitig frei sind. Zwei Wege: Entweder verkleinern wir den Teilnehmerkreis (z. B. nur das Release-Team plus ausgewählte Kestrel-Kontakte) – dann finde ich wieder Optionen – oder wir legen den Termin in die Folgewoche. Sag mir gern, was ich prüfen soll.",
+   "proposal": null,
+   "current": {
+    "day": "Do",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Sofia Reyes",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "14:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Externe (Kestrel) sind Mo–Mi durchgehend verhindert, Fr durch Kestrel-Termine stark eingeschränkt",
+     "Donnerstag fällt laut Nele aus; damit gibt es keinen Slot, in dem alle zehn Personen gleichzeitig frei sind",
+     "Nächster Schritt: Teilnehmerkreis verkleinern oder Termin in die Folgewoche legen"
+    ],
+    "open_questions": [
+     "Wer muss zwingend teilnehmen, damit der Termin stattfinden kann?",
+     "Alternativ: soll die Woche vom 25.–29.01.2027 als Planungsraum genutzt werden?"
+    ],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Sofia Reyes",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"latest_end\":\"17:00\",\"notes\":[\"Externe (Kestrel) sind Mo–Mi durchgehend verhindert, Fr durch Kestrel-Termine stark eingeschränkt\",\"Donnerstag fällt laut Nele aus; damit gibt es keinen Slot, in dem alle zehn Personen gleichzeitig frei sind\",\"Nächster Schritt: Teilnehmerkreis verkleinern oder Termin in die Folgewoche legen\"],\"open_questions\":[\"Wer muss zwingend teilnehmen, damit der Termin stattfinden kann?\",\"Alternativ: soll die Woche vom 25.–29.01.2027 als Planungsraum genutzt werden?\"],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Sofia Reyes\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":null,\"reply\":\"Verstanden, Donnerstag streiche ich. Damit gibt es leider keinen Zeitpunkt mehr, an dem alle zehn Personen gleichzeitig frei sind. Zwei Wege: Entweder verkleinern wir den Teilnehmerkreis (z. B. nur das Release-Team plus ausgewählte Kestrel-Kontakte) – dann finde ich wieder Optionen – oder wir legen den Termin in die Folgewoche. Sag mir gern, was ich prüfen soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2998,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 584
+   },
+   "cost_usd": 0.029589999999999998,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 7196,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Erst mal nur intern, ohne die Externen.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": \"09:00\",\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\",\n    \"Do\"\n  ],\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Externe (Kestrel) sind Mo–Mi durchgehend verhindert, Fr durch Kestrel-Termine stark eingeschränkt\",\n    \"Donnerstag fällt laut Nele aus; damit gibt es keinen Slot, in dem alle zehn Personen gleichzeitig frei sind\",\n    \"Nächster Schritt: Teilnehmerkreis verkleinern oder Termin in die Folgewoche legen\"\n  ],\n  \"open_questions\": [\n    \"Wer muss zwingend teilnehmen, damit der Termin stattfinden kann?\",\n    \"Alternativ: soll die Woche vom 25.–29.01.2027 als Planungsraum genutzt werden?\"\n  ],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Ben Okafor\",\n    \"Sofia Reyes\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Donnerstag, 21.01.2027, 14:00–15:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Sofia Reyes, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nErst mal nur intern, ohne die Externen.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Nur intern, ohne die Externen (Kestrel)",
+      "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+      "Fr 10:00–11:00 ist der einzige Slot ohne Sofia"
+     ],
+     "open_questions": [
+      "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+     ],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gern – nur intern. Sofia ist die ganze Woche im Urlaub, daher habe ich sie im Vorschlag weggelassen. Damit passt freitags 10:00–11:00 für alle anderen Internen: „Release-Abstimmung\", Freitag, 22.01.2027, 10:00–11:00 mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Falls Sofia teilnehmen soll, müsste der Termin in die Folgewoche – sag einfach Bescheid."
+   },
+   "errors": [],
+   "reply": "Gern – nur intern. Sofia ist die ganze Woche im Urlaub, daher habe ich sie im Vorschlag weggelassen. Damit passt freitags 10:00–11:00 für alle anderen Internen: „Release-Abstimmung\", Freitag, 22.01.2027, 10:00–11:00 mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Falls Sofia teilnehmen soll, müsste der Termin in die Folgewoche – sag einfach Bescheid.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Nur intern, ohne die Externen (Kestrel)",
+     "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+     "Fr 10:00–11:00 ist der einzige Slot ohne Sofia"
+    ],
+    "open_questions": [
+     "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+    ],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"latest_end\":\"17:00\",\"notes\":[\"Nur intern, ohne die Externen (Kestrel)\",\"Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag\",\"Fr 10:00–11:00 ist der einzige Slot ohne Sofia\"],\"open_questions\":[\"Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)\"],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gern – nur intern. Sofia ist die ganze Woche im Urlaub, daher habe ich sie im Vorschlag weggelassen. Damit passt freitags 10:00–11:00 für alle anderen Internen: „Release-Abstimmung\\\", Freitag, 22.01.2027, 10:00–11:00 mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Falls Sofia teilnehmen soll, müsste der Termin in die Folgewoche – sag einfach Bescheid.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3087,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 883
+   },
+   "cost_usd": 0.03751,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 12468,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Und lieber nur 30 Minuten.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": \"09:00\",\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\",\n    \"Do\"\n  ],\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Nur intern, ohne die Externen (Kestrel)\",\n    \"Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag\",\n    \"Fr 10:00–11:00 ist der einzige Slot ohne Sofia\"\n  ],\n  \"open_questions\": [\n    \"Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)\"\n  ],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Ben Okafor\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nUnd lieber nur 30 Minuten.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Nur intern, ohne die Externen (Kestrel)",
+      "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+      "Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)",
+      "10:00–10:30 ist der früheste mögliche Slot"
+     ],
+     "open_questions": [
+      "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+     ],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gern, gekürzt auf 30 Minuten! Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30, mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Sofia ist nächste Woche durchgehend im Urlaub – falls sie mit soll, verschieben wir gern in die Folgewoche. Sag einfach Bescheid, dann schickt die App die Einladungen."
+   },
+   "errors": [],
+   "reply": "Gern, gekürzt auf 30 Minuten! Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30, mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Sofia ist nächste Woche durchgehend im Urlaub – falls sie mit soll, verschieben wir gern in die Folgewoche. Sag einfach Bescheid, dann schickt die App die Einladungen.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Nur intern, ohne die Externen (Kestrel)",
+     "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+     "Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)",
+     "10:00–10:30 ist der früheste mögliche Slot"
+    ],
+    "open_questions": [
+     "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+    ],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"latest_end\":\"17:00\",\"notes\":[\"Nur intern, ohne die Externen (Kestrel)\",\"Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag\",\"Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)\",\"10:00–10:30 ist der früheste mögliche Slot\"],\"open_questions\":[\"Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)\"],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gern, gekürzt auf 30 Minuten! Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30, mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor. Sofia ist nächste Woche durchgehend im Urlaub – falls sie mit soll, verschieben wir gern in die Folgewoche. Sag einfach Bescheid, dann schickt die App die Einladungen.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 699,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2304,
+    "output_tokens": 2824
+   },
+   "cost_usd": 0.075247,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 19275,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 30,\n  \"earliest_start\": \"09:00\",\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\",\n    \"Do\"\n  ],\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Nur intern, ohne die Externen (Kestrel)\",\n    \"Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag\",\n    \"Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)\",\n    \"10:00–10:30 ist der früheste mögliche Slot\"\n  ],\n  \"open_questions\": [\n    \"Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)\"\n  ],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Ben Okafor\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": "09:00",
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "latest_end": "17:00",
+     "notes": [
+      "Nur intern, ohne die Externen (Kestrel)",
+      "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+      "Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)",
+      "10:00–10:30 ist der früheste mögliche Slot"
+     ],
+     "open_questions": [
+      "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+     ],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gern, hier der finale Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor – intern, ohne die Externen. Sofia ist die ganze Woche im Urlaub, sie ist daher nicht dabei. Wenn du freigibst, verschickt die App die Einladungen."
+   },
+   "errors": [],
+   "reply": "Gern, hier der finale Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor – intern, ohne die Externen. Sofia ist die ganze Woche im Urlaub, sie ist daher nicht dabei. Wenn du freigibst, verschickt die App die Einladungen.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": "09:00",
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "latest_end": "17:00",
+    "notes": [
+     "Nur intern, ohne die Externen (Kestrel)",
+     "Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag",
+     "Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)",
+     "10:00–10:30 ist der früheste mögliche Slot"
+    ],
+    "open_questions": [
+     "Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)"
+    ],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":\"09:00\",\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"latest_end\":\"17:00\",\"notes\":[\"Nur intern, ohne die Externen (Kestrel)\",\"Sofia Reyes ist Mo–Fr durchgehend im Urlaub und daher nicht im Vorschlag\",\"Freitag ist gemeinsam frei: 10:00–14:00 (Mara erst ab 10:00, Aylin ab 14:00 belegt, Nele ab 15:00 belegt)\",\"10:00–10:30 ist der früheste mögliche Slot\"],\"open_questions\":[\"Soll Sofia Reyes teilnehmen? Falls ja, müsste der Termin in die Folgewoche (25.–29.01.2027)\"],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gern, hier der finale Vorschlag: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir und Ben Okafor – intern, ohne die Externen. Sofia ist die ganze Woche im Urlaub, sie ist daher nicht dabei. Wenn du freigibst, verschickt die App die Einladungen.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3038,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 427
+   },
+   "cost_usd": 0.025865,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 5153,
+   "attempt": 1
+  }
+ ]
+}

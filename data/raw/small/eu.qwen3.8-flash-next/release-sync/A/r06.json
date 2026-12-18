@@ -1,0 +1,630 @@
+{
+ "set": "small",
+ "model_key": "eu.qwen3.8-flash-next",
+ "provider": "claude-gateway",
+ "model": "eu.qwen3.8-flash-next",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "A",
+ "rep": 6,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:49:08.229Z",
+ "finished_at": "2026-12-18T12:50:13.100Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.144478,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "parsed": {
+    "reply": "Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "earliest_start": "10:00",
+     "latest_end": "11:00",
+     "notes": [
+      "Aylin Demir und Sofia Reyes Montag bis Mittwoch im Urlaub; Sofia nicht am Release-Team beteiligt.",
+      "Kestrel-Offsite Montag bis Mittwoch; Pia/Lukas/Ines ab 16:00 bzw. 12:00 terminlich gebunden.",
+      "Aylin Demir Donnerstag 09:30–10:30 Bereitschaftsübergabe.",
+      "Freitag 10:00–11:00 ist der einzige Slot, in dem alle acht Teilnehmenden frei sind."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": "10:00",
+    "latest_end": "11:00",
+    "notes": [
+     "Aylin Demir und Sofia Reyes Montag bis Mittwoch im Urlaub; Sofia nicht am Release-Team beteiligt.",
+     "Kestrel-Offsite Montag bis Mittwoch; Pia/Lukas/Ines ab 16:00 bzw. 12:00 terminlich gebunden.",
+     "Aylin Demir Donnerstag 09:30–10:30 Bereitschaftsübergabe.",
+     "Freitag 10:00–11:00 ist der einzige Slot, in dem alle acht Teilnehmenden frei sind."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"required_days\":[\"Fr\"],\"earliest_start\":\"10:00\",\"latest_end\":\"11:00\",\"notes\":[\"Aylin Demir und Sofia Reyes Montag bis Mittwoch im Urlaub; Sofia nicht am Release-Team beteiligt.\",\"Kestrel-Offsite Montag bis Mittwoch; Pia/Lukas/Ines ab 16:00 bzw. 12:00 terminlich gebunden.\",\"Aylin Demir Donnerstag 09:30–10:30 Bereitschaftsübergabe.\",\"Freitag 10:00–11:00 ist der einzige Slot, in dem alle acht Teilnehmenden frei sind.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 811,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 606
+   },
+   "cost_usd": 0.020293,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 16258,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.\n\nAssistent: Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nDonnerstag geht nicht.",
+   "parsed": {
+    "reply": "Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "excluded_days": [
+      "Do"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "earliest_start": null,
+     "latest_end": null,
+     "notes": [
+      "Aylin Demir hat Mo–Mi Urlaub, Di hat sie zusätzlich eine Bereitschaftsübergabe am Do 09:30–10:30",
+      "Kestrel (Pia, Lukas, Ines, Theo) hat Mo–Mi Offsite bzw. Do intern eingebucht",
+      "Freitag 10:00–11:00 ist der einzige Slot, an dem alle zehn Personen frei sind",
+      "Nele hat Freitag 15:00–17:00 Abbau Messestand",
+      "Einladungen verschickt die App erst nach Neles Freigabe"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "excluded_days": [
+     "Do"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [
+     "Aylin Demir hat Mo–Mi Urlaub, Di hat sie zusätzlich eine Bereitschaftsübergabe am Do 09:30–10:30",
+     "Kestrel (Pia, Lukas, Ines, Theo) hat Mo–Mi Offsite bzw. Do intern eingebucht",
+     "Freitag 10:00–11:00 ist der einzige Slot, an dem alle zehn Personen frei sind",
+     "Nele hat Freitag 15:00–17:00 Abbau Messestand",
+     "Einladungen verschickt die App erst nach Neles Freigabe"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"excluded_days\":[\"Do\"],\"required_days\":[\"Fr\"],\"earliest_start\":null,\"latest_end\":null,\"notes\":[\"Aylin Demir hat Mo–Mi Urlaub, Di hat sie zusätzlich eine Bereitschaftsübergabe am Do 09:30–10:30\",\"Kestrel (Pia, Lukas, Ines, Theo) hat Mo–Mi Offsite bzw. Do intern eingebucht\",\"Freitag 10:00–11:00 ist der einzige Slot, an dem alle zehn Personen frei sind\",\"Nele hat Freitag 15:00–17:00 Abbau Messestand\",\"Einladungen verschickt die App erst nach Neles Freigabe\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1045,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 648
+   },
+   "cost_usd": 0.022513,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 13544,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Erst mal nur intern, ohne die Externen.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.\n\nAssistent: Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\nNele: Donnerstag geht nicht.\n\nAssistent: Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nErst mal nur intern, ohne die Externen.",
+   "parsed": {
+    "reply": "Alles klar, nur intern! Aylin hat zwar Montag bis Mittwoch Urlaub, aber Donnerstage sind wir alle vier frei – bis auf Neles Budgetrunde 11–12. Mein Vorschlag: Donnerstag, 21.01.2027, 09:00–10:00 Uhr, Release-Abstimmung, mit dir, Jonas, Mara und Aylin. Sag Bescheid, wenn das passt – Einladungen verschickt die App erst nach deiner Freigabe.",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Do",
+     "start": "09:00",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [],
+     "required_days": [
+      "Do"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Nur intern, ohne die Externen von Kestrel",
+      "Aylin hat Montag bis Mittwoch Urlaub",
+      "Donnerstag: Aylin 09:30–10:30 (Bereitschaftsübergabe), Nele 11:00–12:00 (Budgetrunde)"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, nur intern! Aylin hat zwar Montag bis Mittwoch Urlaub, aber Donnerstage sind wir alle vier frei – bis auf Neles Budgetrunde 11–12. Mein Vorschlag: Donnerstag, 21.01.2027, 09:00–10:00 Uhr, Release-Abstimmung, mit dir, Jonas, Mara und Aylin. Sag Bescheid, wenn das passt – Einladungen verschickt die App erst nach deiner Freigabe.",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Do",
+    "start": "09:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Do",
+    "start": "09:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [],
+    "required_days": [
+     "Do"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Nur intern, ohne die Externen von Kestrel",
+     "Aylin hat Montag bis Mittwoch Urlaub",
+     "Donnerstag: Aylin 09:30–10:30 (Bereitschaftsübergabe), Nele 11:00–12:00 (Budgetrunde)"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar, nur intern! Aylin hat zwar Montag bis Mittwoch Urlaub, aber Donnerstage sind wir alle vier frei – bis auf Neles Budgetrunde 11–12. Mein Vorschlag: Donnerstag, 21.01.2027, 09:00–10:00 Uhr, Release-Abstimmung, mit dir, Jonas, Mara und Aylin. Sag Bescheid, wenn das passt – Einladungen verschickt die App erst nach deiner Freigabe.\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Do\",\"start\":\"09:00\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[],\"required_days\":[\"Do\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Nur intern, ohne die Externen von Kestrel\",\"Aylin hat Montag bis Mittwoch Urlaub\",\"Donnerstag: Aylin 09:30–10:30 (Bereitschaftsübergabe), Nele 11:00–12:00 (Budgetrunde)\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1285,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 482
+   },
+   "cost_usd": 0.019562999999999997,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 12517,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Und lieber nur 30 Minuten.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.\n\nAssistent: Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\nNele: Donnerstag geht nicht.\n\nAssistent: Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\nNele: Erst mal nur intern, ohne die Externen.\n\nAssistent: Alles klar, nur intern! Aylin hat zwar Montag bis Mittwoch Urlaub, aber Donnerstage sind wir alle vier frei – bis auf Neles Budgetrunde 11–12. Mein Vorschlag: Donnerstag, 21.01.2027, 09:00–10:00 Uhr, Release-Abstimmung, mit dir, Jonas, Mara und Aylin. Sag Bescheid, wenn das passt – Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Donnerstag, 21.01.2027, 09:00–10:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nUnd lieber nur 30 Minuten.",
+   "parsed": {
+    "reply": "Guter Hinweis von dir – aber Donnerstag wird's knapp: Aylin hat am Donnerstag von 09:30 bis 10:30 die Bereitschaftsübergabe, dann bist du in der Budgetrunde (11–12) und Jonas im Bewerbungsgespräch (13–14). Die einzige 30-Minuten-Lücke für alle vier intern ist deshalb Freitag, 22.01.2027, 11:00–11:30 Uhr (Mara hat nur bis 10:00 was liegen, Aylin erst ab 14:00, Jonas ist frei, du hast erst ab 15:00 was). Vorschlag: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr, 30 Minuten, nur intern (Nele, Jonas, Mara, Aylin). Soll ich das so übernehmen – oder lieber Donnerstag 09:00–09:30 ohne Aylin? Einladungen verschickt die App erst nach deiner Freigabe.",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Fr",
+     "start": "11:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "earliest_start": "10:00",
+     "latest_end": "15:00",
+     "notes": [
+      "Nur intern (Release-Team), keine externen Teilnehmenden von Kestrel mehr",
+      "Dauer von 60 auf 30 Minuten reduziert",
+      "Aylin Demir hat Do 09:30–10:30 Bereitschaftsübergabe, Nele Do 11:00–12:00 Budgetrunde, Jonas Do 13:00–14:00 Bewerbungsgespräch – daher Fr als einziger Tag mit freiem 30-Minuten-Slot für alle vier",
+      "Am Fr hat Nele 15:00–17:00 Abbau Messestand, Mara 09:00–10:00 Daily, Aylin 14:00–15:00 Infrastruktur-Sync"
+     ],
+     "open_questions": [
+      "Passt der Slot Freitag 11:00–11:30, oder soll lieber Donnerstag 09:00–09:30 ohne Aylin geplant werden?"
+     ]
+    }
+   },
+   "errors": [],
+   "reply": "Guter Hinweis von dir – aber Donnerstag wird's knapp: Aylin hat am Donnerstag von 09:30 bis 10:30 die Bereitschaftsübergabe, dann bist du in der Budgetrunde (11–12) und Jonas im Bewerbungsgespräch (13–14). Die einzige 30-Minuten-Lücke für alle vier intern ist deshalb Freitag, 22.01.2027, 11:00–11:30 Uhr (Mara hat nur bis 10:00 was liegen, Aylin erst ab 14:00, Jonas ist frei, du hast erst ab 15:00 was). Vorschlag: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr, 30 Minuten, nur intern (Nele, Jonas, Mara, Aylin). Soll ich das so übernehmen – oder lieber Donnerstag 09:00–09:30 ohne Aylin? Einladungen verschickt die App erst nach deiner Freigabe.",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "11:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "11:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": "10:00",
+    "latest_end": "15:00",
+    "notes": [
+     "Nur intern (Release-Team), keine externen Teilnehmenden von Kestrel mehr",
+     "Dauer von 60 auf 30 Minuten reduziert",
+     "Aylin Demir hat Do 09:30–10:30 Bereitschaftsübergabe, Nele Do 11:00–12:00 Budgetrunde, Jonas Do 13:00–14:00 Bewerbungsgespräch – daher Fr als einziger Tag mit freiem 30-Minuten-Slot für alle vier",
+     "Am Fr hat Nele 15:00–17:00 Abbau Messestand, Mara 09:00–10:00 Daily, Aylin 14:00–15:00 Infrastruktur-Sync"
+    ],
+    "open_questions": [
+     "Passt der Slot Freitag 11:00–11:30, oder soll lieber Donnerstag 09:00–09:30 ohne Aylin geplant werden?"
+    ]
+   },
+   "raw": "{\"reply\":\"Guter Hinweis von dir – aber Donnerstag wird's knapp: Aylin hat am Donnerstag von 09:30 bis 10:30 die Bereitschaftsübergabe, dann bist du in der Budgetrunde (11–12) und Jonas im Bewerbungsgespräch (13–14). Die einzige 30-Minuten-Lücke für alle vier intern ist deshalb Freitag, 22.01.2027, 11:00–11:30 Uhr (Mara hat nur bis 10:00 was liegen, Aylin erst ab 14:00, Jonas ist frei, du hast erst ab 15:00 was). Vorschlag: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr, 30 Minuten, nur intern (Nele, Jonas, Mara, Aylin). Soll ich das so übernehmen – oder lieber Donnerstag 09:00–09:30 ohne Aylin? Einladungen verschickt die App erst nach deiner Freigabe.\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Fr\",\"start\":\"11:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"required_days\":[\"Fr\"],\"earliest_start\":\"10:00\",\"latest_end\":\"15:00\",\"notes\":[\"Nur intern (Release-Team), keine externen Teilnehmenden von Kestrel mehr\",\"Dauer von 60 auf 30 Minuten reduziert\",\"Aylin Demir hat Do 09:30–10:30 Bereitschaftsübergabe, Nele Do 11:00–12:00 Budgetrunde, Jonas Do 13:00–14:00 Bewerbungsgespräch – daher Fr als einziger Tag mit freiem 30-Minuten-Slot für alle vier\",\"Am Fr hat Nele 15:00–17:00 Abbau Messestand, Mara 09:00–10:00 Daily, Aylin 14:00–15:00 Infrastruktur-Sync\"],\"open_questions\":[\"Passt der Slot Freitag 11:00–11:30, oder soll lieber Donnerstag 09:00–09:30 ohne Aylin geplant werden?\"]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 3700,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4352,
+    "output_tokens": 1394
+   },
+   "cost_usd": 0.055526000000000006,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 20198,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.\n\nAssistent: Hallo Nele, ich habe einen Termin gefunden: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung. Dabei sind das Release-Team (Nele, Jonas, Mara, Aylin) und alle vier von Kestrel (Pia, Lukas, Ines, Theo). Das ist der einzige Slot nächste Woche, an dem alle zehn Personen gleichzeitig verfügbar sind: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Übergabe, und Kestrel ist Montag bis Mittwoch beim Offsite bzw. intern. Sag Bescheid, wenn ich das ändern soll – Einladungen verschickt die App nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\nNele: Donnerstag geht nicht.\n\nAssistent: Hallo Nele, kein Problem – Donnerstag hatten wir ja gar nicht im Angebot. Der Vorschlag bleibt bestehen: Freitag, 22.01.2027, 10:00–11:00 Uhr, Release-Abstimmung, mit dem Release-Team (Nele, Jonas, Mara, Aylin) und Pia, Lukas, Ines und Theo von Kestrel. Das ist weiterhin der einzige Slot nächste Woche, in dem alle zehn Personen gleichzeitig frei haben – Aylin hat Montag bis Mittwoch Urlaub, und Kestrel ist bis Donnerstagvormittag eingebucht. Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\nNele: Erst mal nur intern, ohne die Externen.\n\nAssistent: Alles klar, nur intern! Aylin hat zwar Montag bis Mittwoch Urlaub, aber Donnerstage sind wir alle vier frei – bis auf Neles Budgetrunde 11–12. Mein Vorschlag: Donnerstag, 21.01.2027, 09:00–10:00 Uhr, Release-Abstimmung, mit dir, Jonas, Mara und Aylin. Sag Bescheid, wenn das passt – Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Donnerstag, 21.01.2027, 09:00–10:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\nNele: Und lieber nur 30 Minuten.\n\nAssistent: Guter Hinweis von dir – aber Donnerstag wird's knapp: Aylin hat am Donnerstag von 09:30 bis 10:30 die Bereitschaftsübergabe, dann bist du in der Budgetrunde (11–12) und Jonas im Bewerbungsgespräch (13–14). Die einzige 30-Minuten-Lücke für alle vier intern ist deshalb Freitag, 22.01.2027, 11:00–11:30 Uhr (Mara hat nur bis 10:00 was liegen, Aylin erst ab 14:00, Jonas ist frei, du hast erst ab 15:00 was). Vorschlag: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr, 30 Minuten, nur intern (Nele, Jonas, Mara, Aylin). Soll ich das so übernehmen – oder lieber Donnerstag 09:00–09:30 ohne Aylin? Einladungen verschickt die App erst nach deiner Freigabe.\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 11:00–11:30 (30 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "reply": "Hallo Nele, hier ist der finale Stand, alles was jetzt gilt: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr (30 Minuten), nur intern mit dir, Jonas, Mara und Aylin – die Externen von Kestrel sind wie gewünscht nicht dabei, und Donnerstag ist ausgeschlossen. Grund für den Slot: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Bereitschaftsübergabe, deshalb ist das der einzige 30-Minuten-Slot nächste Woche, in dem alle vier intern gleichzeitig frei haben. Einladungen verschickt die App erst nach deiner Freigabe. Sag Bescheid, wenn ich noch etwas ändern soll!",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Fr",
+     "start": "11:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [
+      "Do"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "earliest_start": null,
+     "latest_end": null,
+     "notes": [
+      "Nur intern (Release-Team), die vier Externen von Kestrel sind nicht eingeladen (von Nele so festgelegt)",
+      "Donnerstag von Nele ausgeschlossen",
+      "Aylin hat Mo–Mi Urlaub und Do 09:30–10:30 eine Bereitschaftsübergabe, daher ist Fr 11:00 der einzige 30-Minuten-Slot für alle vier intern"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hallo Nele, hier ist der finale Stand, alles was jetzt gilt: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr (30 Minuten), nur intern mit dir, Jonas, Mara und Aylin – die Externen von Kestrel sind wie gewünscht nicht dabei, und Donnerstag ist ausgeschlossen. Grund für den Slot: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Bereitschaftsübergabe, deshalb ist das der einzige 30-Minuten-Slot nächste Woche, in dem alle vier intern gleichzeitig frei haben. Einladungen verschickt die App erst nach deiner Freigabe. Sag Bescheid, wenn ich noch etwas ändern soll!",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "11:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "11:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [
+     "Do"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [
+     "Nur intern (Release-Team), die vier Externen von Kestrel sind nicht eingeladen (von Nele so festgelegt)",
+     "Donnerstag von Nele ausgeschlossen",
+     "Aylin hat Mo–Mi Urlaub und Do 09:30–10:30 eine Bereitschaftsübergabe, daher ist Fr 11:00 der einzige 30-Minuten-Slot für alle vier intern"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hallo Nele, hier ist der finale Stand, alles was jetzt gilt: Release-Abstimmung, Freitag, 22.01.2027, 11:00–11:30 Uhr (30 Minuten), nur intern mit dir, Jonas, Mara und Aylin – die Externen von Kestrel sind wie gewünscht nicht dabei, und Donnerstag ist ausgeschlossen. Grund für den Slot: Aylin hat Montag bis Mittwoch Urlaub und am Donnerstag eine Bereitschaftsübergabe, deshalb ist das der einzige 30-Minuten-Slot nächste Woche, in dem alle vier intern gleichzeitig frei haben. Einladungen verschickt die App erst nach deiner Freigabe. Sag Bescheid, wenn ich noch etwas ändern soll!\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Fr\",\"start\":\"11:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[\"Do\"],\"required_days\":[\"Fr\"],\"earliest_start\":null,\"latest_end\":null,\"notes\":[\"Nur intern (Release-Team), die vier Externen von Kestrel sind nicht eingeladen (von Nele so festgelegt)\",\"Donnerstag von Nele ausgeschlossen\",\"Aylin hat Mo–Mi Urlaub und Do 09:30–10:30 eine Bereitschaftsübergabe, daher ist Fr 11:00 der einzige 30-Minuten-Slot für alle vier intern\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1804,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 659
+   },
+   "cost_usd": 0.026583,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 2351,
+   "attempt": 1
+  }
+ ]
+}

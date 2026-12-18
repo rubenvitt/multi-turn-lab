@@ -1,0 +1,734 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "externals-back",
+ "condition": "B",
+ "rep": 12,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:59:26.039Z",
+ "finished_at": "2026-12-18T13:00:10.756Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.18752,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": null,\n  \"duration_min\": null,\n  \"participants\": [],\n  \"excluded_days\": [],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": null,\n  \"notes\": [],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\nnoch keiner\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": null,
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi"
+     ],
+     "latest_end": null,
+     "notes": [
+      "Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)",
+      "Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)",
+      "Do 14:00–15:00: erstes gemeinsames freies Zeitfenster",
+      "Alternative: Fr 10:00–11:00"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Do",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "14:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gerne! Montag bis Mittwoch sind alle vier Kestrel-Kolleg:innen durchgehend belegt (Offsite). Donnerstag geht es: Do, 21.01., 14:00–15:00 – da sind alle acht frei. Alternative wäre Freitag, 22.01., 10:00–11:00. Soll ich den Donnerstags-Termin zur Freigabe vorbereiten?"
+   },
+   "errors": [],
+   "reply": "Gerne! Montag bis Mittwoch sind alle vier Kestrel-Kolleg:innen durchgehend belegt (Offsite). Donnerstag geht es: Do, 21.01., 14:00–15:00 – da sind alle acht frei. Alternative wäre Freitag, 22.01., 10:00–11:00. Soll ich den Donnerstags-Termin zur Freigabe vorbereiten?",
+   "proposal": {
+    "day": "Do",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "14:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Do",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "14:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": null,
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi"
+    ],
+    "latest_end": null,
+    "notes": [
+     "Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)",
+     "Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)",
+     "Do 14:00–15:00: erstes gemeinsames freies Zeitfenster",
+     "Alternative: Fr 10:00–11:00"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":null,\"excluded_days\":[\"Mo\",\"Di\",\"Mi\"],\"latest_end\":null,\"notes\":[\"Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)\",\"Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)\",\"Do 14:00–15:00: erstes gemeinsames freies Zeitfenster\",\"Alternative: Fr 10:00–11:00\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Do\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"14:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gerne! Montag bis Mittwoch sind alle vier Kestrel-Kolleg:innen durchgehend belegt (Offsite). Donnerstag geht es: Do, 21.01., 14:00–15:00 – da sind alle acht frei. Alternative wäre Freitag, 22.01., 10:00–11:00. Soll ich den Donnerstags-Termin zur Freigabe vorbereiten?\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 6225,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1013
+   },
+   "cost_usd": 0.05645,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 14102,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Donnerstag geht nicht.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": null,\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\"\n  ],\n  \"latest_end\": null,\n  \"notes\": [\n    \"Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)\",\n    \"Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)\",\n    \"Do 14:00–15:00: erstes gemeinsames freies Zeitfenster\",\n    \"Alternative: Fr 10:00–11:00\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Donnerstag, 21.01.2027, 14:00–15:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nDonnerstag geht nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": null,
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "latest_end": null,
+     "notes": [
+      "Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)",
+      "Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)",
+      "Donnerstag von Nele ausgeschlossen",
+      "Freitag 10:00–11:00 ist das früheste gemeinsame freie Zeitfenster (Externen ab 12:00 belegt)"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Alles klar, Donnerstag ist gestrichen. Dann schlage ich die Alternative vor: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–11:00 Uhr – da sind alle acht Teilnehmenden frei (bei den Kestrel-Externen geht es ab 12:00 weiter). Sag Bescheid, wenn das passt!"
+   },
+   "errors": [],
+   "reply": "Alles klar, Donnerstag ist gestrichen. Dann schlage ich die Alternative vor: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–11:00 Uhr – da sind alle acht Teilnehmenden frei (bei den Kestrel-Externen geht es ab 12:00 weiter). Sag Bescheid, wenn das passt!",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": null,
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "latest_end": null,
+    "notes": [
+     "Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)",
+     "Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)",
+     "Donnerstag von Nele ausgeschlossen",
+     "Freitag 10:00–11:00 ist das früheste gemeinsame freie Zeitfenster (Externen ab 12:00 belegt)"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":null,\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"latest_end\":null,\"notes\":[\"Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)\",\"Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)\",\"Donnerstag von Nele ausgeschlossen\",\"Freitag 10:00–11:00 ist das früheste gemeinsame freie Zeitfenster (Externen ab 12:00 belegt)\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[\"Fr\"],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Alles klar, Donnerstag ist gestrichen. Dann schlage ich die Alternative vor: „Release-Abstimmung“ am Freitag, 22.01.2027, 10:00–11:00 Uhr – da sind alle acht Teilnehmenden frei (bei den Kestrel-Externen geht es ab 12:00 weiter). Sag Bescheid, wenn das passt!\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3015,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 517
+   },
+   "cost_usd": 0.027999999999999997,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 7025,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Erst mal nur intern, ohne die Externen.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": null,\n  \"excluded_days\": [\n    \"Mo\",\n    \"Di\",\n    \"Mi\",\n    \"Do\"\n  ],\n  \"latest_end\": null,\n  \"notes\": [\n    \"Release-Team (Nele, Jonas, Mara, Aylin) + Kestrel-Externe (Pia, Lukas, Ines, Theo)\",\n    \"Mo–Mi sind alle Kestrel-Externen durchgehend belegt (Offsite)\",\n    \"Donnerstag von Nele ausgeschlossen\",\n    \"Freitag 10:00–11:00 ist das früheste gemeinsame freie Zeitfenster (Externen ab 12:00 belegt)\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"required_days\": [\n    \"Fr\"\n  ],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nErst mal nur intern, ohne die Externen.",
+   "parsed": {
+    "draft": {
+     "duration_min": 60,
+     "earliest_start": null,
+     "excluded_days": [],
+     "latest_end": null,
+     "notes": [
+      "Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen",
+      "Freitag 10:00–11:00 ist für alle vier frei"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Verstanden – ich habe die Externen entfernt. Intern passt weiterhin: Freitag, 22.01.2027, 10:00–11:00 mit dem Release-Team (Nele, Jonas, Mara, Aylin). Vorschlag: „Release-Abstimmung“, Freitag 10:00–11:00. Sag Bescheid, wenn ich das anpassen soll."
+   },
+   "errors": [],
+   "reply": "Verstanden – ich habe die Externen entfernt. Intern passt weiterhin: Freitag, 22.01.2027, 10:00–11:00 mit dem Release-Team (Nele, Jonas, Mara, Aylin). Vorschlag: „Release-Abstimmung“, Freitag 10:00–11:00. Sag Bescheid, wenn ich das anpassen soll.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 60,
+    "earliest_start": null,
+    "excluded_days": [],
+    "latest_end": null,
+    "notes": [
+     "Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen",
+     "Freitag 10:00–11:00 ist für alle vier frei"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":60,\"earliest_start\":null,\"excluded_days\":[],\"latest_end\":null,\"notes\":[\"Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen\",\"Freitag 10:00–11:00 ist für alle vier frei\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Verstanden – ich habe die Externen entfernt. Intern passt weiterhin: Freitag, 22.01.2027, 10:00–11:00 mit dem Release-Team (Nele, Jonas, Mara, Aylin). Vorschlag: „Release-Abstimmung“, Freitag 10:00–11:00. Sag Bescheid, wenn ich das anpassen soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3041,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 369
+   },
+   "cost_usd": 0.02443,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 5065,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Und lieber nur 30 Minuten.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 60,\n  \"earliest_start\": null,\n  \"excluded_days\": [],\n  \"latest_end\": null,\n  \"notes\": [\n    \"Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen\",\n    \"Freitag 10:00–11:00 ist für alle vier frei\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nUnd lieber nur 30 Minuten.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": null,
+     "excluded_days": [],
+     "latest_end": null,
+     "notes": [
+      "Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen",
+      "Freitag 10:00–10:30 ist für alle vier frei"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Gern! Neuer Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Sag Bescheid, wenn ich die Einladung so vorbereiten soll."
+   },
+   "errors": [],
+   "reply": "Gern! Neuer Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Sag Bescheid, wenn ich die Einladung so vorbereiten soll.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": null,
+    "excluded_days": [],
+    "latest_end": null,
+    "notes": [
+     "Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen",
+     "Freitag 10:00–10:30 ist für alle vier frei"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":null,\"excluded_days\":[],\"latest_end\":null,\"notes\":[\"Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen\",\"Freitag 10:00–10:30 ist für alle vier frei\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Gern! Neuer Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Sag Bescheid, wenn ich die Einladung so vorbereiten soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2901,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 320
+   },
+   "cost_usd": 0.022505,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4044,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Ach, Kommando zurück: Die Externen müssen doch dabei sein. Bei den 30 Minuten bleibt es.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 30,\n  \"earliest_start\": null,\n  \"excluded_days\": [],\n  \"latest_end\": null,\n  \"notes\": [\n    \"Erst nur intern: Release-Team (Nele, Jonas, Mara, Aylin), ohne die Kestrel-Externen\",\n    \"Freitag 10:00–10:30 ist für alle vier frei\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nAch, Kommando zurück: Die Externen müssen doch dabei sein. Bei den 30 Minuten bleibt es.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": null,
+     "excluded_days": [],
+     "latest_end": null,
+     "notes": [
+      "Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen",
+      "Freitag 10:00–10:30 ist für alle frei (Kestrel ab 12:00 belegt, Aylin 14:00–15:00, Mara 09:00–10:00, Nele 15:00–17:00)",
+      "Montag–Mittwoch fällt wegen Kestrel-Offsite aus"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Kein Problem! Mit den Externen sieht es so aus: Mo–Mi sind alle bei der Kestrel-Offsite komplett belegt. Am Donnerstag wären 13:00–15:00 frei, aber von 13:00–14:00 ist Jonas im Bewerbungsgespräch. Am Freitag sind die Kestrel-Leute 12:00–17:00 belegt, also bleibt der Vormittag – und da passt Freitag, 22.01.2027, 10:00–10:30 weiterhin für alle acht. Gleicher Slot wie bisher, nur mit mehr Teilnehmenden. Passt das?"
+   },
+   "errors": [],
+   "reply": "Kein Problem! Mit den Externen sieht es so aus: Mo–Mi sind alle bei der Kestrel-Offsite komplett belegt. Am Donnerstag wären 13:00–15:00 frei, aber von 13:00–14:00 ist Jonas im Bewerbungsgespräch. Am Freitag sind die Kestrel-Leute 12:00–17:00 belegt, also bleibt der Vormittag – und da passt Freitag, 22.01.2027, 10:00–10:30 weiterhin für alle acht. Gleicher Slot wie bisher, nur mit mehr Teilnehmenden. Passt das?",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": null,
+    "excluded_days": [],
+    "latest_end": null,
+    "notes": [
+     "Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen",
+     "Freitag 10:00–10:30 ist für alle frei (Kestrel ab 12:00 belegt, Aylin 14:00–15:00, Mara 09:00–10:00, Nele 15:00–17:00)",
+     "Montag–Mittwoch fällt wegen Kestrel-Offsite aus"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":null,\"excluded_days\":[],\"latest_end\":null,\"notes\":[\"Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen\",\"Freitag 10:00–10:30 ist für alle frei (Kestrel ab 12:00 belegt, Aylin 14:00–15:00, Mara 09:00–10:00, Nele 15:00–17:00)\",\"Montag–Mittwoch fällt wegen Kestrel-Offsite aus\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Kein Problem! Mit den Externen sieht es so aus: Mo–Mi sind alle bei der Kestrel-Offsite komplett belegt. Am Donnerstag wären 13:00–15:00 frei, aber von 13:00–14:00 ist Jonas im Bewerbungsgespräch. Am Freitag sind die Kestrel-Leute 12:00–17:00 belegt, also bleibt der Vormittag – und da passt Freitag, 22.01.2027, 10:00–10:30 weiterhin für alle acht. Gleicher Slot wie bisher, nur mit mehr Teilnehmenden. Passt das?\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2918,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 551
+   },
+   "cost_usd": 0.028365,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 7818,
+   "attempt": 1
+  },
+  {
+   "i": 5,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"duration_min\": 30,\n  \"earliest_start\": null,\n  \"excluded_days\": [],\n  \"latest_end\": null,\n  \"notes\": [\n    \"Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen\",\n    \"Freitag 10:00–10:30 ist für alle frei (Kestrel ab 12:00 belegt, Aylin 14:00–15:00, Mara 09:00–10:00, Nele 15:00–17:00)\",\n    \"Montag–Mittwoch fällt wegen Kestrel-Offsite aus\"\n  ],\n  \"open_questions\": [],\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"required_days\": [],\n  \"title\": \"Release-Abstimmung\"\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": null,
+     "excluded_days": [],
+     "latest_end": null,
+     "notes": [
+      "Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen",
+      "Finale Zeit: Freitag 22.01.2027, 10:00–10:30, für alle frei",
+      "Montag–Mittwoch fällt wegen Kestrel-Offsite aus"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Hier ist der finale Vorschlag, der jetzt gilt: „Release-Abstimmung\" am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen und Theo Marquardt. Alle acht sind zu dieser Zeit frei. Sobald du freigibst, verschickt die App die Einladungen."
+   },
+   "errors": [],
+   "reply": "Hier ist der finale Vorschlag, der jetzt gilt: „Release-Abstimmung\" am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen und Theo Marquardt. Alle acht sind zu dieser Zeit frei. Sobald du freigibst, verschickt die App die Einladungen.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": null,
+    "excluded_days": [],
+    "latest_end": null,
+    "notes": [
+     "Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen",
+     "Finale Zeit: Freitag 22.01.2027, 10:00–10:30, für alle frei",
+     "Montag–Mittwoch fällt wegen Kestrel-Offsite aus"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":null,\"excluded_days\":[],\"latest_end\":null,\"notes\":[\"Alle acht Teilnehmenden: Release-Team plus die vier Kestrel-Externen\",\"Finale Zeit: Freitag 22.01.2027, 10:00–10:30, für alle frei\",\"Montag–Mittwoch fällt wegen Kestrel-Offsite aus\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Hier ist der finale Vorschlag, der jetzt gilt: „Release-Abstimmung\\\" am Freitag, 22.01.2027, 10:00–10:30 (30 Minuten) mit Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ines Halvorsen und Theo Marquardt. Alle acht sind zu dieser Zeit frei. Sobald du freigibst, verschickt die App die Einladungen.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3019,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 507
+   },
+   "cost_usd": 0.02777,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6661,
+   "attempt": 1
+  }
+ ]
+}

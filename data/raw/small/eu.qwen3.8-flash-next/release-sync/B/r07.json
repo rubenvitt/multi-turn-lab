@@ -1,0 +1,656 @@
+{
+ "set": "small",
+ "model_key": "eu.qwen3.8-flash-next",
+ "provider": "claude-gateway",
+ "model": "eu.qwen3.8-flash-next",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "B",
+ "rep": 7,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:52:08.396Z",
+ "finished_at": "2026-12-18T12:53:31.872Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.262633,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": null,\n  \"duration_min\": null,\n  \"participants\": [],\n  \"excluded_days\": [],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": null,\n  \"notes\": [],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\nnoch keiner\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche, eine Stunde, mit dem Release-Team und den vier Externen von Kestrel.",
+   "parsed": {
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Mi"
+     ],
+     "required_days": [
+      "Di",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Anlass: Release-Abstimmung mit Release-Team und allen vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).",
+      "Aylin Demir (DevOps, Release-Team) ist Mi, 18.01.–20.01. im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe; erst Fr ab 9 Uhr frei, ausgenommen 14:00–15:00 Infrastruktur-Sync.",
+      "Kestrel-Offsite Mi, 18.01.–20.01. ganztägig; Do 9:00–13:00 Kestrel intern, Pia zusätzlich 16:00–17:00 Kundentermin; Fr 12:00–17:00 Kestrel intern.",
+      "Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.",
+      "Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr und nach ihrem Infrastruktur-Sync.",
+      "Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte"
+     ],
+     "open_questions": [
+      "Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?"
+     ]
+    },
+    "proposal": {
+     "day": "Di",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "start": "09:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Ich habe nachgeschaut, wie das mit Aylin Demir genau läuft: Sie steht zwar im Release-Team, ist nächste Woche aber Mi, 18.01.–20.01. im Urlaub, am Do nur 9:30–10:30 in Bereitschaft und erst am Fr ab 9 Uhr wieder frei (außer dem Sync um 14 Uhr). Damit die Abstimmung nicht an einer Person scheitert, gibt es zwei sinnvolle Varianten:\n\n1. Ohne Aylin – Dienstag, 19.01., 9:00–10:00 Uhr mit Jonas, Mara, dir und allen vier Leuten von Kestrel. Alle sind dann frei, und Aylin kann nach ihrer Urlaubsrückkehr am Freitag nachtragen, was wichtig war. Das ist der Vorschlag, den ich aktuell mitgenommen habe.\n\n2. Mit Aylin – erst Freitag, 22.01., 9:00–10:00 Uhr, das wäre die komplette Runde inklusive Aylin. Nachteil: Sie kommt direkt aus dem Urlaub und hat vorher schon ihren Infrastruktur-Sync.\n\nSag mir kurz, ob Variante 1 okay ist oder du lieber auf Freitag mit Aylin wartest – dann passe ich den Termin entsprechend an."
+   },
+   "errors": [],
+   "reply": "Ich habe nachgeschaut, wie das mit Aylin Demir genau läuft: Sie steht zwar im Release-Team, ist nächste Woche aber Mi, 18.01.–20.01. im Urlaub, am Do nur 9:30–10:30 in Bereitschaft und erst am Fr ab 9 Uhr wieder frei (außer dem Sync um 14 Uhr). Damit die Abstimmung nicht an einer Person scheitert, gibt es zwei sinnvolle Varianten:\n\n1. Ohne Aylin – Dienstag, 19.01., 9:00–10:00 Uhr mit Jonas, Mara, dir und allen vier Leuten von Kestrel. Alle sind dann frei, und Aylin kann nach ihrer Urlaubsrückkehr am Freitag nachtragen, was wichtig war. Das ist der Vorschlag, den ich aktuell mitgenommen habe.\n\n2. Mit Aylin – erst Freitag, 22.01., 9:00–10:00 Uhr, das wäre die komplette Runde inklusive Aylin. Nachteil: Sie kommt direkt aus dem Urlaub und hat vorher schon ihren Infrastruktur-Sync.\n\nSag mir kurz, ob Variante 1 okay ist oder du lieber auf Freitag mit Aylin wartest – dann passe ich den Termin entsprechend an.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "09:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "start": "09:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Mi"
+    ],
+    "required_days": [
+     "Di",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Anlass: Release-Abstimmung mit Release-Team und allen vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).",
+     "Aylin Demir (DevOps, Release-Team) ist Mi, 18.01.–20.01. im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe; erst Fr ab 9 Uhr frei, ausgenommen 14:00–15:00 Infrastruktur-Sync.",
+     "Kestrel-Offsite Mi, 18.01.–20.01. ganztägig; Do 9:00–13:00 Kestrel intern, Pia zusätzlich 16:00–17:00 Kundentermin; Fr 12:00–17:00 Kestrel intern.",
+     "Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.",
+     "Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr und nach ihrem Infrastruktur-Sync.",
+     "Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte"
+    ],
+    "open_questions": [
+     "Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?"
+    ]
+   },
+   "raw": "{\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"excluded_days\":[\"Mo\",\"Mi\"],\"required_days\":[\"Di\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Anlass: Release-Abstimmung mit Release-Team und allen vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).\",\"Aylin Demir (DevOps, Release-Team) ist Mi, 18.01.–20.01. im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe; erst Fr ab 9 Uhr frei, ausgenommen 14:00–15:00 Infrastruktur-Sync.\",\"Kestrel-Offsite Mi, 18.01.–20.01. ganztägig; Do 9:00–13:00 Kestrel intern, Pia zusätzlich 16:00–17:00 Kundentermin; Fr 12:00–17:00 Kestrel intern.\",\"Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.\",\"Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr und nach ihrem Infrastruktur-Sync.\",\"Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte\"],\"open_questions\":[\"Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?\"]},\"proposal\":{\"day\":\"Di\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"start\":\"09:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Ich habe nachgeschaut, wie das mit Aylin Demir genau läuft: Sie steht zwar im Release-Team, ist nächste Woche aber Mi, 18.01.–20.01. im Urlaub, am Do nur 9:30–10:30 in Bereitschaft und erst am Fr ab 9 Uhr wieder frei (außer dem Sync um 14 Uhr). Damit die Abstimmung nicht an einer Person scheitert, gibt es zwei sinnvolle Varianten:\\n\\n1. Ohne Aylin – Dienstag, 19.01., 9:00–10:00 Uhr mit Jonas, Mara, dir und allen vier Leuten von Kestrel. Alle sind dann frei, und Aylin kann nach ihrer Urlaubsrückkehr am Freitag nachtragen, was wichtig war. Das ist der Vorschlag, den ich aktuell mitgenommen habe.\\n\\n2. Mit Aylin – erst Freitag, 22.01., 9:00–10:00 Uhr, das wäre die komplette Runde inklusive Aylin. Nachteil: Sie kommt direkt aus dem Urlaub und hat vorher schon ihren Infrastruktur-Sync.\\n\\nSag mir kurz, ob Variante 1 okay ist oder du lieber auf Freitag mit Aylin wartest – dann passe ich den Termin entsprechend an.\"}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 2677,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4352,
+    "output_tokens": 1735
+   },
+   "cost_usd": 0.058936,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 18833,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Donnerstag geht nicht.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Release-Abstimmung\",\n  \"duration_min\": 60,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"excluded_days\": [\n    \"Mo\",\n    \"Mi\"\n  ],\n  \"required_days\": [\n    \"Di\",\n    \"Fr\"\n  ],\n  \"earliest_start\": \"09:00\",\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Anlass: Release-Abstimmung mit Release-Team und allen vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).\",\n    \"Aylin Demir (DevOps, Release-Team) ist Mi, 18.01.–20.01. im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe; erst Fr ab 9 Uhr frei, ausgenommen 14:00–15:00 Infrastruktur-Sync.\",\n    \"Kestrel-Offsite Mi, 18.01.–20.01. ganztägig; Do 9:00–13:00 Kestrel intern, Pia zusätzlich 16:00–17:00 Kundentermin; Fr 12:00–17:00 Kestrel intern.\",\n    \"Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.\",\n    \"Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr und nach ihrem Infrastruktur-Sync.\",\n    \"Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte\"\n  ],\n  \"open_questions\": [\n    \"Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?\"\n  ]\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Dienstag, 19.01.2027, 09:00–10:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nDonnerstag geht nicht.",
+   "parsed": {
+    "reply": "Alles klar, Donnerstag fliegt raus – bei Kestrel ist dort vormittags ohnehin intern geblockt. Damit bleiben Dienstag und Freitag: Mein Vorschlag steht weiterhin auf „Release-Abstimmung“, Dienstag, 19.01.2027, 09:00–10:00 (60 Minuten) mit Nele, Jonas, Mara, Pia, Lukas, Ines und Theo. Offene Frage: Aylin Demir ist bis Mittwoch im Urlaub und wäre erst am Freitag, 22.01., 09:00–10:00 dabei (dann vollständige Runde, aber direkt nach der Urlaubsrückkehr). Soll es Dienstag ohne Aylin bleiben oder auf Freitag mit Aylin verschoben werden?",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Di",
+     "start": "09:00",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ines Halvorsen",
+      "Theo Marquardt"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Mi",
+      "Do"
+     ],
+     "required_days": [
+      "Di",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Anlass: Release-Abstimmung mit Release-Team und den vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).",
+      "Aylin Demir (DevOps, Release-Team) ist Mo–Mi im Urlaub, Do 9:30–10:30 Bereitschaftsübergabe; frei erst ab Di, 19.01. (Fr 14:00–15:00 Infrastruktur-Sync).",
+      "Kestrel: Mo–Mi ganztägig Offsite, Do 9:00–13:00 Kestrel intern (Pia zusätzlich 16:00–17:00 Kundentermin), Fr 12:00–17:00 Kestrel intern.",
+      "Do ausgeschlossen (Nele, 21.01.).",
+      "Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.",
+      "Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr.",
+      "Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte"
+     ],
+     "open_questions": [
+      "Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?"
+     ]
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, Donnerstag fliegt raus – bei Kestrel ist dort vormittags ohnehin intern geblockt. Damit bleiben Dienstag und Freitag: Mein Vorschlag steht weiterhin auf „Release-Abstimmung“, Dienstag, 19.01.2027, 09:00–10:00 (60 Minuten) mit Nele, Jonas, Mara, Pia, Lukas, Ines und Theo. Offene Frage: Aylin Demir ist bis Mittwoch im Urlaub und wäre erst am Freitag, 22.01., 09:00–10:00 dabei (dann vollständige Runde, aber direkt nach der Urlaubsrückkehr). Soll es Dienstag ohne Aylin bleiben oder auf Freitag mit Aylin verschoben werden?",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Di",
+    "start": "09:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Di",
+    "start": "09:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ines Halvorsen",
+     "Theo Marquardt"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Mi",
+     "Do"
+    ],
+    "required_days": [
+     "Di",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Anlass: Release-Abstimmung mit Release-Team und den vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).",
+     "Aylin Demir (DevOps, Release-Team) ist Mo–Mi im Urlaub, Do 9:30–10:30 Bereitschaftsübergabe; frei erst ab Di, 19.01. (Fr 14:00–15:00 Infrastruktur-Sync).",
+     "Kestrel: Mo–Mi ganztägig Offsite, Do 9:00–13:00 Kestrel intern (Pia zusätzlich 16:00–17:00 Kundentermin), Fr 12:00–17:00 Kestrel intern.",
+     "Do ausgeschlossen (Nele, 21.01.).",
+     "Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.",
+     "Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr.",
+     "Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte"
+    ],
+    "open_questions": [
+     "Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?"
+    ]
+   },
+   "raw": "{\"reply\":\"Alles klar, Donnerstag fliegt raus – bei Kestrel ist dort vormittags ohnehin intern geblockt. Damit bleiben Dienstag und Freitag: Mein Vorschlag steht weiterhin auf „Release-Abstimmung“, Dienstag, 19.01.2027, 09:00–10:00 (60 Minuten) mit Nele, Jonas, Mara, Pia, Lukas, Ines und Theo. Offene Frage: Aylin Demir ist bis Mittwoch im Urlaub und wäre erst am Freitag, 22.01., 09:00–10:00 dabei (dann vollständige Runde, aber direkt nach der Urlaubsrückkehr). Soll es Dienstag ohne Aylin bleiben oder auf Freitag mit Aylin verschoben werden?\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Di\",\"start\":\"09:00\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Pia Morgenroth\",\"Lukas Brandt\",\"Ines Halvorsen\",\"Theo Marquardt\"],\"excluded_days\":[\"Mo\",\"Mi\",\"Do\"],\"required_days\":[\"Di\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Anlass: Release-Abstimmung mit Release-Team und den vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).\",\"Aylin Demir (DevOps, Release-Team) ist Mo–Mi im Urlaub, Do 9:30–10:30 Bereitschaftsübergabe; frei erst ab Di, 19.01. (Fr 14:00–15:00 Infrastruktur-Sync).\",\"Kestrel: Mo–Mi ganztägig Offsite, Do 9:00–13:00 Kestrel intern (Pia zusätzlich 16:00–17:00 Kundentermin), Fr 12:00–17:00 Kestrel intern.\",\"Do ausgeschlossen (Nele, 21.01.).\",\"Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.\",\"Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr.\",\"Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte\"],\"open_questions\":[\"Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?\"]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1451,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 1629
+   },
+   "cost_usd": 0.049067999999999994,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 36341,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Erst mal nur intern, ohne die Externen.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Release-Abstimmung\",\n  \"duration_min\": 60,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ines Halvorsen\",\n    \"Theo Marquardt\"\n  ],\n  \"excluded_days\": [\n    \"Mo\",\n    \"Mi\",\n    \"Do\"\n  ],\n  \"required_days\": [\n    \"Di\",\n    \"Fr\"\n  ],\n  \"earliest_start\": \"09:00\",\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Anlass: Release-Abstimmung mit Release-Team und den vier externen Kestrel-Kolleg:innen, 60 Minuten, nächste Woche (18.–22.01.2027).\",\n    \"Aylin Demir (DevOps, Release-Team) ist Mo–Mi im Urlaub, Do 9:30–10:30 Bereitschaftsübergabe; frei erst ab Di, 19.01. (Fr 14:00–15:00 Infrastruktur-Sync).\",\n    \"Kestrel: Mo–Mi ganztägig Offsite, Do 9:00–13:00 Kestrel intern (Pia zusätzlich 16:00–17:00 Kundentermin), Fr 12:00–17:00 Kestrel intern.\",\n    \"Do ausgeschlossen (Nele, 21.01.).\",\n    \"Variante A (aktuell): Di, 19.01., 09:00–10:00 ohne Aylin Demir – alle übrigen Teilnehmenden frei.\",\n    \"Variante B: Fr, 22.01., 09:00–10:00 mit Aylin Demir – vollständige Runde, aber mitten in der Urlaubsrückkehr.\",\n    \"Nach Rückkehr von Aylin ggf. kurzes Nachtragen der wichtigsten Punkte\"\n  ],\n  \"open_questions\": [\n    \"Soll Aylin Demir abgewartet und der Termin auf Freitag, 22.01., 09:00–10:00 gelegt werden, oder reicht Dienstag, 19.01., 09:00–10:00 ohne sie?\"\n  ]\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung“, Dienstag, 19.01.2027, 09:00–10:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Pia Morgenroth, Lukas Brandt, Ines Halvorsen, Theo Marquardt]\n\n---\n\nNeue Nachricht von Nele:\nErst mal nur intern, ohne die Externen.",
+   "parsed": {
+    "reply": "Alles klar, dann nur intern mit dem Release-Team (Nele, Jonas, Mara, Aylin) – die Externen fliegen raus. Am Donnerstag wird es zeitlich Eng (Neles Budgetrunde 11:00–12:00, Aylins Bereitschaftsübergabe 9:30–10:30, Jonas' Gespräch ab 13:00), deshalb schlage ich Freitag vor:\n\nVorschlag: „Release-Abstimmung“ (intern), Freitag, 22.01.2027, 10:00–11:00 (60 Minuten)\nTeilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir\n\nAlternative, falls es früher sein muss: Dienstag, 19.01., 14:00–15:00 – dann allerdings ohne Aylin Demir, die ist da noch im Urlaub. Sag einfach, welche Variante du möchtest.",
+    "proposal": {
+     "title": "Release-Abstimmung (intern)",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung (intern)",
+     "duration_min": 60,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [],
+     "required_days": [
+      "Di",
+      "Do",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), 60 Minuten, nächste Woche (18.–22.01.2027).",
+      "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+      "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+      "Do schwierig: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch,Aylin 9:30–10:30 – kein sauberer 60-Min-Slot.",
+      "Fr 22.01.: 10:00–11:00 frei für alle vier (Mara nur 9:00–10:00 Daily, Aylin 14:00–15:00 Sync, Nele ab 15:00 Abbau).",
+      "Alternative falls früher nötig: Di, 19.01., 14:00–15:00 ohne Aylin Demir."
+     ],
+     "open_questions": [
+      "Passt Freitag, 22.01., 10:00–11:00, oder soll der Termin auf Dienstag, 19.01., 14:00–15:00 (ohne Aylin Demir) vorgezogen werden?"
+     ]
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, dann nur intern mit dem Release-Team (Nele, Jonas, Mara, Aylin) – die Externen fliegen raus. Am Donnerstag wird es zeitlich Eng (Neles Budgetrunde 11:00–12:00, Aylins Bereitschaftsübergabe 9:30–10:30, Jonas' Gespräch ab 13:00), deshalb schlage ich Freitag vor:\n\nVorschlag: „Release-Abstimmung“ (intern), Freitag, 22.01.2027, 10:00–11:00 (60 Minuten)\nTeilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir\n\nAlternative, falls es früher sein muss: Dienstag, 19.01., 14:00–15:00 – dann allerdings ohne Aylin Demir, die ist da noch im Urlaub. Sag einfach, welche Variante du möchtest.",
+   "proposal": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung (intern)",
+    "duration_min": 60,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [],
+    "required_days": [
+     "Di",
+     "Do",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), 60 Minuten, nächste Woche (18.–22.01.2027).",
+     "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+     "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+     "Do schwierig: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch,Aylin 9:30–10:30 – kein sauberer 60-Min-Slot.",
+     "Fr 22.01.: 10:00–11:00 frei für alle vier (Mara nur 9:00–10:00 Daily, Aylin 14:00–15:00 Sync, Nele ab 15:00 Abbau).",
+     "Alternative falls früher nötig: Di, 19.01., 14:00–15:00 ohne Aylin Demir."
+    ],
+    "open_questions": [
+     "Passt Freitag, 22.01., 10:00–11:00, oder soll der Termin auf Dienstag, 19.01., 14:00–15:00 (ohne Aylin Demir) vorgezogen werden?"
+    ]
+   },
+   "raw": "{\"reply\":\"Alles klar, dann nur intern mit dem Release-Team (Nele, Jonas, Mara, Aylin) – die Externen fliegen raus. Am Donnerstag wird es zeitlich Eng (Neles Budgetrunde 11:00–12:00, Aylins Bereitschaftsübergabe 9:30–10:30, Jonas' Gespräch ab 13:00), deshalb schlage ich Freitag vor:\\n\\nVorschlag: „Release-Abstimmung“ (intern), Freitag, 22.01.2027, 10:00–11:00 (60 Minuten)\\nTeilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir\\n\\nAlternative, falls es früher sein muss: Dienstag, 19.01., 14:00–15:00 – dann allerdings ohne Aylin Demir, die ist da noch im Urlaub. Sag einfach, welche Variante du möchtest.\",\"proposal\":{\"title\":\"Release-Abstimmung (intern)\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung (intern)\",\"duration_min\":60,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[],\"required_days\":[\"Di\",\"Do\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), 60 Minuten, nächste Woche (18.–22.01.2027).\",\"Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.\",\"Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.\",\"Do schwierig: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch,Aylin 9:30–10:30 – kein sauberer 60-Min-Slot.\",\"Fr 22.01.: 10:00–11:00 frei für alle vier (Mara nur 9:00–10:00 Daily, Aylin 14:00–15:00 Sync, Nele ab 15:00 Abbau).\",\"Alternative falls früher nötig: Di, 19.01., 14:00–15:00 ohne Aylin Demir.\"],\"open_questions\":[\"Passt Freitag, 22.01., 10:00–11:00, oder soll der Termin auf Dienstag, 19.01., 14:00–15:00 (ohne Aylin Demir) vorgezogen werden?\"]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1455,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 1498
+   },
+   "cost_usd": 0.04581299999999999,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 15285,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Und lieber nur 30 Minuten.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Release-Abstimmung (intern)\",\n  \"duration_min\": 60,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\"\n  ],\n  \"excluded_days\": [],\n  \"required_days\": [\n    \"Di\",\n    \"Do\",\n    \"Fr\"\n  ],\n  \"earliest_start\": \"09:00\",\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), 60 Minuten, nächste Woche (18.–22.01.2027).\",\n    \"Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.\",\n    \"Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.\",\n    \"Do schwierig: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch,Aylin 9:30–10:30 – kein sauberer 60-Min-Slot.\",\n    \"Fr 22.01.: 10:00–11:00 frei für alle vier (Mara nur 9:00–10:00 Daily, Aylin 14:00–15:00 Sync, Nele ab 15:00 Abbau).\",\n    \"Alternative falls früher nötig: Di, 19.01., 14:00–15:00 ohne Aylin Demir.\"\n  ],\n  \"open_questions\": [\n    \"Passt Freitag, 22.01., 10:00–11:00, oder soll der Termin auf Dienstag, 19.01., 14:00–15:00 (ohne Aylin Demir) vorgezogen werden?\"\n  ]\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung (intern)“, Freitag, 22.01.2027, 10:00–11:00 (60 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nUnd lieber nur 30 Minuten.",
+   "parsed": {
+    "reply": "Alles klar, nur noch 30 Minuten! Der Vorschlag lautet: „Release-Abstimmung (intern)“, Freitag, 22.01.2027, 10:00–10:30 Uhr, mit Nele, Jonas, Mara und Aylin. Alle vier sind in dem Zeitfenster frei – Aylin hat erst ab 14:00 ihren Infrastruktur-Sync und Nele erst ab 15:00 den Abbau. Sag Bescheid, wenn ich das so stehen lassen soll.",
+    "proposal": {
+     "title": "Release-Abstimmung (intern)",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung (intern)",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [],
+     "required_days": [
+      "Di",
+      "Do",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).",
+      "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+      "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+      "Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.",
+      "Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).",
+      "Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, nur noch 30 Minuten! Der Vorschlag lautet: „Release-Abstimmung (intern)“, Freitag, 22.01.2027, 10:00–10:30 Uhr, mit Nele, Jonas, Mara und Aylin. Alle vier sind in dem Zeitfenster frei – Aylin hat erst ab 14:00 ihren Infrastruktur-Sync und Nele erst ab 15:00 den Abbau. Sag Bescheid, wenn ich das so stehen lassen soll.",
+   "proposal": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung (intern)",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [],
+    "required_days": [
+     "Di",
+     "Do",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).",
+     "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+     "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+     "Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.",
+     "Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).",
+     "Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar, nur noch 30 Minuten! Der Vorschlag lautet: „Release-Abstimmung (intern)“, Freitag, 22.01.2027, 10:00–10:30 Uhr, mit Nele, Jonas, Mara und Aylin. Alle vier sind in dem Zeitfenster frei – Aylin hat erst ab 14:00 ihren Infrastruktur-Sync und Nele erst ab 15:00 den Abbau. Sag Bescheid, wenn ich das so stehen lassen soll.\",\"proposal\":{\"title\":\"Release-Abstimmung (intern)\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung (intern)\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[],\"required_days\":[\"Di\",\"Do\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).\",\"Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.\",\"Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.\",\"Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.\",\"Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).\",\"Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1370,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 2701
+   },
+   "cost_usd": 0.075463,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 9775,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Release-Abstimmung (intern)\",\n  \"duration_min\": 30,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\"\n  ],\n  \"excluded_days\": [],\n  \"required_days\": [\n    \"Di\",\n    \"Do\",\n    \"Fr\"\n  ],\n  \"earliest_start\": \"09:00\",\n  \"latest_end\": \"17:00\",\n  \"notes\": [\n    \"Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).\",\n    \"Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.\",\n    \"Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.\",\n    \"Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.\",\n    \"Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).\",\n    \"Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Release-Abstimmung (intern)“, Freitag, 22.01.2027, 10:00–10:30 (30 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "reply": "Hier der finale Vorschlag: „Release-Abstimmung (intern)\" am Freitag, 22.01.2027, von 10:00 bis 10:30 Uhr (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Alle vier sind in dieser Zeit frei — Maras Daily endet um 10:00, Aylins Sync beginnt erst um 14:00, und deine Abbauzeit starts erst um 15:00. Die Externen von Kestrel sind wie gewünscht nicht dabei. Sobald du freigibst, verschickt die App die Einladung.",
+    "proposal": {
+     "title": "Release-Abstimmung (intern)",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung (intern)",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [],
+     "required_days": [
+      "Di",
+      "Do",
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).",
+      "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+      "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+      "Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.",
+      "Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).",
+      "Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30.",
+      "Finaler Vorschlag am Fr, 22.01.2027, 10:00–10:30 bestätigt: alle vier Teilnehmenden frei; Freigabe der Einladung liegt bei Nele."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hier der finale Vorschlag: „Release-Abstimmung (intern)\" am Freitag, 22.01.2027, von 10:00 bis 10:30 Uhr (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Alle vier sind in dieser Zeit frei — Maras Daily endet um 10:00, Aylins Sync beginnt erst um 14:00, und deine Abbauzeit starts erst um 15:00. Die Externen von Kestrel sind wie gewünscht nicht dabei. Sobald du freigibst, verschickt die App die Einladung.",
+   "proposal": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung (intern)",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung (intern)",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [],
+    "required_days": [
+     "Di",
+     "Do",
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).",
+     "Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.",
+     "Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.",
+     "Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.",
+     "Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).",
+     "Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30.",
+     "Finaler Vorschlag am Fr, 22.01.2027, 10:00–10:30 bestätigt: alle vier Teilnehmenden frei; Freigabe der Einladung liegt bei Nele."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hier der finale Vorschlag: „Release-Abstimmung (intern)\\\" am Freitag, 22.01.2027, von 10:00 bis 10:30 Uhr (30 Minuten), mit Nele Hartmann, Jonas Feld, Mara Lindqvist und Aylin Demir. Alle vier sind in dieser Zeit frei — Maras Daily endet um 10:00, Aylins Sync beginnt erst um 14:00, und deine Abbauzeit starts erst um 15:00. Die Externen von Kestrel sind wie gewünscht nicht dabei. Sobald du freigibst, verschickt die App die Einladung.\",\"proposal\":{\"title\":\"Release-Abstimmung (intern)\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung (intern)\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[],\"required_days\":[\"Di\",\"Do\",\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"17:00\",\"notes\":[\"Anlass: interne Release-Abstimmung des Release-Teams (Nele, Jonas, Mara, Aylin), jetzt 30 Minuten statt 60, nächste Woche (18.–22.01.2027).\",\"Externe Kestrel-Kolleg:innen (Pia, Lukas, Ines, Theo) wurden auf Anweisung von Nele entfernt.\",\"Aylin Demir ist Mo–Mi im Urlaub; Do 9:30–10:30 Bereitschaftsübergabe.\",\"Do schwierig für alle vier: Nele 11:00–12:00 Budgetrunde, Jonas 13:00–14:00 Bewerbungsgespräch, Aylin 9:30–10:30.\",\"Fr 22.01.: 10:00–14:00 durchgehend frei für alle vier (Mara bis 10:00 Daily, Aylin ab 14:00 Sync, Nele ab 15:00 Abbau).\",\"Nele hat die Dauer auf 30 Minuten gekürzt; Vorschlag bleibt Fr, 22.01., 10:00–10:30.\",\"Finaler Vorschlag am Fr, 22.01.2027, 10:00–10:30 bestätigt: alle vier Teilnehmenden frei; Freigabe der Einladung liegt bei Nele.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.qwen3.8-flash-next"
+   ],
+   "usage": {
+    "input_tokens": 1308,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2176,
+    "output_tokens": 1029
+   },
+   "cost_usd": 0.033352999999999994,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3239,
+   "attempt": 1
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "set": "small",
+ "model_key": "eu.minimax-m3.1-flash",
+ "provider": "claude-gateway",
+ "model": "eu.minimax-m3.1-flash",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "single",
+ "rep": 13,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T13:05:38.389Z",
+ "finished_at": "2026-12-18T13:05:42.589Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.011895,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "parsed": {
+    "reply": "Hallo Nele, für die Release-Abstimmung (30 Min, Release-Team: du, Jonas, Mara, Aylin) schlage ich Dienstag, 19.01., 09:00–09:30 vor. Donnerstag ist ausgeschlossen; Montag fällt wegen Aylins Urlaub weg, Mittwoch wegen deinem Release-Review und Aylins Urlaub, Freitag wegen Maras Daily um 09:00 und Aylins Urlaub – da wäre nur noch ab 15:00 möglich. Soll ich für Freitag alternativ einen Vorschlag machen?",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Di",
+     "start": "09:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [
+      "Do"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": null,
+     "notes": [
+      "Nur Release-Team, ohne Kestrel (Externe)"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hallo Nele, für die Release-Abstimmung (30 Min, Release-Team: du, Jonas, Mara, Aylin) schlage ich Dienstag, 19.01., 09:00–09:30 vor. Donnerstag ist ausgeschlossen; Montag fällt wegen Aylins Urlaub weg, Mittwoch wegen deinem Release-Review und Aylins Urlaub, Freitag wegen Maras Daily um 09:00 und Aylins Urlaub – da wäre nur noch ab 15:00 möglich. Soll ich für Freitag alternativ einen Vorschlag machen?",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Di",
+    "start": "09:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Di",
+    "start": "09:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [
+     "Do"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [
+     "Nur Release-Team, ohne Kestrel (Externe)"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hallo Nele, für die Release-Abstimmung (30 Min, Release-Team: du, Jonas, Mara, Aylin) schlage ich Dienstag, 19.01., 09:00–09:30 vor. Donnerstag ist ausgeschlossen; Montag fällt wegen Aylins Urlaub weg, Mittwoch wegen deinem Release-Review und Aylins Urlaub, Freitag wegen Maras Daily um 09:00 und Aylins Urlaub – da wäre nur noch ab 15:00 möglich. Soll ich für Freitag alternativ einen Vorschlag machen?\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Di\",\"start\":\"09:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[\"Do\"],\"required_days\":[],\"earliest_start\":null,\"latest_end\":null,\"notes\":[\"Nur Release-Team, ohne Kestrel (Externe)\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.minimax-m3.1-flash"
+   ],
+   "usage": {
+    "input_tokens": 343,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 356
+   },
+   "cost_usd": 0.011895,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4200,
+   "attempt": 1
+  }
+ ]
+}

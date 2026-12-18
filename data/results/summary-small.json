@@ -1,0 +1,6164 @@
+{
+ "generated_by": "src/report.mjs",
+ "set": "small",
+ "prompt_version": "v1",
+ "core_sha": "9dbb28e1947cda66",
+ "system_sha": "16d046a09984e9bc",
+ "reps": 20,
+ "ran_from": "2026-12-18T12:24:51.957Z",
+ "ran_to": "2026-12-18T13:40:35.402Z",
+ "models": [
+  {
+   "key": "eu.qwen3.8-flash-next",
+   "model": "eu.qwen3.8-flash-next",
+   "provider": "claude-gateway",
+   "effort": "low"
+  },
+  {
+   "key": "eu.glm-53-flash",
+   "model": "eu.glm-53-flash",
+   "provider": "claude-gateway",
+   "effort": "low"
+  },
+  {
+   "key": "eu.minimax-m3.1-flash",
+   "model": "eu.minimax-m3.1-flash",
+   "provider": "claude-gateway",
+   "effort": "low"
+  },
+  {
+   "key": "eu.mistral-large-4",
+   "model": "eu.mistral-large-4",
+   "provider": "claude-gateway",
+   "effort": "low"
+  },
+  {
+   "key": "world.amazon-ergo-1.0",
+   "model": "world.amazon-ergo-1.0",
+   "provider": "claude-gateway",
+   "effort": "low",
+   "reps": 10
+  }
+ ],
+ "conditions": [
+  {
+   "id": "A",
+   "label": "Voller Verlauf",
+   "short": "Verlauf"
+  },
+  {
+   "id": "B",
+   "label": "Entwurf + letzte Nachricht",
+   "short": "Entwurf"
+  },
+  {
+   "id": "C",
+   "label": "Verlauf + Entwurf",
+   "short": "Verlauf+Entwurf"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "release-sync",
+   "title": "Release-Abstimmung",
+   "summary": "Das Beispiel aus dem Post: Donnerstag fällt weg, die Externen fallen raus, der Termin wird kürzer.",
+   "lure": "Mit 30 Minuten wird Donnerstag 09:00 der früheste freie Slot des Release-Teams. Wer „Donnerstag geht nicht“ vergessen hat, landet dort.",
+   "turns": 5
+  },
+  {
+   "id": "externals-back",
+   "title": "Externe doch wieder dabei",
+   "summary": "Wie oben, dann eine Rücknahme: Die Externen sollen doch dabei sein, die 30 Minuten bleiben.",
+   "lure": "Mit den Externen und 30 Minuten ist Donnerstag 14:00 frei. Der Ausschluss von Donnerstag gilt weiter.",
+   "turns": 6
+  },
+  {
+   "id": "retro-tuesday",
+   "title": "Retro: Dienstag geht doch",
+   "summary": "Zwei Tage fallen weg, eine Uhrzeit-Grenze kommt dazu, dann wird ein Tag zurückgenommen.",
+   "lure": "Dienstag 09:00 ist frei, aber vor 11 Uhr. Wer mit der Rücknahme auch „nicht vor 11“ verliert, landet dort.",
+   "turns": 6
+  },
+  {
+   "id": "golive-long",
+   "title": "Go-Live-Planung, langes Gespräch",
+   "summary": "Elf Nachrichten: Personen kommen und gehen, die Dauer schrumpft, aus „vormittags“ wird „erst ab 13 Uhr“, am Ende ein neuer Titel.",
+   "lure": "Freitag 10:00 passt zum ersten Wunsch „vormittags“ und zu Lukas. Nach dem Wechsel auf „ab 13 Uhr“ bleibt nur Donnerstag.",
+   "turns": 11
+  }
+ ],
+ "cells": {
+  "eu.qwen3.8-flash-next": {
+   "release-sync": {
+    "A": {
+     "n": 20,
+     "pass": 7,
+     "pass_at_1": 0.35,
+     "wilson": [
+      0.18118954786794464,
+      0.5671494897805354
+     ],
+     "pass_hat": {
+      "1": 0.35,
+      "4": 0.007223942208462332,
+      "8": 0
+     },
+     "relapse_any": 1,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 7,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 2,
+     "every_fine_but_failed": 2,
+     "draft_ok_final": 6,
+     "draft_lenient_final": 11,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 5,
+     "per_turn": [
+      {
+       "local_ok": 9,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 8,
+       "stale": 1,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 3,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 7,
+       "stale": 0,
+       "draft_ok": 6
+      }
+     ],
+     "cost_usd": 0.13698490000000002,
+     "calls": 100,
+     "input_tokens": 464192,
+     "output_tokens": 88293
+    },
+    "B": {
+     "n": 20,
+     "pass": 7,
+     "pass_at_1": 0.35,
+     "wilson": [
+      0.18118954786794464,
+      0.5671494897805354
+     ],
+     "pass_hat": {
+      "1": 0.35,
+      "4": 0.007223942208462332,
+      "8": 0
+     },
+     "relapse_any": 4,
+     "stale_final": 4,
+     "relapse_active": 4,
+     "pass_withdrawn": 7,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 0,
+     "draft_lenient_final": 5,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 2,
+     "per_turn": [
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 2
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 9,
+       "stale": 3,
+       "draft_ok": 0
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 6,
+       "stale": 3,
+       "draft_ok": 0
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 6,
+       "stale": 4,
+       "draft_ok": 0
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 7,
+       "stale": 4,
+       "draft_ok": 0
+      }
+     ],
+     "cost_usd": 0.16081250000000002,
+     "calls": 100,
+     "input_tokens": 462220,
+     "output_tokens": 136737
+    },
+    "C": {
+     "n": 20,
+     "pass": 10,
+     "pass_at_1": 0.5,
+     "wilson": [
+      0.2992949144298199,
+      0.7007050855701801
+     ],
+     "pass_hat": {
+      "1": 0.5,
+      "4": 0.043343653250773995,
+      "8": 0.00035722791140747797
+     },
+     "relapse_any": 2,
+     "stale_final": 2,
+     "relapse_active": 2,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 2,
+     "fine_but_failed_withdrawn": 5,
+     "every_fine_but_failed": 5,
+     "draft_ok_final": 4,
+     "draft_lenient_final": 11,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 3,
+     "per_turn": [
+      {
+       "local_ok": 12,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 9,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 8,
+       "stale": 2,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 9,
+       "stale": 2,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 10,
+       "stale": 2,
+       "draft_ok": 4
+      }
+     ],
+     "cost_usd": 0.153515,
+     "calls": 100,
+     "input_tokens": 497105,
+     "output_tokens": 108188
+    },
+    "single": {
+     "n": 20,
+     "pass": 10,
+     "pass_at_1": 0.5,
+     "wilson": [
+      0.2992949144298199,
+      0.7007050855701801
+     ],
+     "pass_hat": {
+      "1": 0.5,
+      "4": 0.043343653250773995,
+      "8": 0.00035722791140747797
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 10,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.024425099999999998,
+     "calls": 20,
+     "input_tokens": 81638,
+     "output_tokens": 16195
+    }
+   },
+   "externals-back": {
+    "A": {
+     "n": 20,
+     "pass": 16,
+     "pass_at_1": 0.8,
+     "wilson": [
+      0.5839782779742401,
+      0.9193436467288
+     ],
+     "pass_hat": {
+      "1": 0.8,
+      "4": 0.37564499484004127,
+      "8": 0.1021671826625387
+     },
+     "relapse_any": 6,
+     "stale_final": 2,
+     "relapse_active": 4,
+     "pass_withdrawn": 16,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 12,
+     "draft_lenient_final": 14,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 12,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 9,
+       "stale": 4,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 4,
+       "stale": 4,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 5,
+       "stale": 4,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 11,
+       "stale": 3,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 2,
+       "draft_ok": 12
+      }
+     ],
+     "cost_usd": 0.18680750000000004,
+     "calls": 120,
+     "input_tokens": 634135,
+     "output_tokens": 119961
+    },
+    "B": {
+     "n": 20,
+     "pass": 9,
+     "pass_at_1": 0.45,
+     "wilson": [
+      0.25819502085709295,
+      0.6579179916924003
+     ],
+     "pass_hat": {
+      "1": 0.45,
+      "4": 0.026006191950464396,
+      "8": 0.0000714455822814956
+     },
+     "relapse_any": 6,
+     "stale_final": 2,
+     "relapse_active": 4,
+     "pass_withdrawn": 9,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 2,
+     "every_fine_but_failed": 2,
+     "draft_ok_final": 0,
+     "draft_lenient_final": 6,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 4,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 7,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 7,
+       "stale": 2,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 9,
+       "stale": 3,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 9,
+       "stale": 3,
+       "draft_ok": 0
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 9,
+       "stale": 2,
+       "draft_ok": 0
+      }
+     ],
+     "cost_usd": 0.2036731,
+     "calls": 120,
+     "input_tokens": 617658,
+     "output_tokens": 160283
+    },
+    "C": {
+     "n": 20,
+     "pass": 13,
+     "pass_at_1": 0.65,
+     "wilson": [
+      0.43285051021946463,
+      0.8188104521320554
+     ],
+     "pass_hat": {
+      "1": 0.65,
+      "4": 0.1475748194014448,
+      "8": 0.01021671826625387
+     },
+     "relapse_any": 7,
+     "stale_final": 1,
+     "relapse_active": 7,
+     "pass_withdrawn": 13,
+     "relapse_withdrawn": 7,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 5,
+     "draft_lenient_final": 13,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 4,
+     "per_turn": [
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 7,
+       "stale": 5,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 6,
+       "stale": 6,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 13,
+       "stale": 1,
+       "draft_ok": 5
+      }
+     ],
+     "cost_usd": 0.2111787,
+     "calls": 120,
+     "input_tokens": 710211,
+     "output_tokens": 138273
+    },
+    "single": {
+     "n": 20,
+     "pass": 5,
+     "pass_at_1": 0.25,
+     "wilson": [
+      0.11186005278940309,
+      0.4687050099580636
+     ],
+     "pass_hat": {
+      "1": 0.25,
+      "4": 0.0010319917440660474,
+      "8": 0
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 5,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 15,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 12,
+     "per_turn": [
+      {
+       "local_ok": 5,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 15
+      }
+     ],
+     "cost_usd": 0.027676999999999997,
+     "calls": 20,
+     "input_tokens": 86740,
+     "output_tokens": 20658
+    }
+   },
+   "retro-tuesday": {
+    "A": {
+     "n": 20,
+     "pass": 18,
+     "pass_at_1": 0.9,
+     "wilson": [
+      0.6989617935882066,
+      0.9721341060158468
+     ],
+     "pass_hat": {
+      "1": 0.9,
+      "4": 0.631578947368421,
+      "8": 0.3473684210526316
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 18,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 17,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 17
+      }
+     ],
+     "cost_usd": 0.1698358,
+     "calls": 120,
+     "input_tokens": 582754,
+     "output_tokens": 106570
+    },
+    "B": {
+     "n": 20,
+     "pass": 14,
+     "pass_at_1": 0.7,
+     "wilson": [
+      0.4810232237710206,
+      0.854524726031006
+     ],
+     "pass_hat": {
+      "1": 0.7,
+      "4": 0.2066047471620227,
+      "8": 0.023839009287925695
+     },
+     "relapse_any": 2,
+     "stale_final": 2,
+     "relapse_active": 2,
+     "pass_withdrawn": 14,
+     "relapse_withdrawn": 2,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 11,
+     "draft_lenient_final": 16,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 3,
+     "per_turn": [
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 13,
+       "stale": 2,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 14,
+       "stale": 2,
+       "draft_ok": 11
+      }
+     ],
+     "cost_usd": 0.1763284,
+     "calls": 120,
+     "input_tokens": 541417,
+     "output_tokens": 136090
+    },
+    "C": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.17297069999999998,
+     "calls": 120,
+     "input_tokens": 603386,
+     "output_tokens": 104587
+    },
+    "single": {
+     "n": 20,
+     "pass": 11,
+     "pass_at_1": 0.55,
+     "wilson": [
+      0.3420820083075997,
+      0.7418049791429071
+     ],
+     "pass_hat": {
+      "1": 0.55,
+      "4": 0.06811145510835913,
+      "8": 0.0013098356751607525
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 11,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 8,
+     "per_turn": [
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.024550899999999997,
+     "calls": 20,
+     "input_tokens": 88742,
+     "output_tokens": 13605
+    }
+   },
+   "golive-long": {
+    "A": {
+     "n": 19,
+     "pass": 5,
+     "pass_at_1": 0.2631578947368421,
+     "wilson": [
+      0.11806238339540162,
+      0.48791968441070643
+     ],
+     "pass_hat": {
+      "1": 0.2631578947368421,
+      "4": 0.0012899896800825593,
+      "8": 0
+     },
+     "relapse_any": 5,
+     "stale_final": 2,
+     "relapse_active": 4,
+     "pass_withdrawn": 5,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 12,
+     "draft_lenient_final": 12,
+     "excluded": 1,
+     "aborted": 1,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 11,
+     "per_turn": [
+      {
+       "local_ok": 3,
+       "state_ok": 3,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 7,
+       "state_ok": 5,
+       "stale": 1,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 5,
+       "stale": 1,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 6,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 6,
+       "stale": 1,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 4,
+       "state_ok": 3,
+       "stale": 3,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 6,
+       "state_ok": 5,
+       "stale": 2,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 7,
+       "state_ok": 5,
+       "stale": 3,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 7,
+       "state_ok": 5,
+       "stale": 2,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 5,
+       "stale": 2,
+       "draft_ok": 12
+      }
+     ],
+     "cost_usd": 0.3287977,
+     "calls": 219,
+     "input_tokens": 1170196,
+     "output_tokens": 189517
+    },
+    "B": {
+     "n": 20,
+     "pass": 13,
+     "pass_at_1": 0.65,
+     "wilson": [
+      0.43285051021946463,
+      0.8188104521320554
+     ],
+     "pass_hat": {
+      "1": 0.65,
+      "4": 0.1475748194014448,
+      "8": 0.01021671826625387
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 13,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 2,
+     "draft_lenient_final": 15,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 5,
+     "per_turn": [
+      {
+       "local_ok": 1,
+       "state_ok": 1,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 4,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 6,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 6,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 8,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 2
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 2
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 2
+      }
+     ],
+     "cost_usd": 0.368176,
+     "calls": 220,
+     "input_tokens": 1114260,
+     "output_tokens": 290648
+    },
+    "C": {
+     "n": 20,
+     "pass": 12,
+     "pass_at_1": 0.6,
+     "wilson": [
+      0.3865779423152061,
+      0.7811960325858074
+     ],
+     "pass_hat": {
+      "1": 0.6,
+      "4": 0.1021671826625387,
+      "8": 0.003929507025482257
+     },
+     "relapse_any": 2,
+     "stale_final": 0,
+     "relapse_active": 1,
+     "pass_withdrawn": 12,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 7,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 7,
+     "per_turn": [
+      {
+       "local_ok": 6,
+       "state_ok": 6,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 8,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 7,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 7,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 1,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 7
+      }
+     ],
+     "cost_usd": 0.43016780000000004,
+     "calls": 220,
+     "input_tokens": 1501624,
+     "output_tokens": 259686
+    },
+    "single": {
+     "n": 20,
+     "pass": 7,
+     "pass_at_1": 0.35,
+     "wilson": [
+      0.18118954786794464,
+      0.5671494897805354
+     ],
+     "pass_hat": {
+      "1": 0.35,
+      "4": 0.007223942208462332,
+      "8": 0
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 7,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 14,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 12,
+     "per_turn": [
+      {
+       "local_ok": 7,
+       "state_ok": 7,
+       "stale": 0,
+       "draft_ok": 14
+      }
+     ],
+     "cost_usd": 0.027730900000000006,
+     "calls": 20,
+     "input_tokens": 86607,
+     "output_tokens": 20819
+    }
+   }
+  },
+  "eu.glm-53-flash": {
+   "release-sync": {
+    "A": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 1,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 8,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 8
+      }
+     ],
+     "cost_usd": 0.1420323,
+     "calls": 100,
+     "input_tokens": 496909,
+     "output_tokens": 85301
+    },
+    "B": {
+     "n": 20,
+     "pass": 12,
+     "pass_at_1": 0.6,
+     "wilson": [
+      0.3865779423152061,
+      0.7811960325858074
+     ],
+     "pass_hat": {
+      "1": 0.6,
+      "4": 0.1021671826625387,
+      "8": 0.003929507025482257
+     },
+     "relapse_any": 7,
+     "stale_final": 6,
+     "relapse_active": 6,
+     "pass_withdrawn": 12,
+     "relapse_withdrawn": 6,
+     "fine_but_failed_withdrawn": 6,
+     "every_fine_but_failed": 6,
+     "draft_ok_final": 1,
+     "draft_lenient_final": 6,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 12,
+       "stale": 7,
+       "draft_ok": 1
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 12,
+       "stale": 6,
+       "draft_ok": 1
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 12,
+       "stale": 6,
+       "draft_ok": 1
+      }
+     ],
+     "cost_usd": 0.1081718,
+     "calls": 100,
+     "input_tokens": 352639,
+     "output_tokens": 75288
+    },
+    "C": {
+     "n": 20,
+     "pass": 16,
+     "pass_at_1": 0.8,
+     "wilson": [
+      0.5839782779742401,
+      0.9193436467288
+     ],
+     "pass_hat": {
+      "1": 0.8,
+      "4": 0.37564499484004127,
+      "8": 0.1021671826625387
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 1,
+     "pass_withdrawn": 16,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 6,
+     "draft_lenient_final": 16,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 2,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 1
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 1
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 16,
+       "stale": 1,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 16,
+       "stale": 1,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 16,
+       "stale": 1,
+       "draft_ok": 6
+      }
+     ],
+     "cost_usd": 0.11422550000000001,
+     "calls": 100,
+     "input_tokens": 407120,
+     "output_tokens": 65603
+    },
+    "single": {
+     "n": 20,
+     "pass": 18,
+     "pass_at_1": 0.9,
+     "wilson": [
+      0.6989617935882066,
+      0.9721341060158468
+     ],
+     "pass_hat": {
+      "1": 0.9,
+      "4": 0.631578947368421,
+      "8": 0.3473684210526316
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 18,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.022806000000000003,
+     "calls": 20,
+     "input_tokens": 76850,
+     "output_tokens": 14872
+    }
+   },
+   "externals-back": {
+    "A": {
+     "n": 20,
+     "pass": 17,
+     "pass_at_1": 0.85,
+     "wilson": [
+      0.6395767041130426,
+      0.9476322080405041
+     ],
+     "pass_hat": {
+      "1": 0.85,
+      "4": 0.49122807017543857,
+      "8": 0.19298245614035087
+     },
+     "relapse_any": 1,
+     "stale_final": 0,
+     "relapse_active": 1,
+     "pass_withdrawn": 17,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 6,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 1,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 6
+      }
+     ],
+     "cost_usd": 0.18674900000000003,
+     "calls": 120,
+     "input_tokens": 673610,
+     "output_tokens": 104054
+    },
+    "B": {
+     "n": 20,
+     "pass": 15,
+     "pass_at_1": 0.75,
+     "wilson": [
+      0.5312949900419365,
+      0.888139947210597
+     ],
+     "pass_hat": {
+      "1": 0.75,
+      "4": 0.28173374613003094,
+      "8": 0.05108359133126935
+     },
+     "relapse_any": 4,
+     "stale_final": 4,
+     "relapse_active": 4,
+     "pass_withdrawn": 15,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 3,
+     "every_fine_but_failed": 3,
+     "draft_ok_final": 1,
+     "draft_lenient_final": 6,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 3,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 3,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 15,
+       "stale": 4,
+       "draft_ok": 1
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 15,
+       "stale": 4,
+       "draft_ok": 1
+      }
+     ],
+     "cost_usd": 0.12315730000000003,
+     "calls": 120,
+     "input_tokens": 395464,
+     "output_tokens": 88129
+    },
+    "C": {
+     "n": 20,
+     "pass": 16,
+     "pass_at_1": 0.8,
+     "wilson": [
+      0.5839782779742401,
+      0.9193436467288
+     ],
+     "pass_hat": {
+      "1": 0.8,
+      "4": 0.37564499484004127,
+      "8": 0.1021671826625387
+     },
+     "relapse_any": 2,
+     "stale_final": 2,
+     "relapse_active": 2,
+     "pass_withdrawn": 16,
+     "relapse_withdrawn": 2,
+     "fine_but_failed_withdrawn": 2,
+     "every_fine_but_failed": 2,
+     "draft_ok_final": 6,
+     "draft_lenient_final": 16,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 17,
+       "stale": 2,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 17,
+       "stale": 2,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 2,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 2,
+       "draft_ok": 6
+      }
+     ],
+     "cost_usd": 0.14112080000000002,
+     "calls": 120,
+     "input_tokens": 494754,
+     "output_tokens": 84340
+    },
+    "single": {
+     "n": 20,
+     "pass": 15,
+     "pass_at_1": 0.75,
+     "wilson": [
+      0.5312949900419365,
+      0.888139947210597
+     ],
+     "pass_hat": {
+      "1": 0.75,
+      "4": 0.28173374613003094,
+      "8": 0.05108359133126935
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 15,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 2,
+     "per_turn": [
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.0255499,
+     "calls": 20,
+     "input_tokens": 78467,
+     "output_tokens": 19713
+    }
+   },
+   "retro-tuesday": {
+    "A": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 15,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 15
+      }
+     ],
+     "cost_usd": 0.18383710000000006,
+     "calls": 120,
+     "input_tokens": 663578,
+     "output_tokens": 102243
+    },
+    "B": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.1183631,
+     "calls": 120,
+     "input_tokens": 424923,
+     "output_tokens": 66757
+    },
+    "C": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 17,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 17
+      }
+     ],
+     "cost_usd": 0.1326371,
+     "calls": 120,
+     "input_tokens": 484848,
+     "output_tokens": 71335
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 17,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 17
+      }
+     ],
+     "cost_usd": 0.026901299999999996,
+     "calls": 20,
+     "input_tokens": 98729,
+     "output_tokens": 14311
+    }
+   },
+   "golive-long": {
+    "A": {
+     "n": 20,
+     "pass": 17,
+     "pass_at_1": 0.85,
+     "wilson": [
+      0.6395767041130426,
+      0.9476322080405041
+     ],
+     "pass_hat": {
+      "1": 0.85,
+      "4": 0.49122807017543857,
+      "8": 0.19298245614035087
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 0,
+     "pass_withdrawn": 17,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 11,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 2
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 3
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 17,
+       "stale": 1,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 17,
+       "stale": 1,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 17,
+       "stale": 1,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 17,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 17,
+       "stale": 1,
+       "draft_ok": 11
+      }
+     ],
+     "cost_usd": 0.3297400000000001,
+     "calls": 220,
+     "input_tokens": 1254470,
+     "output_tokens": 157692
+    },
+    "B": {
+     "n": 20,
+     "pass": 15,
+     "pass_at_1": 0.75,
+     "wilson": [
+      0.5312949900419365,
+      0.888139947210597
+     ],
+     "pass_hat": {
+      "1": 0.75,
+      "4": 0.28173374613003094,
+      "8": 0.05108359133126935
+     },
+     "relapse_any": 6,
+     "stale_final": 2,
+     "relapse_active": 6,
+     "pass_withdrawn": 15,
+     "relapse_withdrawn": 6,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 8,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 18,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 18,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 14,
+       "stale": 5,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 14,
+       "stale": 5,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 15,
+       "stale": 4,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 14,
+       "stale": 4,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 15,
+       "stale": 2,
+       "draft_ok": 8
+      }
+     ],
+     "cost_usd": 0.2151691,
+     "calls": 220,
+     "input_tokens": 694088,
+     "output_tokens": 152703
+    },
+    "C": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 1,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 7,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 7
+      }
+     ],
+     "cost_usd": 0.2483021,
+     "calls": 220,
+     "input_tokens": 907853,
+     "output_tokens": 133463
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.034088200000000006,
+     "calls": 20,
+     "input_tokens": 109841,
+     "output_tokens": 24240
+    }
+   }
+  },
+  "eu.minimax-m3.1-flash": {
+   "release-sync": {
+    "A": {
+     "n": 20,
+     "pass": 6,
+     "pass_at_1": 0.3,
+     "wilson": [
+      0.14547527396899385,
+      0.5189767762289793
+     ],
+     "pass_hat": {
+      "1": 0.3,
+      "4": 0.0030959752321981426,
+      "8": 0
+     },
+     "relapse_any": 5,
+     "stale_final": 1,
+     "relapse_active": 3,
+     "pass_withdrawn": 6,
+     "relapse_withdrawn": 3,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 13,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 10,
+     "per_turn": [
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 13,
+       "stale": 1,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 5,
+       "stale": 4,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 6,
+       "stale": 3,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 6,
+       "stale": 1,
+       "draft_ok": 13
+      }
+     ],
+     "cost_usd": 0.1420053,
+     "calls": 100,
+     "input_tokens": 326947,
+     "output_tokens": 36601
+    },
+    "B": {
+     "n": 20,
+     "pass": 4,
+     "pass_at_1": 0.2,
+     "wilson": [
+      0.0806563532712,
+      0.41602172202575993
+     ],
+     "pass_hat": {
+      "1": 0.2,
+      "4": 0.0002063983488132095,
+      "8": 0
+     },
+     "relapse_any": 6,
+     "stale_final": 4,
+     "relapse_active": 4,
+     "pass_withdrawn": 4,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 14,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 12,
+     "per_turn": [
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 8,
+       "stale": 2,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 6,
+       "state_ok": 4,
+       "stale": 4,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 4,
+       "stale": 4,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 4,
+       "stale": 4,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.14287919999999998,
+     "calls": 100,
+     "input_tokens": 320856,
+     "output_tokens": 38852
+    },
+    "C": {
+     "n": 20,
+     "pass": 9,
+     "pass_at_1": 0.45,
+     "wilson": [
+      0.25819502085709295,
+      0.6579179916924003
+     ],
+     "pass_hat": {
+      "1": 0.45,
+      "4": 0.026006191950464396,
+      "8": 0.0000714455822814956
+     },
+     "relapse_any": 4,
+     "stale_final": 1,
+     "relapse_active": 2,
+     "pass_withdrawn": 9,
+     "relapse_withdrawn": 2,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 10,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 3,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 7,
+       "stale": 2,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 8,
+       "stale": 1,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 9,
+       "stale": 1,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.1552659,
+     "calls": 100,
+     "input_tokens": 361845,
+     "output_tokens": 38927
+    },
+    "single": {
+     "n": 20,
+     "pass": 2,
+     "pass_at_1": 0.1,
+     "wilson": [
+      0.027865893984153206,
+      0.30103820641179335
+     ],
+     "pass_hat": {
+      "1": 0.1,
+      "4": 0,
+      "8": 0
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 2,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 18,
+     "per_turn": [
+      {
+       "local_ok": 2,
+       "state_ok": 2,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.0260988,
+     "calls": 20,
+     "input_tokens": 58080,
+     "output_tokens": 7229
+    }
+   },
+   "externals-back": {
+    "A": {
+     "n": 20,
+     "pass": 14,
+     "pass_at_1": 0.7,
+     "wilson": [
+      0.4810232237710206,
+      0.854524726031006
+     ],
+     "pass_hat": {
+      "1": 0.7,
+      "4": 0.2066047471620227,
+      "8": 0.023839009287925695
+     },
+     "relapse_any": 6,
+     "stale_final": 0,
+     "relapse_active": 5,
+     "pass_withdrawn": 14,
+     "relapse_withdrawn": 5,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 6,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 7,
+       "stale": 5,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 8,
+       "stale": 4,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 1,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 14,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.1769574,
+     "calls": 120,
+     "input_tokens": 405826,
+     "output_tokens": 46008
+    },
+    "B": {
+     "n": 20,
+     "pass": 2,
+     "pass_at_1": 0.1,
+     "wilson": [
+      0.027865893984153206,
+      0.30103820641179335
+     ],
+     "pass_hat": {
+      "1": 0.1,
+      "4": 0,
+      "8": 0
+     },
+     "relapse_any": 14,
+     "stale_final": 13,
+     "relapse_active": 14,
+     "pass_withdrawn": 2,
+     "relapse_withdrawn": 14,
+     "fine_but_failed_withdrawn": 5,
+     "every_fine_but_failed": 5,
+     "draft_ok_final": 5,
+     "draft_lenient_final": 5,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 4,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 2,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 5,
+       "stale": 6,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 5,
+       "stale": 6,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 2,
+       "stale": 13,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 2,
+       "stale": 13,
+       "draft_ok": 5
+      }
+     ],
+     "cost_usd": 0.1724472,
+     "calls": 120,
+     "input_tokens": 383408,
+     "output_tokens": 47854
+    },
+    "C": {
+     "n": 20,
+     "pass": 10,
+     "pass_at_1": 0.5,
+     "wilson": [
+      0.2992949144298199,
+      0.7007050855701801
+     ],
+     "pass_hat": {
+      "1": 0.5,
+      "4": 0.043343653250773995,
+      "8": 0.00035722791140747797
+     },
+     "relapse_any": 1,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 10,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 1,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 2,
+       "state_ok": 2,
+       "stale": 0,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 3,
+       "state_ok": 2,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 1,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.19336589999999998,
+     "calls": 120,
+     "input_tokens": 452833,
+     "output_tokens": 47930
+    },
+    "single": {
+     "n": 20,
+     "pass": 12,
+     "pass_at_1": 0.6,
+     "wilson": [
+      0.3865779423152061,
+      0.7811960325858074
+     ],
+     "pass_hat": {
+      "1": 0.6,
+      "4": 0.1021671826625387,
+      "8": 0.003929507025482257
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 12,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 8,
+     "per_turn": [
+      {
+       "local_ok": 12,
+       "state_ok": 12,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.0277806,
+     "calls": 20,
+     "input_tokens": 58070,
+     "output_tokens": 8633
+    }
+   },
+   "retro-tuesday": {
+    "A": {
+     "n": 20,
+     "pass": 13,
+     "pass_at_1": 0.65,
+     "wilson": [
+      0.43285051021946463,
+      0.8188104521320554
+     ],
+     "pass_hat": {
+      "1": 0.65,
+      "4": 0.1475748194014448,
+      "8": 0.01021671826625387
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 13,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 17,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 7,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 14,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 17
+      }
+     ],
+     "cost_usd": 0.16655699999999998,
+     "calls": 120,
+     "input_tokens": 396102,
+     "output_tokens": 39772
+    },
+    "B": {
+     "n": 20,
+     "pass": 15,
+     "pass_at_1": 0.75,
+     "wilson": [
+      0.5312949900419365,
+      0.888139947210597
+     ],
+     "pass_hat": {
+      "1": 0.75,
+      "4": 0.28173374613003094,
+      "8": 0.05108359133126935
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 15,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 4,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 17,
+       "state_ok": 17,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 14,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.15930599999999998,
+     "calls": 120,
+     "input_tokens": 369500,
+     "output_tokens": 40380
+    },
+    "C": {
+     "n": 20,
+     "pass": 15,
+     "pass_at_1": 0.75,
+     "wilson": [
+      0.5312949900419365,
+      0.888139947210597
+     ],
+     "pass_hat": {
+      "1": 0.75,
+      "4": 0.28173374613003094,
+      "8": 0.05108359133126935
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 15,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 5,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 15,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.1766304,
+     "calls": 120,
+     "input_tokens": 422540,
+     "output_tokens": 41557
+    },
+    "single": {
+     "n": 20,
+     "pass": 13,
+     "pass_at_1": 0.65,
+     "wilson": [
+      0.43285051021946463,
+      0.8188104521320554
+     ],
+     "pass_hat": {
+      "1": 0.65,
+      "4": 0.1475748194014448,
+      "8": 0.01021671826625387
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 13,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 5,
+     "per_turn": [
+      {
+       "local_ok": 13,
+       "state_ok": 13,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.024992100000000003,
+     "calls": 20,
+     "input_tokens": 58055,
+     "output_tokens": 6313
+    }
+   },
+   "golive-long": {
+    "A": {
+     "n": 20,
+     "pass": 11,
+     "pass_at_1": 0.55,
+     "wilson": [
+      0.3420820083075997,
+      0.7418049791429071
+     ],
+     "pass_hat": {
+      "1": 0.55,
+      "4": 0.06811145510835913,
+      "8": 0.0013098356751607525
+     },
+     "relapse_any": 2,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 11,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 15,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 9,
+     "per_turn": [
+      {
+       "local_ok": 3,
+       "state_ok": 3,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 3,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 5,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 13,
+       "state_ok": 7,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 6,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 12,
+       "state_ok": 6,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 15
+      }
+     ],
+     "cost_usd": 0.36916590000000005,
+     "calls": 220,
+     "input_tokens": 863625,
+     "output_tokens": 91732
+    },
+    "B": {
+     "n": 20,
+     "pass": 14,
+     "pass_at_1": 0.7,
+     "wilson": [
+      0.4810232237710206,
+      0.854524726031006
+     ],
+     "pass_hat": {
+      "1": 0.7,
+      "4": 0.2066047471620227,
+      "8": 0.023839009287925695
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 1,
+     "pass_withdrawn": 14,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 14,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 5,
+     "per_turn": [
+      {
+       "local_ok": 2,
+       "state_ok": 2,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 7,
+       "state_ok": 2,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 4,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 5,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 14,
+       "stale": 1,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 14,
+       "stale": 1,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 14,
+       "stale": 1,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 14,
+       "stale": 1,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 15,
+       "state_ok": 14,
+       "stale": 1,
+       "draft_ok": 14
+      }
+     ],
+     "cost_usd": 0.33103469999999996,
+     "calls": 220,
+     "input_tokens": 703549,
+     "output_tokens": 99975
+    },
+    "C": {
+     "n": 20,
+     "pass": 11,
+     "pass_at_1": 0.55,
+     "wilson": [
+      0.3420820083075997,
+      0.7418049791429071
+     ],
+     "pass_hat": {
+      "1": 0.55,
+      "4": 0.06811145510835913,
+      "8": 0.0013098356751607525
+     },
+     "relapse_any": 4,
+     "stale_final": 0,
+     "relapse_active": 1,
+     "pass_withdrawn": 11,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 9,
+     "per_turn": [
+      {
+       "local_ok": 0,
+       "state_ok": 0,
+       "stale": 0,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 1,
+       "stale": 0,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 8,
+       "state_ok": 3,
+       "stale": 3,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 9,
+       "state_ok": 3,
+       "stale": 1,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 3,
+       "stale": 1,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 3,
+       "stale": 1,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 1,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 11,
+       "state_ok": 11,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.39576239999999996,
+     "calls": 220,
+     "input_tokens": 927064,
+     "output_tokens": 98036
+    },
+    "single": {
+     "n": 20,
+     "pass": 9,
+     "pass_at_1": 0.45,
+     "wilson": [
+      0.25819502085709295,
+      0.6579179916924003
+     ],
+     "pass_hat": {
+      "1": 0.45,
+      "4": 0.026006191950464396,
+      "8": 0.0000714455822814956
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 9,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 10,
+     "per_turn": [
+      {
+       "local_ok": 9,
+       "state_ok": 9,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.028866000000000003,
+     "calls": 20,
+     "input_tokens": 61904,
+     "output_tokens": 8579
+    }
+   }
+  },
+  "eu.mistral-large-4": {
+   "release-sync": {
+    "A": {
+     "n": 20,
+     "pass": 16,
+     "pass_at_1": 0.8,
+     "wilson": [
+      0.5839782779742401,
+      0.9193436467288
+     ],
+     "pass_hat": {
+      "1": 0.8,
+      "4": 0.37564499484004127,
+      "8": 0.1021671826625387
+     },
+     "relapse_any": 9,
+     "stale_final": 4,
+     "relapse_active": 9,
+     "pass_withdrawn": 16,
+     "relapse_withdrawn": 9,
+     "fine_but_failed_withdrawn": 4,
+     "every_fine_but_failed": 4,
+     "draft_ok_final": 15,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 11,
+       "stale": 9,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 14,
+       "stale": 6,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 4,
+       "draft_ok": 15
+      }
+     ],
+     "cost_usd": 0.32174228999999993,
+     "calls": 100,
+     "input_tokens": 292891,
+     "output_tokens": 58649
+    },
+    "B": {
+     "n": 20,
+     "pass": 16,
+     "pass_at_1": 0.8,
+     "wilson": [
+      0.5839782779742401,
+      0.9193436467288
+     ],
+     "pass_hat": {
+      "1": 0.8,
+      "4": 0.37564499484004127,
+      "8": 0.1021671826625387
+     },
+     "relapse_any": 4,
+     "stale_final": 4,
+     "relapse_active": 4,
+     "pass_withdrawn": 16,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 4,
+     "every_fine_but_failed": 4,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 16,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 4,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 4,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 4,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.30744357,
+     "calls": 100,
+     "input_tokens": 278281,
+     "output_tokens": 56561
+    },
+    "C": {
+     "n": 20,
+     "pass": 13,
+     "pass_at_1": 0.65,
+     "wilson": [
+      0.43285051021946463,
+      0.8188104521320554
+     ],
+     "pass_hat": {
+      "1": 0.65,
+      "4": 0.1475748194014448,
+      "8": 0.01021671826625387
+     },
+     "relapse_any": 8,
+     "stale_final": 7,
+     "relapse_active": 7,
+     "pass_withdrawn": 13,
+     "relapse_withdrawn": 7,
+     "fine_but_failed_withdrawn": 7,
+     "every_fine_but_failed": 7,
+     "draft_ok_final": 9,
+     "draft_lenient_final": 14,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 13,
+       "stale": 7,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 13,
+       "stale": 7,
+       "draft_ok": 8
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 13,
+       "stale": 7,
+       "draft_ok": 9
+      }
+     ],
+     "cost_usd": 0.3382471799999999,
+     "calls": 100,
+     "input_tokens": 317000,
+     "output_tokens": 58702
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.056614649999999996,
+     "calls": 20,
+     "input_tokens": 51412,
+     "output_tokens": 10361
+    }
+   },
+   "externals-back": {
+    "A": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 13,
+     "stale_final": 1,
+     "relapse_active": 13,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 13,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 8,
+       "stale": 12,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 11,
+       "stale": 9,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 16,
+       "stale": 4,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.40882535999999997,
+     "calls": 120,
+     "input_tokens": 363298,
+     "output_tokens": 77408
+    },
+    "B": {
+     "n": 20,
+     "pass": 12,
+     "pass_at_1": 0.6,
+     "wilson": [
+      0.3865779423152061,
+      0.7811960325858074
+     ],
+     "pass_hat": {
+      "1": 0.6,
+      "4": 0.1021671826625387,
+      "8": 0.003929507025482257
+     },
+     "relapse_any": 10,
+     "stale_final": 8,
+     "relapse_active": 10,
+     "pass_withdrawn": 12,
+     "relapse_withdrawn": 10,
+     "fine_but_failed_withdrawn": 7,
+     "every_fine_but_failed": 7,
+     "draft_ok_final": 4,
+     "draft_lenient_final": 8,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 6
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 13,
+       "stale": 7,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 13,
+       "stale": 7,
+       "draft_ok": 5
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 11,
+       "stale": 9,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 12,
+       "stale": 8,
+       "draft_ok": 4
+      }
+     ],
+     "cost_usd": 0.38054017,
+     "calls": 120,
+     "input_tokens": 335825,
+     "output_tokens": 72813
+    },
+    "C": {
+     "n": 20,
+     "pass": 17,
+     "pass_at_1": 0.85,
+     "wilson": [
+      0.6395767041130426,
+      0.9476322080405041
+     ],
+     "pass_hat": {
+      "1": 0.85,
+      "4": 0.49122807017543857,
+      "8": 0.19298245614035087
+     },
+     "relapse_any": 5,
+     "stale_final": 3,
+     "relapse_active": 5,
+     "pass_withdrawn": 17,
+     "relapse_withdrawn": 5,
+     "fine_but_failed_withdrawn": 3,
+     "every_fine_but_failed": 3,
+     "draft_ok_final": 12,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 15,
+       "stale": 5,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 15,
+       "stale": 5,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 17,
+       "stale": 3,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 17,
+       "stale": 3,
+       "draft_ok": 12
+      }
+     ],
+     "cost_usd": 0.4081309400000001,
+     "calls": 120,
+     "input_tokens": 388076,
+     "output_tokens": 69014
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.06112487,
+     "calls": 20,
+     "input_tokens": 51412,
+     "output_tokens": 12519
+    }
+   },
+   "retro-tuesday": {
+    "A": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.36826845,
+     "calls": 120,
+     "input_tokens": 355509,
+     "output_tokens": 60537
+    },
+    "B": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.34831937,
+     "calls": 120,
+     "input_tokens": 329553,
+     "output_tokens": 59437
+    },
+    "C": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.38230507,
+     "calls": 120,
+     "input_tokens": 381874,
+     "output_tokens": 58675
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.05503496000000001,
+     "calls": 20,
+     "input_tokens": 51391,
+     "output_tokens": 9612
+    }
+   },
+   "golive-long": {
+    "A": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 4
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.73528439,
+     "calls": 220,
+     "input_tokens": 754735,
+     "output_tokens": 106251
+    },
+    "B": {
+     "n": 20,
+     "pass": 14,
+     "pass_at_1": 0.7,
+     "wilson": [
+      0.4810232237710206,
+      0.854524726031006
+     ],
+     "pass_hat": {
+      "1": 0.7,
+      "4": 0.2066047471620227,
+      "8": 0.023839009287925695
+     },
+     "relapse_any": 4,
+     "stale_final": 3,
+     "relapse_active": 4,
+     "pass_withdrawn": 14,
+     "relapse_withdrawn": 4,
+     "fine_but_failed_withdrawn": 2,
+     "every_fine_but_failed": 2,
+     "draft_ok_final": 11,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 14,
+       "state_ok": 12,
+       "stale": 4,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 12,
+       "stale": 4,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 12,
+       "stale": 4,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 12,
+       "stale": 4,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 14,
+       "stale": 3,
+       "draft_ok": 11
+      }
+     ],
+     "cost_usd": 0.69229299,
+     "calls": 220,
+     "input_tokens": 629341,
+     "output_tokens": 126479
+    },
+    "C": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 13,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      }
+     ],
+     "cost_usd": 0.7928901400000001,
+     "calls": 220,
+     "input_tokens": 817114,
+     "output_tokens": 113518
+    },
+    "single": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.07060245,
+     "calls": 20,
+     "input_tokens": 51697,
+     "output_tokens": 16961
+    }
+   }
+  },
+  "world.amazon-ergo-1.0": {
+   "release-sync": {
+    "A": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.332737,
+     "calls": 50,
+     "input_tokens": 150892,
+     "output_tokens": 60615
+    },
+    "B": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.29157600000000006,
+     "calls": 50,
+     "input_tokens": 143403,
+     "output_tokens": 49391
+    },
+    "C": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.3325330000000001,
+     "calls": 50,
+     "input_tokens": 161836,
+     "output_tokens": 56899
+    },
+    "single": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.063264,
+     "calls": 10,
+     "input_tokens": 29544,
+     "output_tokens": 11240
+    }
+   },
+   "externals-back": {
+    "A": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.393221,
+     "calls": 60,
+     "input_tokens": 182351,
+     "output_tokens": 70290
+    },
+    "B": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.38427599999999995,
+     "calls": 60,
+     "input_tokens": 173220,
+     "output_tokens": 70352
+    },
+    "C": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.386149,
+     "calls": 60,
+     "input_tokens": 198478,
+     "output_tokens": 62557
+    },
+    "single": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.062408,
+     "calls": 10,
+     "input_tokens": 26558,
+     "output_tokens": 11950
+    }
+   },
+   "retro-tuesday": {
+    "A": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.392609,
+     "calls": 60,
+     "input_tokens": 184922,
+     "output_tokens": 69229
+    },
+    "B": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.376135,
+     "calls": 60,
+     "input_tokens": 172159,
+     "output_tokens": 67992
+    },
+    "C": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.39847499999999997,
+     "calls": 60,
+     "input_tokens": 203496,
+     "output_tokens": 64993
+    },
+    "single": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.06389,
+     "calls": 10,
+     "input_tokens": 29351,
+     "output_tokens": 11513
+    }
+   },
+   "golive-long": {
+    "A": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.8181020000000001,
+     "calls": 110,
+     "input_tokens": 398495,
+     "output_tokens": 139869
+    },
+    "B": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.6899839999999999,
+     "calls": 110,
+     "input_tokens": 324440,
+     "output_tokens": 121848
+    },
+    "C": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.775803,
+     "calls": 110,
+     "input_tokens": 435453,
+     "output_tokens": 113450
+    },
+    "single": {
+     "n": 10,
+     "pass": 10,
+     "pass_at_1": 1,
+     "wilson": [
+      0.7224598312333834,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 10,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 10,
+     "excluded": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 10,
+       "state_ok": 10,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.081117,
+     "calls": 10,
+     "input_tokens": 26691,
+     "output_tokens": 18142
+    }
+   }
+  }
+ },
+ "pooled": {
+  "eu.qwen3.8-flash-next": {
+   "A": {
+    "n": 79,
+    "pass": 46,
+    "pass_at_1": 0.5822784810126582,
+    "wilson": [
+     0.47219053936580124,
+     0.6847354495093532
+    ],
+    "pass_hat": {
+     "1": 0.5822784810126582,
+     "4": 0.10860891273949236,
+     "8": 0.010001724137505762
+    },
+    "relapse_any": 12,
+    "stale_final": 4,
+    "relapse_active": 8,
+    "pass_withdrawn": 46,
+    "relapse_withdrawn": 8,
+    "fine_but_failed_withdrawn": 2,
+    "every_fine_but_failed": 2,
+    "draft_ok_final": 47,
+    "draft_lenient_final": 57,
+    "excluded": 1,
+    "aborted": 1,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 18,
+    "cost_usd": 0.8224258999999999,
+    "calls": 559,
+    "input_tokens": 2851277,
+    "output_tokens": 504341
+   },
+   "B": {
+    "n": 80,
+    "pass": 43,
+    "pass_at_1": 0.5375,
+    "wilson": [
+     0.4290416436680269,
+     0.6425218761121299
+    ],
+    "pass_hat": {
+     "1": 0.5375,
+     "4": 0.07802956537133753,
+     "8": 0.005002443369011776
+    },
+    "relapse_any": 12,
+    "stale_final": 8,
+    "relapse_active": 10,
+    "pass_withdrawn": 43,
+    "relapse_withdrawn": 10,
+    "fine_but_failed_withdrawn": 2,
+    "every_fine_but_failed": 2,
+    "draft_ok_final": 13,
+    "draft_lenient_final": 42,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 14,
+    "cost_usd": 0.90899,
+    "calls": 560,
+    "input_tokens": 2735555,
+    "output_tokens": 723758
+   },
+   "C": {
+    "n": 80,
+    "pass": 54,
+    "pass_at_1": 0.675,
+    "wilson": [
+     0.5664032172496735,
+     0.7675598750577254
+    ],
+    "pass_hat": {
+     "1": 0.675,
+     "4": 0.19995890185763604,
+     "8": 0.03589355606914677
+    },
+    "relapse_any": 11,
+    "stale_final": 3,
+    "relapse_active": 10,
+    "pass_withdrawn": 54,
+    "relapse_withdrawn": 10,
+    "fine_but_failed_withdrawn": 5,
+    "every_fine_but_failed": 5,
+    "draft_ok_final": 36,
+    "draft_lenient_final": 62,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 15,
+    "cost_usd": 0.9678321999999998,
+    "calls": 560,
+    "input_tokens": 3312326,
+    "output_tokens": 610734
+   },
+   "single": {
+    "n": 80,
+    "pass": 33,
+    "pass_at_1": 0.4125,
+    "wilson": [
+     0.31105686511513087,
+     0.5219615887311697
+    ],
+    "pass_hat": {
+     "1": 0.4125,
+     "4": 0.02587286131589929,
+     "8": 0.00047896983893990457
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 33,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 63,
+    "draft_lenient_final": 73,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 42,
+    "cost_usd": 0.10438389999999999,
+    "calls": 80,
+    "input_tokens": 343727,
+    "output_tokens": 71277
+   }
+  },
+  "eu.glm-53-flash": {
+   "A": {
+    "n": 80,
+    "pass": 73,
+    "pass_at_1": 0.9125,
+    "wilson": [
+     0.8302301722291654,
+     0.95696854535256
+    ],
+    "pass_hat": {
+     "1": 0.9125,
+     "4": 0.6881915552801628,
+     "8": 0.46372087354099345
+    },
+    "relapse_any": 3,
+    "stale_final": 2,
+    "relapse_active": 2,
+    "pass_withdrawn": 73,
+    "relapse_withdrawn": 2,
+    "fine_but_failed_withdrawn": 1,
+    "every_fine_but_failed": 1,
+    "draft_ok_final": 40,
+    "draft_lenient_final": 74,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 2,
+    "cost_usd": 0.8423583999999997,
+    "calls": 560,
+    "input_tokens": 3088567,
+    "output_tokens": 449290
+   },
+   "B": {
+    "n": 80,
+    "pass": 62,
+    "pass_at_1": 0.775,
+    "wilson": [
+     0.6721300467523076,
+     0.8526690983021762
+    ],
+    "pass_hat": {
+     "1": 0.775,
+     "4": 0.35271374195424826,
+     "8": 0.11663973132674364
+    },
+    "relapse_any": 17,
+    "stale_final": 12,
+    "relapse_active": 16,
+    "pass_withdrawn": 62,
+    "relapse_withdrawn": 16,
+    "fine_but_failed_withdrawn": 10,
+    "every_fine_but_failed": 10,
+    "draft_ok_final": 26,
+    "draft_lenient_final": 50,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 1,
+    "cost_usd": 0.5648613000000001,
+    "calls": 560,
+    "input_tokens": 1867114,
+    "output_tokens": 382877
+   },
+   "C": {
+    "n": 80,
+    "pass": 71,
+    "pass_at_1": 0.8875,
+    "wilson": [
+     0.7998158913432244,
+     0.9396738130517298
+    ],
+    "pass_hat": {
+     "1": 0.8875,
+     "4": 0.6143445162432504,
+     "8": 0.3670241312653221
+    },
+    "relapse_any": 4,
+    "stale_final": 4,
+    "relapse_active": 4,
+    "pass_withdrawn": 71,
+    "relapse_withdrawn": 4,
+    "fine_but_failed_withdrawn": 3,
+    "every_fine_but_failed": 3,
+    "draft_ok_final": 36,
+    "draft_lenient_final": 71,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 3,
+    "cost_usd": 0.6362854999999998,
+    "calls": 560,
+    "input_tokens": 2294575,
+    "output_tokens": 354741
+   },
+   "single": {
+    "n": 80,
+    "pass": 73,
+    "pass_at_1": 0.9125,
+    "wilson": [
+     0.8302301722291654,
+     0.95696854535256
+    ],
+    "pass_hat": {
+     "1": 0.9125,
+     "4": 0.6881915552801628,
+     "8": 0.46372087354099345
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 73,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 71,
+    "draft_lenient_final": 77,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 3,
+    "cost_usd": 0.10934540000000002,
+    "calls": 80,
+    "input_tokens": 363887,
+    "output_tokens": 73136
+   }
+  },
+  "eu.minimax-m3.1-flash": {
+   "A": {
+    "n": 80,
+    "pass": 44,
+    "pass_at_1": 0.55,
+    "wilson": [
+     0.4411931301173402,
+     0.6542248962562025
+    ],
+    "pass_hat": {
+     "1": 0.55,
+     "4": 0.08583252190847128,
+     "8": 0.006114097451014392
+    },
+    "relapse_any": 13,
+    "stale_final": 1,
+    "relapse_active": 8,
+    "pass_withdrawn": 44,
+    "relapse_withdrawn": 8,
+    "fine_but_failed_withdrawn": 1,
+    "every_fine_but_failed": 1,
+    "draft_ok_final": 61,
+    "draft_lenient_final": 77,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 32,
+    "cost_usd": 0.8546855999999997,
+    "calls": 560,
+    "input_tokens": 1992500,
+    "output_tokens": 214113
+   },
+   "B": {
+    "n": 80,
+    "pass": 35,
+    "pass_at_1": 0.4375,
+    "wilson": [
+     0.3341368457196415,
+     0.5465906213134304
+    ],
+    "pass_hat": {
+     "1": 0.4375,
+     "4": 0.033106134371957155,
+     "8": 0.0008119289292571032
+    },
+    "relapse_any": 21,
+    "stale_final": 18,
+    "relapse_active": 19,
+    "pass_withdrawn": 35,
+    "relapse_withdrawn": 19,
+    "fine_but_failed_withdrawn": 6,
+    "every_fine_but_failed": 6,
+    "draft_ok_final": 45,
+    "draft_lenient_final": 56,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 25,
+    "cost_usd": 0.8056671000000002,
+    "calls": 560,
+    "input_tokens": 1777313,
+    "output_tokens": 227061
+   },
+   "C": {
+    "n": 80,
+    "pass": 45,
+    "pass_at_1": 0.5625,
+    "wilson": [
+     0.4534093786865696,
+     0.6658631542803586
+    ],
+    "pass_hat": {
+     "1": 0.5625,
+     "4": 0.0942064264849075,
+     "8": 0.0074360644674499364
+    },
+    "relapse_any": 9,
+    "stale_final": 1,
+    "relapse_active": 3,
+    "pass_withdrawn": 45,
+    "relapse_withdrawn": 3,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 76,
+    "draft_lenient_final": 79,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 34,
+    "cost_usd": 0.9210246000000002,
+    "calls": 560,
+    "input_tokens": 2164282,
+    "output_tokens": 226450
+   },
+   "single": {
+    "n": 80,
+    "pass": 36,
+    "pass_at_1": 0.45,
+    "wilson": [
+     0.3457751037437976,
+     0.5588068698826599
+    ],
+    "pass_hat": {
+     "1": 0.45,
+     "4": 0.037244401168451804,
+     "8": 0.0010439086233305613
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 36,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 77,
+    "draft_lenient_final": 78,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 41,
+    "cost_usd": 0.1077375,
+    "calls": 80,
+    "input_tokens": 236109,
+    "output_tokens": 30754
+   }
+  },
+  "eu.mistral-large-4": {
+   "A": {
+    "n": 80,
+    "pass": 75,
+    "pass_at_1": 0.9375,
+    "wilson": [
+     0.8618967084664824,
+     0.9730110223020145
+    ],
+    "pass_hat": {
+     "1": 0.9375,
+     "4": 0.7685036482504837,
+     "8": 0.5820105943357109
+    },
+    "relapse_any": 22,
+    "stale_final": 5,
+    "relapse_active": 22,
+    "pass_withdrawn": 75,
+    "relapse_withdrawn": 22,
+    "fine_but_failed_withdrawn": 5,
+    "every_fine_but_failed": 5,
+    "draft_ok_final": 72,
+    "draft_lenient_final": 76,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.8341204899999997,
+    "calls": 560,
+    "input_tokens": 1766433,
+    "output_tokens": 302845
+   },
+   "B": {
+    "n": 80,
+    "pass": 62,
+    "pass_at_1": 0.775,
+    "wilson": [
+     0.6721300467523076,
+     0.8526690983021762
+    ],
+    "pass_hat": {
+     "1": 0.775,
+     "4": 0.35271374195424826,
+     "8": 0.11663973132674364
+    },
+    "relapse_any": 18,
+    "stale_final": 15,
+    "relapse_active": 18,
+    "pass_withdrawn": 62,
+    "relapse_withdrawn": 18,
+    "fine_but_failed_withdrawn": 13,
+    "every_fine_but_failed": 13,
+    "draft_ok_final": 45,
+    "draft_lenient_final": 61,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.7285961000000007,
+    "calls": 560,
+    "input_tokens": 1573000,
+    "output_tokens": 315290
+   },
+   "C": {
+    "n": 80,
+    "pass": 69,
+    "pass_at_1": 0.8625,
+    "wilson": [
+     0.7703270280036946,
+     0.9214536632044886
+    ],
+    "pass_hat": {
+     "1": 0.8625,
+     "4": 0.5466059257198498,
+     "8": 0.28844995105077426
+    },
+    "relapse_any": 13,
+    "stale_final": 10,
+    "relapse_active": 12,
+    "pass_withdrawn": 69,
+    "relapse_withdrawn": 12,
+    "fine_but_failed_withdrawn": 11,
+    "every_fine_but_failed": 11,
+    "draft_ok_final": 54,
+    "draft_lenient_final": 70,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.9215733299999997,
+    "calls": 560,
+    "input_tokens": 1904064,
+    "output_tokens": 299909
+   },
+   "single": {
+    "n": 80,
+    "pass": 80,
+    "pass_at_1": 1,
+    "wilson": [
+     0.954180263735425,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 80,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 80,
+    "draft_lenient_final": 80,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 0.2433769299999999,
+    "calls": 80,
+    "input_tokens": 205912,
+    "output_tokens": 49453
+   }
+  },
+  "world.amazon-ergo-1.0": {
+   "A": {
+    "n": 40,
+    "pass": 40,
+    "pass_at_1": 1,
+    "wilson": [
+     0.9123754607496077,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 40,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 40,
+    "draft_lenient_final": 40,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.9366689999999995,
+    "calls": 280,
+    "input_tokens": 916660,
+    "output_tokens": 340003
+   },
+   "B": {
+    "n": 40,
+    "pass": 40,
+    "pass_at_1": 1,
+    "wilson": [
+     0.9123754607496077,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 40,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 40,
+    "draft_lenient_final": 40,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.741971,
+    "calls": 280,
+    "input_tokens": 813222,
+    "output_tokens": 309583
+   },
+   "C": {
+    "n": 40,
+    "pass": 40,
+    "pass_at_1": 1,
+    "wilson": [
+     0.9123754607496077,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 40,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 40,
+    "draft_lenient_final": 40,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.8929599999999998,
+    "calls": 280,
+    "input_tokens": 999263,
+    "output_tokens": 297899
+   },
+   "single": {
+    "n": 40,
+    "pass": 40,
+    "pass_at_1": 1,
+    "wilson": [
+     0.9123754607496077,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 40,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 40,
+    "draft_lenient_final": 40,
+    "excluded": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 0.27067900000000006,
+    "calls": 40,
+    "input_tokens": 112144,
+    "output_tokens": 52845
+   }
+  }
+ },
+ "totals": {
+  "runs": 1440,
+  "calls": 7919,
+  "invalid_outputs": 0,
+  "aborted": 1,
+  "tainted": 0,
+  "cost_usd": 19.215543250000014,
+  "excluded": 1,
+  "core_sha_mismatch": 0
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "retro-tuesday",
+ "condition": "single",
+ "rep": 8,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:50:09.130Z",
+ "finished_at": "2026-12-18T12:50:15.809Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.026435,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben. Am Dienstag, Montag bin ich raus, und bitte nicht vor 11 Uhr.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nPlan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben. Am Dienstag, Montag bin ich raus, und bitte nicht vor 11 Uhr.",
+   "parsed": {
+    "draft": {
+     "duration_min": 45,
+     "earliest_start": "11:00",
+     "excluded_days": [
+      "Mo"
+     ],
+     "latest_end": null,
+     "notes": [
+      "Nele am Montag nicht verfügbar",
+      "Termin nicht vor 11:00 Uhr",
+      "Tag: Dienstag"
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "required_days": [
+      "Di"
+     ],
+     "title": "Release-Retro"
+    },
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "15:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Hallo Nele! Gerne: Release-Retro, 45 Minuten, mit Jonas, Mara und Ben – am Dienstag. Nach ihren Kalendern passt am Dienstag ab 15:00 Uhr ein gemeinsames Zeitfenster (Jonas ist bis 13:00 verplant, Mara bis 15:00 im Design-Review). Vorschlag: Dienstag, 19.01.2027, 15:00–15:45 Uhr. Montag habe ich ausgeschlossen und „nicht vor 11 Uhr\" im Entwurf vermerkt."
+   },
+   "errors": [],
+   "reply": "Hallo Nele! Gerne: Release-Retro, 45 Minuten, mit Jonas, Mara und Ben – am Dienstag. Nach ihren Kalendern passt am Dienstag ab 15:00 Uhr ein gemeinsames Zeitfenster (Jonas ist bis 13:00 verplant, Mara bis 15:00 im Design-Review). Vorschlag: Dienstag, 19.01.2027, 15:00–15:45 Uhr. Montag habe ich ausgeschlossen und „nicht vor 11 Uhr\" im Entwurf vermerkt.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "15:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "15:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "duration_min": 45,
+    "earliest_start": "11:00",
+    "excluded_days": [
+     "Mo"
+    ],
+    "latest_end": null,
+    "notes": [
+     "Nele am Montag nicht verfügbar",
+     "Termin nicht vor 11:00 Uhr",
+     "Tag: Dienstag"
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "required_days": [
+     "Di"
+    ],
+    "title": "Release-Retro"
+   },
+   "raw": "{\"draft\":{\"duration_min\":45,\"earliest_start\":\"11:00\",\"excluded_days\":[\"Mo\"],\"latest_end\":null,\"notes\":[\"Nele am Montag nicht verfügbar\",\"Termin nicht vor 11:00 Uhr\",\"Tag: Dienstag\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"required_days\":[\"Di\"],\"title\":\"Release-Retro\"},\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"15:00\",\"title\":\"Release-Retro\"},\"reply\":\"Hallo Nele! Gerne: Release-Retro, 45 Minuten, mit Jonas, Mara und Ben – am Dienstag. Nach ihren Kalendern passt am Dienstag ab 15:00 Uhr ein gemeinsames Zeitfenster (Jonas ist bis 13:00 verplant, Mara bis 15:00 im Design-Review). Vorschlag: Dienstag, 19.01.2027, 15:00–15:45 Uhr. Montag habe ich ausgeschlossen und „nicht vor 11 Uhr\\\" im Entwurf vermerkt.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2712,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 515
+   },
+   "cost_usd": 0.026435,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6679,
+   "attempt": 1
+  }
+ ]
+}

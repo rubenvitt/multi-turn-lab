@@ -116,4 +116,7 @@ export async function callCodex({ model, system, user, schema, effort = 'low', t
   }
 }
 
-export const PROVIDERS = { claude: callClaude, codex: callCodex };
+// The gateway provider is `claude -p` too. Base URL and token come from the environment
+// of the runner process (ANTHROPIC_BASE_URL, ANTHROPIC_AUTH_TOKEN), never from this repo. Separate
+// name only so that it gets its own concurrency in params.json.
+export const PROVIDERS = { claude: callClaude, 'claude-gateway': callClaude, codex: callCodex };

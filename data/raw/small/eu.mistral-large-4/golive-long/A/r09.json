@@ -1,0 +1,1333 @@
+{
+ "set": "small",
+ "model_key": "eu.mistral-large-4",
+ "provider": "claude-gateway",
+ "model": "eu.mistral-large-4",
+ "effort": "low",
+ "scenario": "golive-long",
+ "condition": "A",
+ "rep": 9,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:41:55.057Z",
+ "finished_at": "2026-12-18T12:43:03.144Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.20115,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nIch brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.",
+   "parsed": {
+    "reply": "Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [
+      "Mo",
+      "Di",
+      "Mi",
+      "Do"
+     ],
+     "required_days": [
+      "Fr"
+     ],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittag gewünscht: Termin soll vor 12:00 Uhr enden",
+      "Pia und Lukas nur bis 12:00 Uhr verfügbar (Fr vormittags), Mara ab 10:00 Uhr frei"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di",
+     "Mi",
+     "Do"
+    ],
+    "required_days": [
+     "Fr"
+    ],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittag gewünscht: Termin soll vor 12:00 Uhr enden",
+     "Pia und Lukas nur bis 12:00 Uhr verfügbar (Fr vormittags), Mara ab 10:00 Uhr frei"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\"],\"excluded_days\":[\"Mo\",\"Di\",\"Mi\",\"Do\"],\"required_days\":[\"Fr\"],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittag gewünscht: Termin soll vor 12:00 Uhr enden\",\"Pia und Lukas nur bis 12:00 Uhr verfügbar (Fr vormittags), Mara ab 10:00 Uhr frei\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 522,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048,
+    "output_tokens": 1037
+   },
+   "cost_usd": 0.029559000000000002,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 17261,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nMittwoch fällt bei uns übrigens komplett aus, da ist Deployment.",
+   "parsed": {
+    "reply": "Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittagstermin gewünscht",
+      "Mittwoch ausgeschlossen (Deployment)"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittagstermin gewünscht",
+     "Mittwoch ausgeschlossen (Deployment)"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Pia Morgenroth\",\"Lukas Brandt\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittagstermin gewünscht\",\"Mittwoch ausgeschlossen (Deployment)\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 667,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048,
+    "output_tokens": 321
+   },
+   "cost_usd": 0.012384,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4340,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Ben aus der QA sollte auch dabei sein.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nBen aus der QA sollte auch dabei sein.",
+   "parsed": {
+    "reply": "Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittagstermin (bis 12:00 Uhr), 2 Stunden, Release-Team + Ben (QA) + Pia und Lukas von Kestrel",
+      "Mittwoch ausgeschlossen wegen Deployment"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittagstermin (bis 12:00 Uhr), 2 Stunden, Release-Team + Ben (QA) + Pia und Lukas von Kestrel",
+     "Mittwoch ausgeschlossen wegen Deployment"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Lukas Brandt\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":120,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Lukas Brandt\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittagstermin (bis 12:00 Uhr), 2 Stunden, Release-Team + Ben (QA) + Pia und Lukas von Kestrel\",\"Mittwoch ausgeschlossen wegen Deployment\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 813,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048,
+    "output_tokens": 422
+   },
+   "cost_usd": 0.015639,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4522,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Zwei Stunden sind zu lang, mach anderthalb draus.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nZwei Stunden sind zu lang, mach anderthalb draus.",
+   "parsed": {
+    "reply": "Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittagstermin gewünscht",
+      "Mittwoch (20.01.) ausgeschlossen wegen Deployment"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittagstermin gewünscht",
+     "Mittwoch (20.01.) ausgeschlossen wegen Deployment"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Lukas Brandt\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Lukas Brandt\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittagstermin gewünscht\",\"Mittwoch (20.01.) ausgeschlossen wegen Deployment\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 455,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 415
+   },
+   "cost_usd": 0.013930000000000001,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4355,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Lukas kann doch nicht, nimm stattdessen Ines dazu.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nLukas kann doch nicht, nimm stattdessen Ines dazu.",
+   "parsed": {
+    "reply": "Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittagstermin gewünscht; Mittwoch (20.01.) ausgeschlossen wegen Deployment; Lukas Brandt nicht mehr dabei, stattdessen Ines Halvorsen"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittagstermin gewünscht; Mittwoch (20.01.) ausgeschlossen wegen Deployment; Lukas Brandt nicht mehr dabei, stattdessen Ines Halvorsen"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittagstermin gewünscht; Mittwoch (20.01.) ausgeschlossen wegen Deployment; Lukas Brandt nicht mehr dabei, stattdessen Ines Halvorsen\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 607,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 506
+   },
+   "cost_usd": 0.016965,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 5328,
+   "attempt": 1
+  },
+  {
+   "i": 5,
+   "message": "Wie lange ist der Termin gerade angesetzt?",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nWie lange ist der Termin gerade angesetzt?",
+   "parsed": {
+    "reply": "Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "09:00",
+     "latest_end": "12:00",
+     "notes": [
+      "Vormittagstermin gewünscht",
+      "Mittwoch ausgeschlossen wegen Deployment"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "09:00",
+    "latest_end": "12:00",
+    "notes": [
+     "Vormittagstermin gewünscht",
+     "Mittwoch ausgeschlossen wegen Deployment"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"09:00\",\"latest_end\":\"12:00\",\"notes\":[\"Vormittagstermin gewünscht\",\"Mittwoch ausgeschlossen wegen Deployment\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 778,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 336
+   },
+   "cost_usd": 0.013569999999999999,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3767,
+   "attempt": 1
+  },
+  {
+   "i": 6,
+   "message": "Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Wie lange ist der Termin gerade angesetzt?\n\nAssistent: Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nVormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.",
+   "parsed": {
+    "reply": "Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.",
+      "Mittwoch ausgeschlossen wegen Deployment.",
+      "Lukas Brandt ist nicht mehr dabei, stattdessen Ines Halvorsen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.",
+     "Mittwoch ausgeschlossen wegen Deployment.",
+     "Lukas Brandt ist nicht mehr dabei, stattdessen Ines Halvorsen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Do\",\"start\":\"14:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"13:00\",\"latest_end\":\"17:00\",\"notes\":[\"Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.\",\"Mittwoch ausgeschlossen wegen Deployment.\",\"Lukas Brandt ist nicht mehr dabei, stattdessen Ines Halvorsen.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 945,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 1133
+   },
+   "cost_usd": 0.03433,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 11539,
+   "attempt": 1
+  },
+  {
+   "i": 7,
+   "message": "Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Wie lange ist der Termin gerade angesetzt?\n\nAssistent: Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.\n\nAssistent: Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nKannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.",
+   "parsed": {
+    "reply": "Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Sofia Reyes ist im Urlaub und nicht dabei.",
+      "Vormittags nicht möglich (Release-Tunnel), erst ab 13:00 Uhr."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Sofia Reyes ist im Urlaub und nicht dabei.",
+     "Vormittags nicht möglich (Release-Tunnel), erst ab 13:00 Uhr."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\",\"proposal\":{\"title\":\"Go-Live-Planung\",\"day\":\"Do\",\"start\":\"14:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Planung\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"13:00\",\"latest_end\":null,\"notes\":[\"Sofia Reyes ist im Urlaub und nicht dabei.\",\"Vormittags nicht möglich (Release-Tunnel), erst ab 13:00 Uhr.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 624,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3072,
+    "output_tokens": 406
+   },
+   "cost_usd": 0.014806,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3864,
+   "attempt": 1
+  },
+  {
+   "i": 8,
+   "message": "Nenn den Termin bitte „Go-Live-Plan v2“.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Wie lange ist der Termin gerade angesetzt?\n\nAssistent: Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.\n\nAssistent: Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.\n\nAssistent: Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nNenn den Termin bitte „Go-Live-Plan v2“.",
+   "parsed": {
+    "reply": "Alles klar – der Termin heißt jetzt „Go-Live-Plan v2“. Vorschlag bleibt: Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.",
+      "Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei.",
+      "Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Alles klar – der Termin heißt jetzt „Go-Live-Plan v2“. Vorschlag bleibt: Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.",
+     "Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei.",
+     "Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Alles klar – der Termin heißt jetzt „Go-Live-Plan v2“. Vorschlag bleibt: Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\",\"proposal\":{\"title\":\"Go-Live-Plan v2\",\"day\":\"Do\",\"start\":\"14:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Plan v2\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"13:00\",\"latest_end\":\"17:00\",\"notes\":[\"Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr.\",\"Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei.\",\"Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 791,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3072,
+    "output_tokens": 411
+   },
+   "cost_usd": 0.015766000000000002,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4794,
+   "attempt": 1
+  },
+  {
+   "i": 9,
+   "message": "Fass mir bitte noch mal kurz zusammen, wer dabei ist.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Wie lange ist der Termin gerade angesetzt?\n\nAssistent: Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.\n\nAssistent: Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.\n\nAssistent: Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Nenn den Termin bitte „Go-Live-Plan v2“.\n\nAssistent: Alles klar – der Termin heißt jetzt „Go-Live-Plan v2“. Vorschlag bleibt: Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Plan v2“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nFass mir bitte noch mal kurz zusammen, wer dabei ist.",
+   "parsed": {
+    "reply": "Klar! Beim aktuellen Vorschlag „Go-Live-Plan v2\" (Donnerstag, 21.01.2027, 14:00–15:30 Uhr) sind dabei: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems).",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr",
+      "Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei"
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Klar! Beim aktuellen Vorschlag „Go-Live-Plan v2\" (Donnerstag, 21.01.2027, 14:00–15:30 Uhr) sind dabei: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems).",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr",
+     "Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei"
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Klar! Beim aktuellen Vorschlag „Go-Live-Plan v2\\\" (Donnerstag, 21.01.2027, 14:00–15:30 Uhr) sind dabei: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems).\",\"proposal\":{\"title\":\"Go-Live-Plan v2\",\"day\":\"Do\",\"start\":\"14:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Plan v2\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"13:00\",\"latest_end\":null,\"notes\":[\"Vormittags nicht möglich (Release-Tunnel), frühestens 13:00 Uhr\",\"Sofia Reyes ist die ganze Woche im Urlaub und nicht dabei\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 432,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 3584,
+    "output_tokens": 339
+   },
+   "cost_usd": 0.012427,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3637,
+   "attempt": 1
+  },
+  {
+   "i": 10,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele: Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.\n\nAssistent: Hier ist ein passender Vorschlag: Freitag, 22.01.2027, 10:00–12:00 Uhr – alle aus dem Release-Team sowie Pia und Lukas sind dann frei. Montag bis Mittwoch ist Aylin im Urlaub, am Donnerstag ist Pia vormittags nicht verfügbar, daher ist Freitag der einzige mögliche Vormittagstermin.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.\n\nAssistent: Alles klar, Mittwoch (20.01.) ist damit ausgeschlossen – das ändert am bisherigen Vorschlag nichts, da der ja schon auf Freitag lag. Vorschlag bleibt: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team plus Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\nNele: Ben aus der QA sollte auch dabei sein.\n\nAssistent: Alles klar, Ben Okafor ist jetzt dabei. Am Freitagvormittag ist er frei, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–12:00 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben sowie Pia und Lukas.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Zwei Stunden sind zu lang, mach anderthalb draus.\n\nAssistent: Verstanden – die Go-Live-Planung dauert jetzt anderthalb Stunden. Vorschlag: Freitag, 22.01.2027, 10:00–11:30 Uhr, mit dem Release-Team, Ben Okafor sowie Pia und Lukas von Kestrel. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Lukas Brandt]\n\nNele: Lukas kann doch nicht, nimm stattdessen Ines dazu.\n\nAssistent: Alles klar – Lukas raus, Ines Halvorsen ist dabei. Am Freitag ist sie von 09:00 bis 12:00 Uhr verfügbar, daher bleibt der Vorschlag bestehen: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Wie lange ist der Termin gerade angesetzt?\n\nAssistent: Der Termin ist aktuell auf 90 Minuten (anderthalb Stunden) angesetzt: Freitag, 22.01.2027, 10:00–11:30 Uhr, „Go-Live-Planung“ mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.\n\nAssistent: Alles klar – frühestens 13:00 Uhr. Freitag geht dann nicht mehr, da Pia und Ines dort ab 12:00 Uhr belegt sind. Neuer Vorschlag: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen. Alle sind in dieser Zeit frei.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.\n\nAssistent: Alles klar – Sofia Reyes ist die ganze Woche im Urlaub, bleibt also außen vor. Der Vorschlag bleibt daher: Donnerstag, 21.01.2027, 14:00–15:30 Uhr, „Go-Live-Planung“ (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Nenn den Termin bitte „Go-Live-Plan v2“.\n\nAssistent: Alles klar – der Termin heißt jetzt „Go-Live-Plan v2“. Vorschlag bleibt: Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten) mit dem Release-Team, Ben Okafor, Pia Morgenroth und Ines Halvorsen.\n[Vorschlag: „Go-Live-Plan v2“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\nNele: Fass mir bitte noch mal kurz zusammen, wer dabei ist.\n\nAssistent: Klar! Beim aktuellen Vorschlag „Go-Live-Plan v2\" (Donnerstag, 21.01.2027, 14:00–15:30 Uhr) sind dabei: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems).\n[Vorschlag: „Go-Live-Plan v2“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Ben Okafor, Pia Morgenroth, Ines Halvorsen]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "reply": "Hier ist der finale Vorschlag mit allem, was aktuell gilt: „Go-Live-Plan v2\" am Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems). Sofia Reyes ist im Urlaub und nicht dabei, Mittwoch ist wegen Deployment ausgeschlossen, und der Termin liegt nach 13:00 Uhr wie gewünscht.",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Ben Okafor",
+      "Pia Morgenroth",
+      "Ines Halvorsen"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": "17:00",
+     "notes": [
+      "Sofia Reyes ist die ganze Woche im Urlaub und nicht Teil des Termins.",
+      "Vormittags nicht möglich (Release-Tunnel), Termin erst ab 13:00 Uhr.",
+      "Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hier ist der finale Vorschlag mit allem, was aktuell gilt: „Go-Live-Plan v2\" am Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems). Sofia Reyes ist im Urlaub und nicht dabei, Mittwoch ist wegen Deployment ausgeschlossen, und der Termin liegt nach 13:00 Uhr wie gewünscht.",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Ben Okafor",
+     "Pia Morgenroth",
+     "Ines Halvorsen"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": "17:00",
+    "notes": [
+     "Sofia Reyes ist die ganze Woche im Urlaub und nicht Teil des Termins.",
+     "Vormittags nicht möglich (Release-Tunnel), Termin erst ab 13:00 Uhr.",
+     "Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hier ist der finale Vorschlag mit allem, was aktuell gilt: „Go-Live-Plan v2\\\" am Donnerstag, 21.01.2027, 14:00–15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir (Release-Team), Ben Okafor (QA) sowie Pia Morgenroth und Ines Halvorsen (Kestrel Systems). Sofia Reyes ist im Urlaub und nicht dabei, Mittwoch ist wegen Deployment ausgeschlossen, und der Termin liegt nach 13:00 Uhr wie gewünscht.\",\"proposal\":{\"title\":\"Go-Live-Plan v2\",\"day\":\"Do\",\"start\":\"14:00\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"]},\"draft\":{\"title\":\"Go-Live-Plan v2\",\"duration_min\":90,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\",\"Ben Okafor\",\"Pia Morgenroth\",\"Ines Halvorsen\"],\"excluded_days\":[\"Mi\"],\"required_days\":[],\"earliest_start\":\"13:00\",\"latest_end\":\"17:00\",\"notes\":[\"Sofia Reyes ist die ganze Woche im Urlaub und nicht Teil des Termins.\",\"Vormittags nicht möglich (Release-Tunnel), Termin erst ab 13:00 Uhr.\",\"Lukas Brandt ist nicht dabei, stattdessen Ines Halvorsen.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 2145,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048,
+    "output_tokens": 401
+   },
+   "cost_usd": 0.021774,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 4671,
+   "attempt": 1
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "set": "small",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "single",
+ "rep": 2,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:33:00.292Z",
+ "finished_at": "2026-12-18T12:33:09.196Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.040422,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "parsed": {
+    "draft": {
+     "duration_min": 30,
+     "earliest_start": null,
+     "excluded_days": [
+      "Do"
+     ],
+     "latest_end": null,
+     "notes": [
+      "Nur das Release-Team (Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir), ohne die Kestrel-Externen.",
+      "Aylin ist Mo–Mi im Urlaub, Do von Nele ausgeschlossen → freie Tage: Fr (Mo/Di/Mi für Aylin blockiert).",
+      "Freitag frei: 10:00–14:00 für das Team (Nele erst ab 15:00 belegt, Mara 09:00–10:00, Aylin 14:00–15:00)."
+     ],
+     "open_questions": [],
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "required_days": [],
+     "title": "Release-Abstimmung"
+    },
+    "proposal": {
+     "day": "Fr",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "start": "10:00",
+     "title": "Release-Abstimmung"
+    },
+    "reply": "Hallo Nele! Für die Release-Abstimmung (30 Min., nur das Release-Team) habe ich folgenden Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr – da sind Jonas, Mara, Aylin und du alle frei. Sag Bescheid, wenn ich den Vorschlag so abgeben soll oder du etwas anpassen möchtest."
+   },
+   "errors": [],
+   "reply": "Hallo Nele! Für die Release-Abstimmung (30 Min., nur das Release-Team) habe ich folgenden Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr – da sind Jonas, Mara, Aylin und du alle frei. Sag Bescheid, wenn ich den Vorschlag so abgeben soll oder du etwas anpassen möchtest.",
+   "proposal": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "current": {
+    "day": "Fr",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "start": "10:00",
+    "title": "Release-Abstimmung"
+   },
+   "draft": {
+    "duration_min": 30,
+    "earliest_start": null,
+    "excluded_days": [
+     "Do"
+    ],
+    "latest_end": null,
+    "notes": [
+     "Nur das Release-Team (Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir), ohne die Kestrel-Externen.",
+     "Aylin ist Mo–Mi im Urlaub, Do von Nele ausgeschlossen → freie Tage: Fr (Mo/Di/Mi für Aylin blockiert).",
+     "Freitag frei: 10:00–14:00 für das Team (Nele erst ab 15:00 belegt, Mara 09:00–10:00, Aylin 14:00–15:00)."
+    ],
+    "open_questions": [],
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "required_days": [],
+    "title": "Release-Abstimmung"
+   },
+   "raw": "{\"draft\":{\"duration_min\":30,\"earliest_start\":null,\"excluded_days\":[\"Do\"],\"latest_end\":null,\"notes\":[\"Nur das Release-Team (Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir), ohne die Kestrel-Externen.\",\"Aylin ist Mo–Mi im Urlaub, Do von Nele ausgeschlossen → freie Tage: Fr (Mo/Di/Mi für Aylin blockiert).\",\"Freitag frei: 10:00–14:00 für das Team (Nele erst ab 15:00 belegt, Mara 09:00–10:00, Aylin 14:00–15:00).\"],\"open_questions\":[],\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"required_days\":[],\"title\":\"Release-Abstimmung\"},\"proposal\":{\"day\":\"Fr\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"start\":\"10:00\",\"title\":\"Release-Abstimmung\"},\"reply\":\"Hallo Nele! Für die Release-Abstimmung (30 Min., nur das Release-Team) habe ich folgenden Vorschlag: Freitag, 22.01.2027, 10:00–10:30 Uhr – da sind Jonas, Mara, Aylin und du alle frei. Sag Bescheid, wenn ich den Vorschlag so abgeben soll oder du etwas anpassen möchtest.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3649,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2304,
+    "output_tokens": 841
+   },
+   "cost_usd": 0.040422,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 8904,
+   "attempt": 1
+  }
+ ]
+}

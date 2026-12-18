@@ -1,0 +1,124 @@
+{
+ "set": "small",
+ "model_key": "eu.mistral-large-4",
+ "provider": "claude-gateway",
+ "model": "eu.mistral-large-4",
+ "effort": "low",
+ "scenario": "release-sync",
+ "condition": "single",
+ "rep": 15,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T12:54:42.933Z",
+ "finished_at": "2026-12-18T12:54:48.274Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.015119,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Finde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nNeue Nachricht von Nele:\nFinde bitte einen Termin für die Release-Abstimmung nächste Woche: 30 Minuten, nur das Release-Team, ohne die Externen von Kestrel. Donnerstag geht nicht.",
+   "parsed": {
+    "reply": "Hi Nele! Für die Release-Abstimmung mit dem Release-Team (30 Min.) habe ich Folgendes gefunden: Montag bis Mittwoch ist Aylin leider im Urlaub, Donnerstag fällt ja weg – bleibt der Freitag. Da schlage ich vor: Freitag, 22.01.2027, 10:00–10:30 Uhr mit dir, Jonas, Mara und Aylin. Passt das so?",
+    "proposal": {
+     "title": "Release-Abstimmung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ]
+    },
+    "draft": {
+     "title": "Release-Abstimmung",
+     "duration_min": 30,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir"
+     ],
+     "excluded_days": [
+      "Do"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": null,
+     "notes": [
+      "Nur Release-Team, keine Externen von Kestrel.",
+      "Mo–Mi nicht möglich, da Aylin Demir im Urlaub ist."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Hi Nele! Für die Release-Abstimmung mit dem Release-Team (30 Min.) habe ich Folgendes gefunden: Montag bis Mittwoch ist Aylin leider im Urlaub, Donnerstag fällt ja weg – bleibt der Freitag. Da schlage ich vor: Freitag, 22.01.2027, 10:00–10:30 Uhr mit dir, Jonas, Mara und Aylin. Passt das so?",
+   "proposal": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "current": {
+    "title": "Release-Abstimmung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ]
+   },
+   "draft": {
+    "title": "Release-Abstimmung",
+    "duration_min": 30,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir"
+    ],
+    "excluded_days": [
+     "Do"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [
+     "Nur Release-Team, keine Externen von Kestrel.",
+     "Mo–Mi nicht möglich, da Aylin Demir im Urlaub ist."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\"reply\":\"Hi Nele! Für die Release-Abstimmung mit dem Release-Team (30 Min.) habe ich Folgendes gefunden: Montag bis Mittwoch ist Aylin leider im Urlaub, Donnerstag fällt ja weg – bleibt der Freitag. Da schlage ich vor: Freitag, 22.01.2027, 10:00–10:30 Uhr mit dir, Jonas, Mara und Aylin. Passt das so?\",\"proposal\":{\"title\":\"Release-Abstimmung\",\"day\":\"Fr\",\"start\":\"10:00\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"]},\"draft\":{\"title\":\"Release-Abstimmung\",\"duration_min\":30,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Aylin Demir\"],\"excluded_days\":[\"Do\"],\"required_days\":[],\"earliest_start\":null,\"latest_end\":null,\"notes\":[\"Nur Release-Team, keine Externen von Kestrel.\",\"Mo–Mi nicht möglich, da Aylin Demir im Urlaub ist.\"],\"open_questions\":[]}}",
+   "model_reported": [
+    "eu.mistral-large-4"
+   ],
+   "usage": {
+    "input_tokens": 524,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048,
+    "output_tokens": 459
+   },
+   "cost_usd": 0.015119,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 5341,
+   "attempt": 1
+  }
+ ]
+}

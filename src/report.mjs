@@ -16,6 +16,17 @@ const PARAMS = JSON.parse(readFileSync(join(ROOT, 'prompts', 'v1', 'params.json'
 const FREEZE = JSON.parse(readFileSync(join(ROOT, 'prompts', 'v1', 'freeze.json'), 'utf8'));
 const CONDS = [...PARAMS.conditions, 'single'];
 const KS = [1, 4, 8];
+// Extra sets (added after the main run): aborted runs and runs with an invalid output are neither
+// passed nor failed. They leave the denominator and are counted on their own. Main keeps its rule.
+const EXTRA = set !== 'main';
+const MODELS = PARAMS.sets?.[set] ?? PARAMS.models;
+const unusable = (e) => e.run.aborted || e.run.turns.some((t) => t.errors?.length);
+// Gateway models: the list price that `claude -p` reports is not theirs, so cost = tokens x price.
+const priced = (e) => {
+  const p = MODELS.find((m) => m.key === e.run.model_key)?.usd_per_mtok;
+  if (!p) return e.run.cost_usd ?? 0;
+  return e.run.turns.reduce((s, t) => s + ((t.usage?.input_tokens ?? 0) + (t.usage?.cache_read_input_tokens ?? 0) + (t.usage?.cache_creation_input_tokens ?? 0)) * p.input / 1e6 + (t.usage?.output_tokens ?? 0) * p.output / 1e6, 0);
+};
 
 export function loadRuns(raw = RAW) {
   if (!existsSync(raw)) return [];
@@ -64,7 +75,8 @@ export function grade(run) {
 
 const count = (list, f) => list.filter(f).length;
 
-export function cell(entries) {
+export function cell(all) {
+  const entries = EXTRA ? all.filter((e) => !unusable(e)) : all;
   const n = entries.length;
   const c = count(entries, (e) => e.g.pass);
   const turnsN = Math.max(0, ...entries.map((e) => e.g.turns.length));
@@ -83,9 +95,10 @@ export function cell(entries) {
     every_fine_but_failed: count(entries, (e) => e.g.every_answer_fine_but_failed),
     draft_ok_final: count(entries, (e) => e.g.draft_ok_final),
     draft_lenient_final: count(entries, (e) => e.g.draft_lenient_final),
-    aborted: count(entries, (e) => e.run.aborted),
-    invalid_outputs: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.errors?.length), 0),
-    tainted: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.tainted), 0),
+    excluded: all.length - n,
+    aborted: count(all, (e) => e.run.aborted),
+    invalid_outputs: all.reduce((s, e) => s + count(e.run.turns, (t) => t.errors?.length), 0),
+    tainted: all.reduce((s, e) => s + count(e.run.turns, (t) => t.tainted), 0),
     calendar_final: count(entries, (e) => e.g.turns.at(-1)?.stateFails?.some((f) => f.check === 'calendar')),
     per_turn: Array.from({ length: turnsN }, (_, i) => ({
       local_ok: count(entries, (e) => e.g.turns[i]?.local_ok),
@@ -93,10 +106,10 @@ export function cell(entries) {
       stale: count(entries, (e) => e.g.turns[i]?.stale),
       draft_ok: count(entries, (e) => e.g.turns[i] && !e.g.turns[i].draftFails?.length),
     })),
-    cost_usd: entries.reduce((s, e) => s + (e.run.cost_usd ?? 0), 0),
-    calls: entries.reduce((s, e) => s + e.run.turns.length, 0),
-    input_tokens: entries.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.input_tokens ?? 0) + (t.usage?.cache_read_input_tokens ?? 0) + (t.usage?.cache_creation_input_tokens ?? 0), 0), 0),
-    output_tokens: entries.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.output_tokens ?? 0), 0), 0),
+    cost_usd: all.reduce((s, e) => s + priced(e), 0),
+    calls: all.reduce((s, e) => s + e.run.turns.length, 0),
+    input_tokens: all.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.input_tokens ?? 0) + (t.usage?.cache_read_input_tokens ?? 0) + (t.usage?.cache_creation_input_tokens ?? 0), 0), 0),
+    output_tokens: all.reduce((s, e) => s + e.run.turns.reduce((a, t) => a + (t.usage?.output_tokens ?? 0), 0), 0),
   };
 }
 
@@ -133,7 +146,7 @@ const frac = (c) => `${c.pass}/${c.n}`;
 function markdown(summary) {
   const lines = [];
   for (const m of summary.models) {
-    lines.push(`**${m.key}** (\`${m.model}\`, Effort ${m.effort}): bestandene Läufe pro Zelle (geplant ${summary.reps}), dahinter pass^8`, '');
+    lines.push(`**${m.key}** (\`${m.model}\`, Effort ${m.effort}): bestandene Läufe pro Zelle (geplant ${m.reps ?? summary.reps}), dahinter pass^8`, '');
     lines.push(`| Szenario | ${CONDS.map((c) => (c === 'single' ? 'Einzelnachricht' : `${c}: ${CONDITIONS.find((x) => x.id === c).label}`)).join(' | ')} |`);
     lines.push(`|---|${CONDS.map(() => '---').join('|')}|`);
     for (const sc of SCENARIOS) {
@@ -149,13 +162,19 @@ function markdown(summary) {
     const p = summary.pooled[m.key] ?? {};
     lines.push(`| ${m.key} | ${cols.flatMap(([key]) => PARAMS.conditions.map((c) => (p[c] ? `${p[c][key]}/${p[c].n}` : '–'))).join(' | ')} |`);
   }
-  lines.push('', `${summary.totals.runs} Gespräche, ${summary.totals.calls} Modellaufrufe, davon ${summary.totals.invalid_outputs} ungültige Ausgaben, ${summary.totals.aborted} abgebrochene Läufe, ${summary.totals.tainted} Antworten mit Tool-Nutzung. Kosten für die Claude-Modelle laut \`claude -p\`: ${summary.totals.cost_usd.toFixed(2)} $ (Listenpreis-Äquivalent). Gelaufen ${summary.ran_from.slice(0, 10)} bis ${summary.ran_to.slice(0, 10)}, Stand \`${summary.core_sha}\`.`);
+  if (EXTRA) {
+    lines.push('', 'Nicht gewertet (abgebrochen oder mit mindestens einer ungültigen Ausgabe), pro Modell und Bedingung:', '');
+    lines.push(`| Modell | ${CONDS.map((c) => (c === 'single' ? 'Einzelnachricht' : c)).join(' | ')} |`, `|---|${CONDS.map(() => '---').join('|')}|`);
+    for (const m of summary.models) lines.push(`| ${m.key} | ${CONDS.map((c) => { const x = summary.pooled[m.key]?.[c]; return x ? `${x.excluded} (${x.aborted} abgebr., ${x.invalid_outputs} ungült. Ausg.)` : '–'; }).join(' | ')} |`);
+  }
+  const cost = EXTRA ? `Kosten geschätzt aus den von \`claude -p\` gemeldeten Tokens × Listenpreis des Gateways: ${summary.totals.cost_usd.toFixed(2)} $.` : `Kosten für die Claude-Modelle laut \`claude -p\`: ${summary.totals.cost_usd.toFixed(2)} $ (Listenpreis-Äquivalent).`;
+  lines.push('', `${summary.totals.runs} Gespräche, ${summary.totals.calls} Modellaufrufe, davon ${summary.totals.invalid_outputs} ungültige Ausgaben, ${summary.totals.aborted} abgebrochene Läufe, ${summary.totals.tainted} Antworten mit Tool-Nutzung. ${cost} Gelaufen ${summary.ran_from.slice(0, 10)} bis ${summary.ran_to.slice(0, 10)}, Stand \`${summary.core_sha}\`.`);
   return lines.join('\n');
 }
 
 export function build(runs) {
   const entries = runs.map((run) => ({ run, g: grade(run) }));
-  const models = PARAMS.models.filter((m) => entries.some((e) => e.run.model_key === m.key));
+  const models = MODELS.filter((m) => entries.some((e) => e.run.model_key === m.key));
   const cells = {};
   const pooled = {};
   const transcripts = {};
@@ -188,7 +207,7 @@ export function build(runs) {
     reps: PARAMS.reps,
     ran_from: times[0] ?? '',
     ran_to: times.at(-1) ?? '',
-    models: models.map(({ key, model, provider, effort }) => ({ key, model, provider, effort })),
+    models: models.map(({ key, model, provider, effort, reps }) => ({ key, model, provider, effort, reps })),
     conditions: CONDITIONS,
     scenarios: SCENARIOS.map((s) => ({ id: s.id, title: s.title, summary: s.summary, lure: s.lure, turns: s.turns.length })),
     cells,
@@ -199,7 +218,8 @@ export function build(runs) {
       invalid_outputs: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.errors?.length), 0),
       aborted: count(runs, (r) => r.aborted),
       tainted: entries.reduce((s, e) => s + count(e.run.turns, (t) => t.tainted), 0),
-      cost_usd: runs.reduce((s, r) => s + (r.cost_usd ?? 0), 0),
+      cost_usd: entries.reduce((s, e) => s + priced(e), 0),
+      excluded: count(entries, unusable),
       core_sha_mismatch: count(runs, (r) => r.core_sha !== FREEZE.core_sha),
     },
   };
