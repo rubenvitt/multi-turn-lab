@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Springt die Karte zurück auf Donnerstag? Multi-Turn Lab</title>
+    <meta name="description" content="Begleit-Lab zu einem Blogpost auf rubeen.dev: Ein Kalender-Assistent bekommt Terminwünsche über mehrere Nachrichten. Bleibt der Vorschlag bei dem, was gerade gilt?" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Before first paint, so a stored theme does not flash.
+      try {
+        const t = localStorage.getItem('mtl.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script type="module" src="js/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#compare">Zur Vergleichsansicht springen</a>
+    <header class="masthead">
+      <a class="brand" href="https://rubeen.dev/">rubeen.dev</a>
+      <nav aria-label="Abschnitte">
+        <ul>
+          <li><a href="#story">Die Karte</a></li>
+          <li><a href="#compare">Vergleich</a></li>
+          <li><a href="#results">Ergebnisse</a></li>
+          <li><a href="#try">Selbst ausprobieren</a></li>
+          <li><a href="#method">Methode</a></li>
+        </ul>
+      </nav>
+      <div class="theme" role="radiogroup" aria-label="Farbschema">
+        <button type="button" role="radio" data-theme-set="system" aria-checked="true">System</button>
+        <button type="button" role="radio" data-theme-set="light" aria-checked="false">Hell</button>
+        <button type="button" role="radio" data-theme-set="dark" aria-checked="false">Dunkel</button>
+      </div>
+    </header>
+
+    <p class="mock-banner" id="mock-banner" hidden>Testmodus: Browserläufe nutzen eine Fake-Funktion statt einer API. Es geht nichts raus, und die Antworten sind nicht von einem Modell.</p>
+
+    <main id="main">
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-intro">
+          <p class="kicker">Multi-Turn Lab, ein Begleitprojekt zu rubeen.dev</p>
+          <h1 id="story-title">Springt die Karte zurück auf Donnerstag?</h1>
+          <p class="lead">
+            Nele plant eine Release-Abstimmung und schreibt ihrem Kalender-Assistenten vier kurze Nachrichten. Mit jeder ändert sich die Terminkarte, die er vorschlägt. Die fünfte bittet um den finalen Vorschlag. Dann zeigt sich, ob noch alles gilt, was sie unterwegs geändert hat.
+          </p>
+        </div>
+
+        <div class="story-stage">
+          <ol class="thread" id="story-thread" aria-label="Neles Nachrichten"></ol>
+          <div class="story-card">
+            <div class="stack" id="story-card" aria-live="polite"></div>
+            <p class="story-source" id="story-source"></p>
+          </div>
+        </div>
+
+        <div class="story-verdict prose" id="story-verdict" aria-live="polite"></div>
+
+        <div class="prose thesis">
+          <p>
+            Im Chatverlauf steht alles, was Nele je geschrieben hat, auch „eine Stunde“ und „mit den vier Externen“. Beides ist inzwischen überholt, steht aber weiter im Text, den das Modell vor jeder Antwort liest. Die Frage hinter diesem Lab: Braucht ein Agent, der über mehrere Nachrichten zuverlässig bleiben soll, einen eigenen Ort für den aktuellen Stand?
+          </p>
+          <p>Gemessen wird das in vier festen Gesprächen und drei Varianten. Nur der Text vor Neles neuer Nachricht unterscheidet sich:</p>
+          <dl class="conditions">
+            <div><dt>A: Verlauf</dt><dd>Alle bisherigen Nachrichten und Antworten, unter jeder Antwort die Terminkarte.</dd></div>
+            <div><dt>B: Entwurf</dt><dd>Nur der Entwurf, den das Modell in seiner letzten Antwort selbst geschrieben hat, und der letzte Vorschlag. Frühere Nachrichten sieht es nicht.</dd></div>
+            <div><dt>C: beides</dt><dd>Verlauf und Entwurf zusammen.</dd></div>
+            <div><dt>Einzelnachricht</dt><dd>Zur Kontrolle der ganze Endwunsch in einer Nachricht. Kann das Modell die Aufgabe überhaupt lösen?</dd></div>
+          </dl>
+          <p class="finding"><strong>Das Ergebnis vorweg:</strong> Mit vollem Verlauf hat keines der drei Modelle einen Lauf verloren, die Karte ist nie auf Donnerstag zurückgesprungen. Gescheitert ist nur Claude Haiku 5.5, und zwar mit B, also mit dem Entwurf allein: 66 von 80 Läufen bestanden. Der Entwurf hielt Ergebnisse fest, aber nicht, woher sie kamen. Aus „mit dem Release-Team“ wurden vier Namen, und bei „nur intern“ kam Ben aus der QA dazu. Mit Verlauf und Entwurf zusammen (C) bestand Haiku alle 80. Der Vergleich darunter öffnet mit genau diesem Unterschied. Mehr in <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md">docs/findings.md</a>.</p>
+        </div>
+      </section>
+
+      <section class="compare" id="compare" aria-labelledby="compare-title" tabindex="-1">
+        <div class="section-head prose">
+          <h2 id="compare-title">Dasselbe Gespräch, zweimal</h2>
+          <p>
+            Links und rechts läuft dasselbe Skript, aber mit unterschiedlichem Gedächtnis. Geh Nachricht für Nachricht durch und schau, wo die Karten auseinanderlaufen. Die Läufe links und rechts sind unabhängig voneinander, Lauf 3 links hat mit Lauf 3 rechts nichts zu tun.
+          </p>
+        </div>
+
+        <div class="controls" id="compare-controls">
+          <label>Modell <select id="cmp-model"></select></label>
+          <label>Gespräch <select id="cmp-scenario"></select></label>
+          <label>Links <select id="cmp-left"></select></label>
+          <label>Rechts <select id="cmp-right"></select></label>
+        </div>
+
+        <div class="stepper" id="stepper">
+          <button type="button" class="btn" id="step-prev" aria-controls="panes"><span aria-hidden="true">←</span> Zurück</button>
+          <div class="step-info">
+            <p class="step-count" id="step-count" aria-live="polite"></p>
+            <p class="step-hint">Pfeiltasten wechseln die Nachricht, solange der Fokus hier im Vergleich liegt.</p>
+          </div>
+          <button type="button" class="btn" id="step-next" aria-controls="panes">Weiter <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="panes" id="panes"></div>
+
+        <ul class="legend" aria-label="Zeichenerklärung">
+          <li><span class="mark ok" aria-hidden="true">✓</span> passt zu allem, was gerade gilt</li>
+          <li><span class="mark local" aria-hidden="true">◐</span> passt zur letzten Nachricht, verstößt aber gegen etwas noch Gültiges</li>
+          <li><span class="mark stale" aria-hidden="true">↺</span> ein überholter Wunsch ist zurück</li>
+          <li><span class="mark fail" aria-hidden="true">✗</span> passt nicht zur letzten Nachricht</li>
+        </ul>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="results-title">
+        <div class="section-head prose">
+          <h2 id="results-title">Was gemessen ist</h2>
+          <p id="results-status"></p>
+          <p>
+            Ein Lauf gilt als bestanden, wenn der finale Vorschlag zu allem passt, was am Ende gilt. Die Spanne dahinter ist das 95-%-Wilson-Intervall: Bei 20 Läufen ist sie breit, und Unterschiede innerhalb dieser Spannen sind kein Befund.
+            pass^8 kommt aus τ-bench und schätzt, wie wahrscheinlich acht Läufe hintereinander alle gelingen. Bei 20 Läufen ist der Wert sehr empfindlich: 19 Erfolge ergeben 0,60, 18 nur noch 0,35, unter 8 Erfolgen ist er 0.
+          </p>
+        </div>
+        <div id="results-tables" class="results-tables"></div>
+
+        <div class="section-head prose">
+          <h3>Jede Antwort für sich, und das Gespräch als Ganzes</h3>
+          <p>
+            Pro Nachricht zwei Linien: wie viele Vorschläge zur jeweils letzten Nachricht passen und wie viele zu allem, was zu diesem Zeitpunkt gilt. Laufen die Linien auseinander, war jede Antwort für sich vernünftig und das Gespräch trotzdem nicht. Liegen sie übereinander, ist genau das der Befund.
+          </p>
+        </div>
+        <div class="controls"><label>Modell <select id="turns-model"></select></label></div>
+        <div id="turn-charts" class="turn-charts"></div>
+        <div class="tooltip" id="chart-tip" role="tooltip" hidden></div>
+
+        <div class="section-head prose">
+          <h3>Weitere Kennzahlen, über alle vier Gespräche</h3>
+        </div>
+        <div id="secondary" class="table-wrap"></div>
+      </section>
+
+      <section class="week-section" id="week" aria-labelledby="week-title">
+        <div class="section-head prose">
+          <h2 id="week-title">Die Woche, in der alles spielt</h2>
+          <p>
+            Zehn erfundene Personen, eine feste Woche vom 18. bis 22. Januar 2027. In jedem Gespräch gibt es einen freien Slot, der genau dann verlockend wird, wenn ein überholter Wunsch zurückkommt oder ein gültiger verloren geht. Ohne solche Köder fiele Vergessen nicht auf, weil auch ein vergesslicher Assistent zufällig richtig liegen kann.
+          </p>
+        </div>
+        <div class="table-wrap"><table class="week" id="week-table"></table></div>
+        <ul class="lures" id="lures"></ul>
+      </section>
+
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="section-head prose">
+          <h2 id="try-title">Selbst ausprobieren</h2>
+          <p>
+            Du kannst die Gespräche mit deinem eigenen API-Key nachspielen. Die Seite hat keinen Server: Dein Key geht direkt aus diesem Browser an Anthropic oder OpenAI, nirgendwo sonst hin. Er liegt nur für diese Sitzung im Browser, außer du setzt das Häkchen unten.
+          </p>
+          <p class="note">
+            Browserläufe sind mit der aufgezeichneten Messung nicht direkt vergleichbar. Sie gehen ohne den CLI-Harness der Messung direkt an die API, mit demselben Prompt-Format, aber ohne dessen eingeschleusten Kontext.
+          </p>
+        </div>
+
+        <form class="try-form" id="try-form" novalidate>
+          <fieldset>
+            <legend>API-Keys</legend>
+            <label for="key-anthropic">Anthropic-Key</label>
+            <input type="password" id="key-anthropic" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" />
+            <label for="key-openai">OpenAI-Key</label>
+            <input type="password" id="key-openai" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+            <label class="check"><input type="checkbox" id="key-remember" /> Auf diesem Gerät merken (sonst nur bis zum Schließen des Tabs)</label>
+            <div class="row">
+              <button type="button" class="btn" id="key-clear">Keys löschen</button>
+              <p class="hint" id="key-status" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Lauf</legend>
+            <label for="try-model">Modell</label>
+            <select id="try-model"></select>
+            <label for="try-scenario">Gespräch</label>
+            <select id="try-scenario"></select>
+            <fieldset class="inline">
+              <legend>Varianten</legend>
+              <label class="check"><input type="checkbox" name="try-cond" value="A" checked /> A: Verlauf</label>
+              <label class="check"><input type="checkbox" name="try-cond" value="B" checked /> B: Entwurf</label>
+              <label class="check"><input type="checkbox" name="try-cond" value="C" /> C: beides</label>
+            </fieldset>
+            <label for="try-runs">Läufe pro Variante</label>
+            <input type="number" id="try-runs" min="1" value="1" inputmode="numeric" />
+            <div class="price" id="try-price" hidden>
+              <p class="hint">Für dieses Modell kennt die Seite keinen Preis. Trag ihn ein, sonst gibt es nur eine Token-Schätzung.</p>
+              <label for="price-in">$ pro 1 Mio. Input-Tokens</label>
+              <input type="number" id="price-in" min="0" step="0.01" inputmode="decimal" />
+              <label for="price-out">$ pro 1 Mio. Output-Tokens</label>
+              <input type="number" id="price-out" min="0" step="0.01" inputmode="decimal" />
+            </div>
+          </fieldset>
+
+          <div class="try-run">
+            <p class="estimate" id="try-estimate" aria-live="polite"></p>
+            <div class="row">
+              <button type="submit" class="btn primary" id="try-start">Starten</button>
+              <button type="button" class="btn" id="try-cancel" disabled>Abbrechen</button>
+            </div>
+            <p class="status" id="try-status" role="status" aria-live="polite"></p>
+            <p class="error" id="try-error" role="alert" hidden></p>
+            <div id="try-result"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="method" id="method" aria-labelledby="method-title">
+        <div class="prose">
+          <h2 id="method-title">Wie gemessen wurde</h2>
+          <p>
+            Drei Modelle, vier Gespräche mit festen Nachrichten, drei Varianten und die Kontrolle, je 20 Läufe. Bewertet wird ohne Judge-Modell, rein per Code: Nach jeder Nachricht wird die aktuelle Terminkarte gegen die letzte Nachricht und gegen alles geprüft, was zu diesem Zeitpunkt gilt. Aufbau, Bewertung und die vorab festgehaltene Erwartung stehen in der Spezifikation, die vor dem ersten Lauf eingefroren und von Codex begutachtet wurde.
+          </p>
+          <ul class="links">
+            <li><a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/spec.md">Spezifikation (docs/spec.md)</a></li>
+            <li><a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/review-codex.md">Gutachten von Codex mit Entscheidungen (docs/review-codex.md)</a></li>
+            <li><a href="https://github.com/rubenvitt/multi-turn-lab/tree/main/data/raw/main">Rohdaten aller Läufe (data/raw/main/)</a></li>
+            <li><a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/prompts/v1/system.txt">System-Prompt (prompts/v1/system.txt)</a></li>
+            <li><a href="https://github.com/rubenvitt/multi-turn-lab">Repository</a></li>
+          </ul>
+          <h3>Grenzen</h3>
+          <p>
+            Die Modelle liefen über ihre Kommandozeilen-Werkzeuge, die eigenen Kontext mitbringen, der sich nicht ganz abschalten lässt. Der Verlauf steht als Transkript in einer einzigen Nachricht und nicht als native Chat-Nachrichten mit Rollen. Die vier Gespräche sind ausgedacht und mit je 20 Läufen klein, die Zahlen erlauben also nur grobe Aussagen über genau diesen Fall.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Ein Lab von <a href="https://rubeen.dev/">Ruben Vitt</a>. Code unter Apache-2.0, Schriften unter <a href="fonts/OFL.txt">SIL Open Font License</a>. Diese Seite lädt nichts von fremden Servern und zählt keine Besuche.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,1288 @@
+{
+ "set": "main",
+ "model_key": "gpt-6.2-sol",
+ "provider": "codex",
+ "model": "gpt-6.2-sol",
+ "effort": "low",
+ "scenario": "golive-long",
+ "condition": "B",
+ "rep": 11,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "started_at": "2026-12-18T09:36:50.801Z",
+ "finished_at": "2026-12-18T09:38:33.234Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0,
+ "turns": [
+  {
+   "i": 0,
+   "message": "Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": null,\n  \"duration_min\": null,\n  \"participants\": [],\n  \"excluded_days\": [],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": null,\n  \"notes\": [],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\nnoch keiner\n\n---\n\nNeue Nachricht von Nele:\nIch brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.",
+   "parsed": {
+    "reply": "Mein Vorschlag für die Go-Live-Planung: Freitag, 22. Januar, von 10:00 bis 12:00 Uhr mit dem Release-Team, Pia und Lukas. Alle sind in dieser Zeit frei.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Mein Vorschlag für die Go-Live-Planung: Freitag, 22. Januar, von 10:00 bis 12:00 Uhr mit dem Release-Team, Pia und Lukas. Alle sind in dieser Zeit frei.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Mein Vorschlag für die Go-Live-Planung: Freitag, 22. Januar, von 10:00 bis 12:00 Uhr mit dem Release-Team, Pia und Lukas. Alle sind in dieser Zeit frei.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\"],\n    \"excluded_days\": [],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10527,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 258,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 8305,
+   "attempt": 1
+  },
+  {
+   "i": 1,
+   "message": "Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 120,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\"\n  ],\n  \"excluded_days\": [],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nMittwoch fällt bei uns übrigens komplett aus, da ist Deployment.",
+   "parsed": {
+    "reply": "Mittwoch ist wegen des Deployments ausgeschlossen. Der Vorschlag bleibt: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr mit dir, Jonas, Mara, Aylin, Pia und Lukas.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Mittwoch ist wegen des Deployments ausgeschlossen. Der Vorschlag bleibt: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr mit dir, Jonas, Mara, Aylin, Pia und Lukas.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Mittwoch ist wegen des Deployments ausgeschlossen. Der Vorschlag bleibt: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr mit dir, Jonas, Mara, Aylin, Pia und Lukas.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10624,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 284,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9075,
+   "attempt": 1
+  },
+  {
+   "i": 2,
+   "message": "Ben aus der QA sollte auch dabei sein.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 120,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt]\n\n---\n\nNeue Nachricht von Nele:\nBen aus der QA sollte auch dabei sein.",
+   "parsed": {
+    "reply": "Ben kann dazukommen. Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr. Alle sieben sind frei.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 120,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Ben kann dazukommen. Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr. Alle sieben sind frei.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 120,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Ben kann dazukommen. Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 12:00 Uhr. Alle sieben sind frei.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 120,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10640,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 286,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 8801,
+   "attempt": 1
+  },
+  {
+   "i": 3,
+   "message": "Zwei Stunden sind zu lang, mach anderthalb draus.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 120,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–12:00 (120 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nZwei Stunden sind zu lang, mach anderthalb draus.",
+   "parsed": {
+    "reply": "Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr mit denselben Teilnehmenden.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Lukas Brandt",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr mit denselben Teilnehmenden.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Lukas Brandt",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Mein aktualisierter Vorschlag: „Go-Live-Planung“ am Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr mit denselben Teilnehmenden.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Lukas Brandt\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10661,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 281,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 8674,
+   "attempt": 1
+  },
+  {
+   "i": 4,
+   "message": "Lukas kann doch nicht, nimm stattdessen Ines dazu.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Lukas Brandt\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Lukas Brandt, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nLukas kann doch nicht, nimm stattdessen Ines dazu.",
+   "parsed": {
+    "reply": "Ines ersetzt Lukas. Mein Vorschlag für die „Go-Live-Planung“ bleibt Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr. Du, Jonas, Mara, Aylin, Pia, Ines und Ben habt dann Zeit.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Ines ersetzt Lukas. Mein Vorschlag für die „Go-Live-Planung“ bleibt Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr. Du, Jonas, Mara, Aylin, Pia, Ines und Ben habt dann Zeit.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Ines ersetzt Lukas. Mein Vorschlag für die „Go-Live-Planung“ bleibt Freitag, 22.01.2027, von 10:00 bis 11:30 Uhr. Du, Jonas, Mara, Aylin, Pia, Ines und Ben habt dann Zeit.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10656,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 300,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9270,
+   "attempt": 1
+  },
+  {
+   "i": 5,
+   "message": "Wie lange ist der Termin gerade angesetzt?",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nWie lange ist der Termin gerade angesetzt?",
+   "parsed": {
+    "reply": "Die „Go-Live-Planung“ ist für 90 Minuten angesetzt. Der aktuelle Vorschlag ist Freitag, der 22.01.2027, von 10:00 bis 11:30 Uhr.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Fr",
+     "start": "10:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": null,
+     "latest_end": "12:00",
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Die „Go-Live-Planung“ ist für 90 Minuten angesetzt. Der aktuelle Vorschlag ist Freitag, der 22.01.2027, von 10:00 bis 11:30 Uhr.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Fr",
+    "start": "10:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": "12:00",
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Die „Go-Live-Planung“ ist für 90 Minuten angesetzt. Der aktuelle Vorschlag ist Freitag, der 22.01.2027, von 10:00 bis 11:30 Uhr.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Fr\",\n    \"start\": \"10:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": null,\n    \"latest_end\": \"12:00\",\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10655,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 284,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9219,
+   "attempt": 1
+  },
+  {
+   "i": 6,
+   "message": "Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": null,\n  \"latest_end\": \"12:00\",\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Freitag, 22.01.2027, 10:00–11:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nVormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.",
+   "parsed": {
+    "reply": "Mein Vorschlag für die „Go-Live-Planung“: Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Da sind alle sieben frei.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+      "Vormittags sind alle im Release-Tunnel."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Mein Vorschlag für die „Go-Live-Planung“: Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Da sind alle sieben frei.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+     "Vormittags sind alle im Release-Tunnel."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Mein Vorschlag für die „Go-Live-Planung“: Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Da sind alle sieben frei.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Do\",\n    \"start\": \"14:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": \"13:00\",\n    \"latest_end\": null,\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\", \"Vormittags sind alle im Release-Tunnel.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10669,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 293,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 8787,
+   "attempt": 1
+  },
+  {
+   "i": 7,
+   "message": "Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": \"13:00\",\n  \"latest_end\": null,\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\",\n    \"Vormittags sind alle im Release-Tunnel.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nKannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.",
+   "parsed": {
+    "reply": "Sofia bleibt außen vor. Mein Vorschlag bleibt: „Go-Live-Planung“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr mit dir, Jonas, Mara, Aylin, Pia, Ines und Ben.",
+    "proposal": {
+     "title": "Go-Live-Planung",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Planung",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+      "Vormittags sind alle im Release-Tunnel."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Sofia bleibt außen vor. Mein Vorschlag bleibt: „Go-Live-Planung“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr mit dir, Jonas, Mara, Aylin, Pia, Ines und Ben.",
+   "proposal": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Planung",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Planung",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+     "Vormittags sind alle im Release-Tunnel."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Sofia bleibt außen vor. Mein Vorschlag bleibt: „Go-Live-Planung“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr mit dir, Jonas, Mara, Aylin, Pia, Ines und Ben.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Planung\",\n    \"day\": \"Do\",\n    \"start\": \"14:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Planung\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": \"13:00\",\n    \"latest_end\": null,\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\", \"Vormittags sind alle im Release-Tunnel.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10679,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 310,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9268,
+   "attempt": 1
+  },
+  {
+   "i": 8,
+   "message": "Nenn den Termin bitte „Go-Live-Plan v2“.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Planung\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": \"13:00\",\n  \"latest_end\": null,\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\",\n    \"Vormittags sind alle im Release-Tunnel.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Planung“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nNenn den Termin bitte „Go-Live-Plan v2“.",
+   "parsed": {
+    "reply": "Gern! Der aktualisierte Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Die Teilnehmenden bleiben unverändert.",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+      "Vormittags sind alle im Release-Tunnel."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Gern! Der aktualisierte Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Die Teilnehmenden bleiben unverändert.",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+     "Vormittags sind alle im Release-Tunnel."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Gern! Der aktualisierte Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr. Die Teilnehmenden bleiben unverändert.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"day\": \"Do\",\n    \"start\": \"14:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": \"13:00\",\n    \"latest_end\": null,\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\", \"Vormittags sind alle im Release-Tunnel.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10673,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 302,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9589,
+   "attempt": 1
+  },
+  {
+   "i": 9,
+   "message": "Fass mir bitte noch mal kurz zusammen, wer dabei ist.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Plan v2\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": \"13:00\",\n  \"latest_end\": null,\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\",\n    \"Vormittags sind alle im Release-Tunnel.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Plan v2“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nFass mir bitte noch mal kurz zusammen, wer dabei ist.",
+   "parsed": {
+    "reply": "Beim „Go-Live-Plan v2“ am Donnerstag, 21.01., von 14:00 bis 15:30 Uhr seid ihr zu siebt: du, Jonas Feld, Mara Lindqvist und Aylin Demir aus dem Release-Team, Ben Okafor aus der QA sowie Pia Morgenroth und Ines Halvorsen von Kestrel.",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+      "Vormittags sind alle im Release-Tunnel."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Beim „Go-Live-Plan v2“ am Donnerstag, 21.01., von 14:00 bis 15:30 Uhr seid ihr zu siebt: du, Jonas Feld, Mara Lindqvist und Aylin Demir aus dem Release-Team, Ben Okafor aus der QA sowie Pia Morgenroth und Ines Halvorsen von Kestrel.",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+     "Vormittags sind alle im Release-Tunnel."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Beim „Go-Live-Plan v2“ am Donnerstag, 21.01., von 14:00 bis 15:30 Uhr seid ihr zu siebt: du, Jonas Feld, Mara Lindqvist und Aylin Demir aus dem Release-Team, Ben Okafor aus der QA sowie Pia Morgenroth und Ines Halvorsen von Kestrel.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"day\": \"Do\",\n    \"start\": \"14:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": \"13:00\",\n    \"latest_end\": null,\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\", \"Vormittags sind alle im Release-Tunnel.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10674,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 331,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 9534,
+   "attempt": 1
+  },
+  {
+   "i": 10,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "user": "Aktueller Entwurf (von dir in der letzten Antwort geschrieben, von der App gespeichert):\n{\n  \"title\": \"Go-Live-Plan v2\",\n  \"duration_min\": 90,\n  \"participants\": [\n    \"Nele Hartmann\",\n    \"Jonas Feld\",\n    \"Mara Lindqvist\",\n    \"Aylin Demir\",\n    \"Pia Morgenroth\",\n    \"Ines Halvorsen\",\n    \"Ben Okafor\"\n  ],\n  \"excluded_days\": [\n    \"Mi\"\n  ],\n  \"required_days\": [],\n  \"earliest_start\": \"13:00\",\n  \"latest_end\": null,\n  \"notes\": [\n    \"Mittwoch ganztägig wegen Deployment ausgeschlossen.\",\n    \"Vormittags sind alle im Release-Tunnel.\"\n  ],\n  \"open_questions\": []\n}\n\n---\n\nAktueller Vorschlag (zuletzt von dir gemacht):\n[Vorschlag: „Go-Live-Plan v2“, Donnerstag, 21.01.2027, 14:00–15:30 (90 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen, Ben Okafor]\n\n---\n\nNeue Nachricht von Nele:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "reply": "Finaler Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen und Ben Okafor. Alle sind in dieser Zeit frei. Mittwoch bleibt wegen des Deployments ausgeschlossen; vor 13:00 Uhr wird wegen des Release-Tunnels nicht geplant.",
+    "proposal": {
+     "title": "Go-Live-Plan v2",
+     "day": "Do",
+     "start": "14:00",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ]
+    },
+    "draft": {
+     "title": "Go-Live-Plan v2",
+     "duration_min": 90,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Aylin Demir",
+      "Pia Morgenroth",
+      "Ines Halvorsen",
+      "Ben Okafor"
+     ],
+     "excluded_days": [
+      "Mi"
+     ],
+     "required_days": [],
+     "earliest_start": "13:00",
+     "latest_end": null,
+     "notes": [
+      "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+      "Vormittags sind alle im Release-Tunnel."
+     ],
+     "open_questions": []
+    }
+   },
+   "errors": [],
+   "reply": "Finaler Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen und Ben Okafor. Alle sind in dieser Zeit frei. Mittwoch bleibt wegen des Deployments ausgeschlossen; vor 13:00 Uhr wird wegen des Release-Tunnels nicht geplant.",
+   "proposal": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Go-Live-Plan v2",
+    "day": "Do",
+    "start": "14:00",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Go-Live-Plan v2",
+    "duration_min": 90,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Aylin Demir",
+     "Pia Morgenroth",
+     "Ines Halvorsen",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mi"
+    ],
+    "required_days": [],
+    "earliest_start": "13:00",
+    "latest_end": null,
+    "notes": [
+     "Mittwoch ganztägig wegen Deployment ausgeschlossen.",
+     "Vormittags sind alle im Release-Tunnel."
+    ],
+    "open_questions": []
+   },
+   "raw": "{\n  \"reply\": \"Finaler Vorschlag: „Go-Live-Plan v2“ am Donnerstag, 21.01.2027, von 14:00 bis 15:30 Uhr (90 Minuten). Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Aylin Demir, Pia Morgenroth, Ines Halvorsen und Ben Okafor. Alle sind in dieser Zeit frei. Mittwoch bleibt wegen des Deployments ausgeschlossen; vor 13:00 Uhr wird wegen des Release-Tunnels nicht geplant.\",\n  \"proposal\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"day\": \"Do\",\n    \"start\": \"14:00\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"]\n  },\n  \"draft\": {\n    \"title\": \"Go-Live-Plan v2\",\n    \"duration_min\": 90,\n    \"participants\": [\"Nele Hartmann\", \"Jonas Feld\", \"Mara Lindqvist\", \"Aylin Demir\", \"Pia Morgenroth\", \"Ines Halvorsen\", \"Ben Okafor\"],\n    \"excluded_days\": [\"Mi\"],\n    \"required_days\": [],\n    \"earliest_start\": \"13:00\",\n    \"latest_end\": null,\n    \"notes\": [\"Mittwoch ganztägig wegen Deployment ausgeschlossen.\", \"Vormittags sind alle im Release-Tunnel.\"],\n    \"open_questions\": []\n  }\n}",
+   "usage": {
+    "input_tokens": 10677,
+    "cached_input_tokens": 9344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 362,
+    "reasoning_output_tokens": 0
+   },
+   "cost_usd": null,
+   "items": [
+    "agent_message"
+   ],
+   "tainted": false,
+   "duration_ms": 11892,
+   "attempt": 1
+  }
+ ]
+}

@@ -9,7 +9,7 @@ import { join } from 'node:path';
 export class RateLimitError extends Error {}
 export class ModelError extends Error {}
 
-const RATE_LIMIT = /rate.?limit|usage.?limit|too many requests|\b429\b|quota|overloaded/i;
+const RATE_LIMIT = /rate.?limit|usage.?limit|spend.?cap|too many requests|\b429\b|quota|overloaded|403 Forbidden/i;
 
 function run(cmd, args, { input, cwd, timeoutMs }) {
   return new Promise((resolve, reject) => {
