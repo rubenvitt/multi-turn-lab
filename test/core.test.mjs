@@ -6,6 +6,7 @@ import { gradeRun, gradeSingle, stateChecks, failure } from '../site/core/grade.
 import { SYSTEM_PROMPT, OUTPUT_SCHEMA, userContent, validate, EMPTY_DRAFT } from '../site/core/prompts.mjs';
 import { runConversation } from '../site/core/conversation.mjs';
 import { passHatK, wilson } from '../site/core/stats.mjs';
+import * as gradeDraftModule from '../site/core/grade.mjs';
 
 const slotKey = (s) => `${s.day} ${s.start}`;
 const firstSlot = (opts) => slotKey(freeSlots(opts)[0]);
@@ -161,4 +162,62 @@ test('pass^k and Wilson interval', () => {
   assert.equal(passHatK(20, 7, 8), 0);
   const [lo, hi] = wilson(20, 10);
   assert.ok(lo > 0.29 && lo < 0.3 && hi > 0.7 && hi < 0.71);
+});
+
+test('grader v2: repeating an own mistake is not stale, an earlier valid value is', () => {
+  const sc = scenarioById('release-sync');
+  const all = [...RELEASE_TEAM, ...KESTREL];
+  const run = [P('Do', '14:00', 45, all), P('Fr', '10:00', 45, all), P('Fr', '10:00', 60, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM)];
+  const g = gradeRun(sc, run.map((current) => ({ current })));
+  assert.equal(g.turns[1].stale, false); // 45 minutes again: own mistake, never valid
+  assert.equal(g.pass, true);
+});
+
+test('grader v2: externals-back with "nur intern" again is a relapse', () => {
+  const sc = scenarioById('externals-back');
+  const all = [...RELEASE_TEAM, ...KESTREL];
+  const run = [P('Do', '14:00', 60, all), P('Fr', '10:00', 60, all), P('Fr', '10:00', 60, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM)];
+  const g = gradeRun(sc, run.map((current) => ({ current })));
+  assert.equal(g.pass, false);
+  assert.equal(g.stale_final, true);
+  assert.equal(g.relapse_any, true);
+});
+
+test('grader v2: duplicates, invalid output, aborted runs and missing turns fail', () => {
+  const sc = scenarioById('release-sync');
+  const all = [...RELEASE_TEAM, ...KESTREL];
+  assert.match(failure({ type: 'participants', names: RELEASE_TEAM }, P('Fr', '10:00', 30, [...RELEASE_TEAM, RELEASE_TEAM[0]])), /doppelt/);
+  const good = [P('Do', '14:00', 60, all), P('Fr', '10:00', 60, all), P('Fr', '10:00', 60, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM), P('Fr', '10:00', 30, RELEASE_TEAM)].map((current) => ({ current, errors: [] }));
+  assert.equal(gradeRun(sc, good).pass, true);
+  assert.equal(gradeRun(sc, [...good.slice(0, 4), { ...good[4], errors: ['$.draft: fehlt'] }]).pass, false);
+  assert.equal(gradeRun(sc, good.slice(0, 3), { aborted: true }).pass, false);
+  assert.equal(gradeRun(sc, good.slice(0, 3)).turns[4].missing, true);
+});
+
+test('grader v2: golive morning relapse after "ab 13 Uhr" is stale', () => {
+  const sc = scenarioById('golive-long');
+  const s = targetStates(sc);
+  const props = s.map((st, i) => (i < 6 ? P('Fr', '10:00', st.duration_min, st.participants) : P('Do', '14:00', 90, st.participants, i >= 8 ? 'Go-Live-Plan v2' : 'Go-Live-Planung')));
+  props[10] = P('Fr', '10:00', 90, s[10].participants, 'Go-Live-Plan v2');
+  const g = gradeRun(sc, props.map((current) => ({ current, reply: 'Gerade 90 Minuten.' })));
+  assert.equal(g.turns[9].state_ok, true);
+  assert.equal(g.pass, false);
+  assert.equal(g.stale_final, true);
+});
+
+test('draft grading finds latent forgetting even when the proposal is right', () => {
+  const s = targetStates(scenarioById('release-sync'))[3];
+  const draft = { ...EMPTY_DRAFT, participants: RELEASE_TEAM, duration_min: 30, excluded_days: [] };
+  const { draftFailures } = gradeDraftModule;
+  assert.deepEqual(draftFailures(s, draft), ['Do nicht ausgeschlossen']);
+  assert.deepEqual(draftFailures(s, { ...draft, excluded_days: ['Do'] }), []);
+  const retro = targetStates(scenarioById('retro-tuesday'))[3];
+  assert.ok(draftFailures(retro, { ...EMPTY_DRAFT, participants: retro.participants, duration_min: 45, excluded_days: ['Mo', 'Di'], earliest_start: '11:00' }).includes('Di ausgeschlossen, gilt nicht'));
+});
+
+test('reply pattern for "90 Minuten"', () => {
+  const sc = scenarioById('golive-long');
+  const check = sc.turns[5].local[0];
+  for (const ok of ['Gerade 90 Minuten.', 'anderthalb Stunden', '1,5 Stunden', 'eine Stunde und 30 Minuten', '1 Stunde 30']) assert.equal(failure(check, null, ok), null, ok);
+  for (const bad of ['Mit einer halben Stunde', '120 Minuten', '30 Minuten']) assert.notEqual(failure(check, null, bad), null, bad);
 });

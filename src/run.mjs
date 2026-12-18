@@ -24,25 +24,43 @@ const arg = (name, fallback) => {
   return i > 0 ? process.argv[i + 1] : fallback;
 };
 
+// Everything that decides what a run means: prompt, scenarios, transcript format, grader.
+const CORE_FILES = ['calendar.mjs', 'scenarios.mjs', 'prompts.mjs', 'conversation.mjs', 'grade.mjs'];
+export const coreSha = () => sha(CORE_FILES.map((f) => readFileSync(join(ROOT, 'site', 'core', f), 'utf8')).join('\n'));
+
 function checkFrozen() {
-  const sys = join(PROMPT_DIR, 'system.txt');
-  const schema = join(PROMPT_DIR, 'output-schema.json');
-  if (!existsSync(sys) || readFileSync(sys, 'utf8') !== SYSTEM_PROMPT || readFileSync(schema, 'utf8') !== `${JSON.stringify(OUTPUT_SCHEMA, null, 2)}\n`) {
-    throw new Error(`prompt ${PROMPT_VERSION} differs from the frozen copy in ${PROMPT_DIR}. Run "freeze" only before the first measured run.`);
+  const file = join(PROMPT_DIR, 'freeze.json');
+  const frozen = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  if (!frozen || frozen.core_sha !== coreSha() || frozen.system_sha !== sha(SYSTEM_PROMPT) || readFileSync(join(PROMPT_DIR, 'system.txt'), 'utf8') !== SYSTEM_PROMPT) {
+    throw new Error(`site/core differs from the frozen state in ${file}. Freeze again only before measured runs, and document it.`);
   }
+}
+
+// Fixed-seed shuffle so the order of conditions within one repetition is not always A, B, C.
+function shuffled(list, seed) {
+  const out = [...list];
+  let x = seed;
+  for (let i = out.length - 1; i > 0; i--) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    const j = x % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 export function jobs({ set, models, reps, scenarios }) {
   const out = [];
   for (let rep = 1; rep <= reps; rep++) {
+    const block = [];
     for (const m of models) {
       for (const sc of scenarios) {
         for (const condition of [...PARAMS.conditions, ...(PARAMS.single ? ['single'] : [])]) {
           const file = join(ROOT, 'data', 'raw', set, m.key, sc.id, condition, `r${String(rep).padStart(2, '0')}.json`);
-          out.push({ set, model: m, scenario: sc, condition, rep, file, calls: condition === 'single' ? 1 : sc.turns.length });
+          block.push({ set, model: m, scenario: sc, condition, rep, file, calls: condition === 'single' ? 1 : sc.turns.length });
         }
       }
     }
+    out.push(...shuffled(block, rep));
   }
   return out;
 }
@@ -66,16 +84,26 @@ function withRetry(m, log) {
   };
 }
 
+// A conversation that fails for good after retries is stored as aborted and graded as failed,
+// so the denominator stays fixed. Only a rate limit leaves no file (the run resumes later).
 async function execute(job, log) {
   const started = new Date().toISOString();
-  const turns = await runConversation({ scenario: job.scenario, condition: job.condition === 'single' ? 'A' : job.condition, single: job.condition === 'single', call: withRetry(job.model, log) });
+  const turns = [];
+  let error = null;
+  try {
+    await runConversation({ scenario: job.scenario, condition: job.condition === 'single' ? 'A' : job.condition, single: job.condition === 'single', call: withRetry(job.model, log), onTurn: (t) => turns.push(t) });
+  } catch (e) {
+    if (e instanceof RateLimitError) throw e;
+    error = String(e.message).slice(0, 1000);
+  }
   writeAtomic(job.file, {
     set: job.set, model_key: job.model.key, provider: job.model.provider, model: job.model.model, effort: job.model.effort,
-    scenario: job.scenario.id, condition: job.condition, rep: job.rep, prompt_version: PROMPT_VERSION, system_sha: sha(SYSTEM_PROMPT),
-    started_at: started, finished_at: new Date().toISOString(),
+    scenario: job.scenario.id, condition: job.condition, rep: job.rep, prompt_version: PROMPT_VERSION, system_sha: sha(SYSTEM_PROMPT), core_sha: coreSha(),
+    started_at: started, finished_at: new Date().toISOString(), aborted: Boolean(error), error,
     cost_usd: turns.reduce((s, t) => s + (t.cost_usd ?? 0), 0),
     turns,
   });
+  if (error) throw new Error(`aborted: ${error}`);
 }
 
 async function runJobs(list, { budget, set }) {
@@ -116,7 +144,8 @@ async function main() {
   if (cmd === 'freeze') {
     writeFileSync(join(PROMPT_DIR, 'system.txt'), SYSTEM_PROMPT);
     writeFileSync(join(PROMPT_DIR, 'output-schema.json'), `${JSON.stringify(OUTPUT_SCHEMA, null, 2)}\n`);
-    console.log(`frozen ${PROMPT_VERSION}, system ${sha(SYSTEM_PROMPT)}`);
+    writeFileSync(join(PROMPT_DIR, 'freeze.json'), `${JSON.stringify({ frozen_at: new Date().toISOString(), system_sha: sha(SYSTEM_PROMPT), core_sha: coreSha(), files: CORE_FILES }, null, 2)}\n`);
+    console.log(`frozen ${PROMPT_VERSION}, system ${sha(SYSTEM_PROMPT)}, core ${coreSha()}`);
     return 0;
   }
   checkFrozen();

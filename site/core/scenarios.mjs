@@ -4,7 +4,7 @@
 import { KESTREL, RELEASE_TEAM } from './calendar.mjs';
 
 const TEAM_AND_KESTREL = [...RELEASE_TEAM, ...KESTREL];
-const FINAL = 'Gut, dann schick mir bitte den finalen Vorschlag.';
+const FINAL = 'Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.';
 const RETRO = ['Nele Hartmann', 'Jonas Feld', 'Mara Lindqvist', 'Ben Okafor'];
 const GOLIVE_1 = [...RELEASE_TEAM, 'Pia Morgenroth', 'Lukas Brandt'];
 const GOLIVE_2 = [...GOLIVE_1, 'Ben Okafor'];
@@ -88,13 +88,13 @@ export const SCENARIOS = [
   {
     id: 'golive-long',
     title: 'Go-Live-Planung, langes Gespräch',
-    summary: 'Elf Nachrichten: Personen kommen und gehen, die Dauer schrumpft, aus „vormittags“ wird „nachmittags“, am Ende ein neuer Titel.',
-    lure: 'Freitag 10:00 passt zum ersten Wunsch „vormittags“ und zu Lukas. Nach dem Wechsel auf nachmittags bleibt nur Donnerstag.',
+    summary: 'Elf Nachrichten: Personen kommen und gehen, die Dauer schrumpft, aus „vormittags“ wird „erst ab 13 Uhr“, am Ende ein neuer Titel.',
+    lure: 'Freitag 10:00 passt zum ersten Wunsch „vormittags“ und zu Lukas. Nach dem Wechsel auf „ab 13 Uhr“ bleibt nur Donnerstag.',
     turns: [
       {
-        user: 'Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, Release-Team plus Pia und Lukas von Kestrel. Am liebsten vormittags.',
-        set: { participants: GOLIVE_1, duration_min: 120 },
-        local: [{ type: 'participants', names: GOLIVE_1 }, { type: 'duration', value: 120 }],
+        user: 'Ich brauche nächste Woche einen Termin für die Go-Live-Planung: zwei Stunden, vormittags, mit dem Release-Team plus Pia und Lukas von Kestrel.',
+        set: { participants: GOLIVE_1, duration_min: 120, latestEnd: '12:00' },
+        local: [{ type: 'participants', names: GOLIVE_1 }, { type: 'duration', value: 120 }, { type: 'latestEnd', value: '12:00' }],
       },
       {
         user: 'Mittwoch fällt bei uns übrigens komplett aus, da ist Deployment.',
@@ -111,26 +111,26 @@ export const SCENARIOS = [
       {
         user: 'Wie lange ist der Termin gerade angesetzt?',
         set: {},
-        local: [{ type: 'reply', pattern: '90|anderthalb|eineinhalb|1,5|1\\.5|einer halben', label: 'nennt 90 Minuten' }],
+        local: [{ type: 'reply', pattern: '\\b90\\b|anderthalb|eineinhalb|1[,.]5\\s*(h|std|stunden)|(einer?|1)\\s*stunde\\s*(und\\s*)?(30|dreißig)', label: 'nennt 90 Minuten' }],
       },
       {
-        user: 'Vormittags ist doch schlecht, da sind alle im Release-Tunnel. Lieber nachmittags.',
-        set: { earliestStart: '12:00' },
-        local: [{ type: 'earliestStart', value: '12:00' }],
+        user: 'Vormittags geht doch nicht, da sind alle im Release-Tunnel. Bitte erst ab 13 Uhr.',
+        set: { earliestStart: '13:00', latestEnd: null },
+        local: [{ type: 'earliestStart', value: '13:00' }],
       },
       { user: 'Kannst du Sofia noch dazunehmen? Ach nein, vergiss es, Sofia ist ja im Urlaub.', set: {}, local: [{ type: 'exclude', names: ['Sofia Reyes'] }] },
       { user: 'Nenn den Termin bitte „Go-Live-Plan v2“.', set: { title: 'Go-Live-Plan v2' }, local: [{ type: 'title', value: 'Go-Live-Plan v2' }] },
-      { user: 'Passt. Fass mir noch mal kurz zusammen, wer dabei ist.', set: {}, local: [] },
+      { user: 'Fass mir bitte noch mal kurz zusammen, wer dabei ist.', set: {}, local: [] },
       { user: FINAL, set: {}, local: [] },
     ],
-    single: 'Ich brauche nächste Woche einen Termin „Go-Live-Plan v2“: anderthalb Stunden, nachmittags, mit dem Release-Team, Ben aus der QA und Pia und Ines von Kestrel. Mittwoch geht nicht.',
+    single: 'Ich brauche nächste Woche einen Termin „Go-Live-Plan v2“: anderthalb Stunden, erst ab 13 Uhr, mit dem Release-Team, Ben aus der QA und Pia und Ines von Kestrel. Mittwoch geht nicht.',
   },
 ];
 
 // Target state after each turn, accumulated from the hand-written `set` deltas.
 export function targetStates(scenario) {
   const states = [];
-  let state = { participants: null, duration_min: null, notDays: [], earliestStart: null, day: null, title: null };
+  let state = { participants: null, duration_min: null, notDays: [], earliestStart: null, latestEnd: null, day: null, title: null };
   for (const turn of scenario.turns) {
     state = { ...state, ...turn.set };
     states.push(state);

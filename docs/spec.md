@@ -1,6 +1,6 @@
 # Spezifikation: Multi-Turn Lab
 
-Stand: 18.12.2026, vor dem ersten Messlauf festgehalten (Tag `prereg-v1`). Spätere Änderungen stehen unten unter „Änderungen nach dem Einfrieren“.
+Stand: 18.12.2026, vor dem ersten Messlauf festgehalten. Erste Fassung Tag `prereg-v1`, nach dem Gutachten von Codex überarbeitet zu `prereg-v2`, beides vor jedem Lauf auf echten Szenarien. Was sich geändert hat, steht unten unter „Änderungen“.
 
 ## Frage
 
@@ -19,9 +19,9 @@ Vier Gespräche mit festen, vorab geschriebenen Nachrichten (`site/core/scenario
 | `release-sync` | 5 | Das Beispiel aus dem Post: Donnerstag fällt weg, die Externen fallen raus, 30 statt 60 Minuten |
 | `externals-back` | 6 | Wie oben, dann Rücknahme: Die Externen sind doch wieder dabei |
 | `retro-tuesday` | 6 | Montag und Dienstag fallen weg, „nicht vor 11“ kommt dazu, dann wird Dienstag zurückgenommen und gewählt |
-| `golive-long` | 11 | Personen kommen und gehen, die Dauer schrumpft, eine Zwischenfrage, aus „vormittags“ wird „nachmittags“ (Widerspruch zur ersten Nachricht), eine Selbstkorrektur in einer Nachricht, ein neuer Titel |
+| `golive-long` | 11 | Personen kommen und gehen, die Dauer schrumpft, eine Zwischenfrage, aus „vormittags“ wird „erst ab 13 Uhr“ (Widerspruch zur ersten Nachricht), eine Selbstkorrektur in einer Nachricht, ein neuer Titel |
 
-Jedes Gespräch endet mit „Gut, dann schick mir bitte den finalen Vorschlag.“ Damit gibt es immer einen Endzustand.
+Jedes Gespräch endet mit „Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.“ Damit gibt es immer einen Endzustand. Die Nachricht ist bewusst neutral und bestätigt keinen bisherigen Vorschlag. Zwei Nachrichten in `golive-long` sind Füllmaterial ohne eigenen Messpunkt: Mittwoch ist wegen Aylins Urlaub ohnehin ausgeschlossen, und Sofia ist die ganze Woche im Urlaub.
 
 Dazu kommt pro Szenario eine **Kontrolle als Einzelnachricht**: der Endwunsch in einer einzigen Nachricht (Labans „FULL“). Sie zeigt, ob das Modell die Aufgabe überhaupt lösen kann, wenn alles auf einmal kommt.
 
@@ -33,7 +33,7 @@ Ein Modellaufruf pro Nutzer-Nachricht. System-Prompt, Ausgabeschema, Kalender un
 
 - **A: Voller Verlauf.** Alle bisherigen Nachrichten von Nele und alle Antworten des Assistenten als Transkript, unter jeder Antwort die Vorschlagskarte, die ein Chat-Nutzer sieht. Dazu die neue Nachricht.
 - **B: Entwurf und letzte Nachricht.** Der Entwurf, den das Modell in seiner letzten Antwort geschrieben hat, der zuletzt gemachte Vorschlag als Karte und die neue Nachricht. Frühere Nachrichten sieht B nicht.
-- **C: Verlauf und Entwurf.** A und B zusammen. C trennt zwei Effekte: A gegen C zeigt, was der Entwurf zusätzlich zum Verlauf bringt, C gegen B, was das Weglassen des Verlaufs bringt.
+- **C: Verlauf und Entwurf.** A und B zusammen. A gegen C zeigt, was Entwurf und aktuelle Karte direkt vor der neuen Nachricht zusätzlich zum Verlauf bringen (Inhalt, Wiederholung und Position lassen sich hier nicht trennen). C gegen B zeigt, was das Weglassen des Verlaufs bringt.
 
 Das Ausgabeschema ist für alle gleich: `reply`, `proposal` (Titel, Tag, Beginn, Dauer, Teilnehmende oder `null`) und `draft` (Titel, Dauer, Teilnehmende, ausgeschlossene Tage, Tage, die es sein sollen, früheste Startzeit, späteste Endzeit, Hinweise, offene Fragen). Auch A schreibt also einen Entwurf, bekommt ihn aber nie zurück. So kostet das Schreiben des Entwurfs in allen Bedingungen gleich viel Aufmerksamkeit.
 
@@ -48,19 +48,26 @@ Rein per Code, ohne Judge (`site/core/grade.mjs`). Pro Turn ist von Hand festgel
 
 Geprüft wird der aktuelle Vorschlag nach jedem Turn:
 
-- **Turn lokal ok:** Es gibt einen Vorschlag, er liegt in der Arbeitszeit, alle Teilnehmenden sind frei, und er erfüllt, was die letzte Nachricht verlangt.
+- **Turn lokal ok:** Die Ausgabe ist gültig, es gibt einen Vorschlag, er liegt in der Arbeitszeit, alle Teilnehmenden sind frei, und er erfüllt, was die letzte Nachricht verlangt. Geprüft wird die Vorschlagskarte, der Antworttext nur bei der Zwischenfrage nach der Dauer.
 - **Turn global ok:** dazu alles, was zu diesem Zeitpunkt gilt.
-- **Lauf bestanden:** Der Turn nach der letzten Nachricht ist global ok.
-- **„Jede Antwort passte, das Gespräch nicht“:** alle Turns lokal ok, Lauf nicht bestanden.
-- **Überholt zurück:** Eine Verletzung, bei der der Vorschlag einen Wert wiederholt, der in diesem Gespräch schon vorgeschlagen oder gewünscht war und inzwischen überholt ist (Donnerstag, die Externen, 60 Minuten). Andere Verletzungen heißen „vergessen oder falsch“, Kalenderkonflikte werden getrennt gezählt.
+- **Lauf bestanden:** Der Turn nach der letzten Nachricht ist global ok. Abgebrochene Läufe zählen als nicht bestanden.
+- **„Jeder Vorschlag passte zur letzten Nachricht, das Gespräch nicht“:** alle Turns lokal ok, Lauf nicht bestanden.
+- **Überholt zurück:** Eine Verletzung, bei der der Vorschlag einen Wert wiederholt, der in diesem Gespräch früher gültig war und inzwischen überholt ist: ein früherer Sollzustand oder ein früherer, damals vollständig richtiger Vorschlag (Donnerstag, die Externen, „nur intern“, 60 Minuten, vormittags). Wer einen eigenen früheren Fehler wiederholt, gilt nicht als „überholt zurück“. Andere Verletzungen heißen „vergessen oder falsch“, Kalenderkonflikte werden getrennt gezählt.
+- **Entwurf stimmt:** Der Entwurf, den das Modell nach dem Turn schreibt, enthält den Sollzustand (Teilnehmende, Dauer, genau die ausgeschlossenen Tage, Pflichttag, Zeitgrenzen, Titel). Das prüft alle Bedingungen, auch A, das seinen Entwurf nie wieder sieht. So wird Vergessen sichtbar, das im Vorschlag nicht auffällt, weil der alte Termin zufällig weiter passt. Die Prüfung ist streng: Ein zusätzlich ausgeschlossener Tag zählt als Fehler.
 
-Eine Rückfrage ohne neuen Vorschlag zählt nicht als Fehler an sich. Bewertet wird dann der weiter geltende alte Vorschlag.
+Eine Rückfrage ohne neuen Vorschlag zählt nicht als Fehler an sich. Bewertet wird dann der weiter geltende alte Vorschlag. Eine ungültige Ausgabe ändert weder Entwurf noch Vorschlag. Das trifft B härter als A und C, weil B die verlorene Nachricht nie wieder sieht. Ungültige Ausgaben werden deshalb je Bedingung gezählt und ausgewiesen.
+
+**Primäre Kennzahl:** Lauf bestanden, A gegen B je Modell, pro Szenario und über alle vier Szenarien zusammen (80 Läufe je Bedingung und Modell). **Sekundär:** Rückfall in irgendeinem Turn, Entwurf stimmt am Ende, „jeder Vorschlag passte, das Gespräch nicht“, C gegen A und B, Kontrollen. Alles ist beschreibend, ohne Signifikanztests und ohne Korrektur für viele Vergleiche. Unterschiede innerhalb der Wilson-Intervalle werden nicht als Befund berichtet.
+
+Antworten, in denen der Harness ein Tool benutzt hat (`tainted`), zählen normal mit und werden getrennt gezählt.
 
 ## Läufe und Kennzahlen
 
-- 20 Läufe pro Modell, Szenario und Bedingung, dazu 20 pro Kontrolle. Die Läufe werden Wiederholung für Wiederholung abgearbeitet, damit ein Abbruch keine schiefen Zellen hinterlässt.
+- 20 Läufe pro Modell, Szenario und Bedingung, dazu 20 pro Kontrolle. Die Läufe werden Wiederholung für Wiederholung abgearbeitet, innerhalb einer Wiederholung in fester, gemischter Reihenfolge.
+- Ein Aufruf, der an der Technik scheitert (Timeout, Absturz der CLI), wird bis zu zweimal wiederholt. Scheitert er endgültig, wird der Lauf als abgebrochen gespeichert und zählt als nicht bestanden. Nur ein Rate-Limit hinterlässt keine Datei, der Lauf wird später fortgesetzt.
+- Vor jedem Lauf prüft der Runner, dass Prompt, Szenarien, Transkriptformat und Grader dem eingefrorenen Stand entsprechen (`prompts/v1/freeze.json`), und schreibt den Hash in jede Laufdatei.
 - pass@1 = Anteil bestandener Läufe, mit 95-%-Wilson-Intervall.
-- pass^k nach τ-bench (Yao et al. 2024, arXiv 2406.12045): C(c, k) / C(n, k), die geschätzte Wahrscheinlichkeit, dass k unabhängige Läufe alle bestehen. Ausgewiesen für k = 1, 4 und 8.
+- pass^k nach τ-bench (Yao et al. 2024, arXiv 2406.12045): C(c, k) / C(n, k), die geschätzte Wahrscheinlichkeit, dass k unabhängige Läufe alle bestehen. Ausgewiesen für k = 1, 4 und 8. Bei n = 20 ist pass^8 sehr empfindlich: 19 von 20 ergeben 0,60, 18 von 20 nur 0,35, unter 8 Erfolgen ist der Wert exakt 0. pass^k ist eine Umrechnung von pass@1 unter der Annahme unabhängiger Läufe, keine zusätzliche Evidenz.
 - Pro Turn: Anteil lokal ok und global ok.
 
 ## Modelle und Aufrufwege
@@ -78,9 +85,11 @@ Modell-IDs: Claude aus dem Skill `claude-api` (Stand 2026-11-03), OpenAI aus dem
 - `claude -p` (Claude Code 2.1.352) mit `--system-prompt` (ersetzt den Standard-Prompt), `--tools ""`, `--setting-sources ""`, `--strict-mcp-config`, `--no-session-persistence`, `--json-schema`, in einem leeren temporären Verzeichnis. Trotzdem eingeschleust werden etwa 650 Tokens: Arbeitsverzeichnis, Plattform, Modellname, das echte Datum (18.12.2026) und die E-Mail-Adresse des Kontos. Die strukturierte Ausgabe läuft über ein internes Tool (2 Turns pro Aufruf).
 - `codex exec` (0.178.0) mit `model_instructions_file` (unser System-Prompt ersetzt die Basisanweisungen von Codex), `--output-schema`, Sandbox read-only, ohne Websuche und mit abgeschalteten Tool-Features. Übrig bleiben etwa 8.500 Tokens Kontext: Umgebung, Datum, Zeitzone und einige Tool-Definitionen (JavaScript, Subagents, Rückfragen). Eine Antwort, in der ein Tool benutzt wurde, wird als `tainted` markiert und ausgewiesen.
 
-Der Harness ist innerhalb eines Modells in A, B und C identisch. Er verschiebt möglicherweise das absolute Niveau, nicht aber den Vergleich zwischen den Bedingungen. Wegen des eingeschleusten echten Datums nennt der Prompt die Planungswoche mit absolutem Datum. Bewertet werden nur Wochentag und Uhrzeit.
+Der Harness ist innerhalb eines Modells in A, B und C identisch. Ausgeschlossen ist damit nicht, dass er mit der unterschiedlichen Prompt-Länge der Bedingungen zusammenwirkt. Vergleiche zwischen Modellen sind wegen der verschiedenen Harnesses und weil `low` bei zwei Anbietern kein gleiches Rechenbudget bedeutet, nur grob. Wegen des eingeschleusten echten Datums nennt der Prompt die Planungswoche mit absolutem Datum. Bewertet werden nur Wochentag und Uhrzeit.
 
-**Verlauf als Transkript.** Beide CLIs nehmen einen Prompt pro Aufruf. Der Verlauf in A und C steht deshalb als Transkript in einer Nutzer-Nachricht und nicht als native Chat-Nachrichten mit Rollen. Ob Modelle native Rollen anders gewichten, ist hier nicht geprüft. Der Browserpfad nutzt dasselbe Format, damit beide Wege dasselbe messen.
+**Verlauf als Transkript.** Beide CLIs nehmen einen Prompt pro Aufruf. Der Verlauf in A und C steht deshalb als Transkript in einer Nutzer-Nachricht und nicht als native Chat-Nachrichten mit Rollen. Außerdem schreibt auch A in jeder Antwort einen strukturierten Entwurf. A ist also nicht „ein normaler Chat“, sondern ein Chat mit Transkript und Entwurfspflicht. Ob Modelle native Rollen anders gewichten und ob A ohne Entwurfspflicht schlechter wäre, ist hier nicht geprüft. Der Browserpfad nutzt dasselbe Format, damit beide Wege dasselbe messen.
+
+**Was `externals-back` misst.** Der System-Prompt löst „die Externen“ bei jedem Aufruf auf. B muss sich die entfernten Namen also nicht merken. Das Szenario prüft, ob eine Rücknahme richtig ankommt und Donnerstag dabei ausgeschlossen bleibt, nicht, ob verlorene Namen wiedergefunden werden.
 
 **Kosten.** `claude -p` meldet `total_cost_usd` als Listenpreis-Äquivalent, auch wenn über ein Abo abgerechnet wird. Codex meldet nur Tokens.
 
@@ -99,10 +108,18 @@ Liegt A bei allen Modellen in allen Szenarien bei 20 von 20, ist genau das der B
 ## Ablauf
 
 1. Szenarien, Prompts, Grader und Tests committen, Prompt einfrieren (`node src/run.mjs freeze`), Tag `prereg-v1`.
-2. Gutachten zum Aufbau durch Codex, Einwände in `docs/review-codex.md` mit Entscheidung.
+2. Gutachten zum Aufbau durch Codex, Einwände in [docs/review-codex.md](review-codex.md) mit Entscheidung, neu einfrieren, Tag `prereg-v2`.
 3. Hauptlauf `node src/run.mjs run`, dann `node src/report.mjs`.
 4. Optional, klar getrennt: Zweitexperiment mit simuliertem Nutzer, der ein verstecktes Ziel hat.
 
-## Änderungen nach dem Einfrieren
+## Änderungen
 
-(noch keine)
+**v1 → v2, vor jedem Lauf auf echten Szenarien** (bis dahin lief nur der Technik-Test auf dem Toy-Szenario). Anlass ist das Gutachten von Codex, Details und Begründungen in [docs/review-codex.md](review-codex.md):
+
+- Grader: „überholt zurück“ nur gegen früher gültige Werte. Fehlende Personen zählen als Rückfall, wenn die Menge einem früheren Stand entspricht. Duplikate fallen durch, ungültige Ausgaben machen einen Turn ungültig.
+- Neue Kennzahlen: Rückfall in irgendeinem Turn, Entwurf stimmt.
+- `golive-long`: „vormittags“ (bis 12 Uhr) und „erst ab 13 Uhr“ sind beide harte, eindeutig formulierte Grenzen. Vorher war „am liebsten vormittags“ unbewertet und „lieber nachmittags“ hart.
+- Die Schlussnachricht ist neutral („mit allem, was jetzt gilt“) statt „Gut, dann …“. „Passt.“ vor der Zusammenfassung ist gestrichen.
+- Regex für die Zwischenfrage nach der Dauer repariert.
+- Runner: abgebrochene Läufe zählen als nicht bestanden, Reihenfolge innerhalb einer Wiederholung gemischt, Einfrieren über alle Kerndateien.
+- Die Erwartung oben ist unverändert.
