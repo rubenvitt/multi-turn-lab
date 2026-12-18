@@ -8,7 +8,7 @@ Aufbau, Bewertung und die vorab festgehaltene Erwartung stehen in [docs/spec.md]
 
 ## Ergebnis
 
-Mit vollem Verlauf (A) hat keines der drei Modelle einen Lauf verloren: `claude-opus-5-5` 80/80, `claude-haiku-5-5` 80/80, `gpt-6.2-sol` 42/42. Das Fehlerbild „die Karte springt zurück auf Donnerstag“ kam in diesem Aufbau nicht vor.
+Mit vollem Verlauf (A) hat keines der drei Modelle einen Lauf verloren: `claude-opus-5-5` 80/80, `claude-haiku-5-5` 80/80, `gpt-6.2-sol` 42/42. Das Fehlerbild „die Karte springt zurück auf Donnerstag“ kam in diesem Aufbau in keinem finalen Vorschlag vor.
 
 Gescheitert ist nur Haiku, und zwar mit B, also wenn es nur seinen eigenen Entwurf und die letzte Nachricht sah: 66/80. Die beiden Ursachen haben dieselbe Wurzel. Der Entwurf hält Ergebnisse fest, aber nicht, woher sie kommen. Aus „mit dem Release-Team“ werden vier Namen, und bei „nur intern“ kommt Ben aus der QA dazu. Aus „vormittags“ wird „Donnerstag geht nicht“, und als der Vormittag nicht mehr gilt, bleibt der Donnerstag trotzdem gesperrt. Mit Verlauf und Entwurf (C) macht Haiku denselben Fehler im Entwurf und korrigiert ihn wieder: 80/80.
 
@@ -100,7 +100,7 @@ Die Seite kann mit eigenen Keys für Anthropic oder OpenAI selbst Läufe starten
 
 ## Grenzen
 
-- Vier synthetische Gespräche mit festen Nachrichten, 20 Läufe pro Zelle. Das ist ein greifbarer Fall, kein Benchmark.
+- Vier synthetische Gespräche mit festen Nachrichten, 20 Läufe pro Zelle (bei `gpt-6.2-sol` 10 bis 11). Das ist ein greifbarer Fall, kein Benchmark.
 - Beide CLIs bringen eigenen Kontext mit (Claude Code etwa 650 Tokens, Codex etwa 8.500), darunter das echte Datum. Details in der Spec.
 - Der Verlauf steht als Transkript in einer Nachricht, nicht als native Chat-Rollen. Auch A schreibt einen Entwurf, sieht ihn aber nie wieder.
 - Effort `low` für alle Modelle. `low` bedeutet bei zwei Anbietern nicht dasselbe Rechenbudget.

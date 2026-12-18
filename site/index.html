@@ -72,7 +72,7 @@
             <div><dt>C: beides</dt><dd>Verlauf und Entwurf zusammen.</dd></div>
             <div><dt>Einzelnachricht</dt><dd>Zur Kontrolle der ganze Endwunsch in einer Nachricht. Kann das Modell die Aufgabe überhaupt lösen?</dd></div>
           </dl>
-          <p class="finding"><strong>Das Ergebnis vorweg:</strong> Mit vollem Verlauf hat keines der drei Modelle einen Lauf verloren, die Karte ist nie auf Donnerstag zurückgesprungen. Gescheitert ist nur Claude Haiku 5.5, und zwar mit B, also mit dem Entwurf allein: 66 von 80 Läufen bestanden. Der Entwurf hielt Ergebnisse fest, aber nicht, woher sie kamen. Aus „mit dem Release-Team“ wurden vier Namen, und bei „nur intern“ kam Ben aus der QA dazu. Mit Verlauf und Entwurf zusammen (C) bestand Haiku alle 80. Der Vergleich darunter öffnet mit genau diesem Unterschied. Mehr in <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md">docs/findings.md</a>.</p>
+          <p class="finding"><strong>Das Ergebnis vorweg:</strong> Mit vollem Verlauf hat keines der drei Modelle einen Lauf verloren, im finalen Vorschlag ist die Karte nie auf Donnerstag zurückgesprungen. Gescheitert ist nur Claude Haiku 5.5, und zwar mit B, also mit dem Entwurf allein: 66 von 80 Läufen bestanden. Der Entwurf hielt Ergebnisse fest, aber nicht, woher sie kamen. Aus „mit dem Release-Team“ wurden vier Namen, und bei „nur intern“ kam Ben aus der QA dazu. Mit Verlauf und Entwurf zusammen (C) bestand Haiku alle 80. Der Vergleich darunter öffnet mit genau diesem Unterschied. Mehr in <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md">docs/findings.md</a>.</p>
         </div>
       </section>
 
@@ -153,6 +153,9 @@
           <h2 id="try-title">Selbst ausprobieren</h2>
           <p>
             Du kannst die Gespräche mit deinem eigenen API-Key nachspielen. Die Seite hat keinen Server: Dein Key geht direkt aus diesem Browser an Anthropic oder OpenAI, nirgendwo sonst hin. Er liegt nur für diese Sitzung im Browser, außer du setzt das Häkchen unten.
+          </p>
+          <p class="note">
+            <strong>Nicht live geprüft:</strong> Der Browserlauf ist nur gegen eine Fake-API getestet. Ob Anthropic und OpenAI jeden der Modellnamen für direkte Aufrufe aus dem Browser annehmen, ist offen. Wenn etwas hakt, steht die Fehlermeldung unter dem Start-Button.
           </p>
           <p class="note">
             Browserläufe sind mit der aufgezeichneten Messung nicht direkt vergleichbar. Sie gehen ohne den CLI-Harness der Messung direkt an die API, mit demselben Prompt-Format, aber ohne dessen eingeschleusten Kontext.

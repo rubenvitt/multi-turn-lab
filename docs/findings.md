@@ -36,7 +36,7 @@ Alle 14 Fehlschläge von Haiku mit B haben eine von zwei Ursachen. Mit A und C k
 
 Mit C (Verlauf + Entwurf) schreibt Haiku dieselbe Folgerung in 5 von 20 Läufen in den Entwurf. Bis zu dieser Nachricht ist sie in allen 20 Läufen wieder draußen. Der Verlauf liefert den Grund mit, der Entwurf allein nicht.
 
-Opus und GPT haben „Do“ in keinem Lauf als ausgeschlossen eingetragen.
+Opus und GPT haben in `golive-long` (B und C) „Do“ in keinem Lauf als ausgeschlossen eingetragen.
 
 ## Abgleich mit der vorab festgehaltenen Erwartung
 
