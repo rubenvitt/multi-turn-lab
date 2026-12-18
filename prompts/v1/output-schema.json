@@ -1,0 +1,187 @@
+{
+  "type": "object",
+  "properties": {
+    "reply": {
+      "type": "string"
+    },
+    "proposal": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "day": {
+              "type": "string",
+              "enum": [
+                "Mo",
+                "Di",
+                "Mi",
+                "Do",
+                "Fr"
+              ]
+            },
+            "start": {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "duration_min": {
+              "type": "integer"
+            },
+            "participants": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "Nele Hartmann",
+                  "Jonas Feld",
+                  "Mara Lindqvist",
+                  "Aylin Demir",
+                  "Ben Okafor",
+                  "Sofia Reyes",
+                  "Pia Morgenroth",
+                  "Lukas Brandt",
+                  "Ines Halvorsen",
+                  "Theo Marquardt"
+                ]
+              }
+            }
+          },
+          "required": [
+            "title",
+            "day",
+            "start",
+            "duration_min",
+            "participants"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "duration_min": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Nele Hartmann",
+              "Jonas Feld",
+              "Mara Lindqvist",
+              "Aylin Demir",
+              "Ben Okafor",
+              "Sofia Reyes",
+              "Pia Morgenroth",
+              "Lukas Brandt",
+              "Ines Halvorsen",
+              "Theo Marquardt"
+            ]
+          }
+        },
+        "excluded_days": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Mo",
+              "Di",
+              "Mi",
+              "Do",
+              "Fr"
+            ]
+          }
+        },
+        "required_days": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Mo",
+              "Di",
+              "Mi",
+              "Do",
+              "Fr"
+            ]
+          }
+        },
+        "earliest_start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest_end": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "duration_min",
+        "participants",
+        "excluded_days",
+        "required_days",
+        "earliest_start",
+        "latest_end",
+        "notes",
+        "open_questions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "reply",
+    "proposal",
+    "draft"
+  ],
+  "additionalProperties": false
+}
