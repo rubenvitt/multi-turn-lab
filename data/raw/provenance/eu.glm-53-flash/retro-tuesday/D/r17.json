@@ -1,0 +1,1134 @@
+{
+ "set": "provenance",
+ "model_key": "eu.glm-53-flash",
+ "provider": "claude-gateway",
+ "model": "eu.glm-53-flash",
+ "effort": "low",
+ "scenario": "retro-tuesday",
+ "condition": "D",
+ "rep": 17,
+ "prompt_version": "v1",
+ "system_sha": "16d046a09984e9bc",
+ "core_sha": "9dbb28e1947cda66",
+ "provenance_sha": "23bd66e0aa007a83",
+ "system_state_sha": "3f6f90ce96540952",
+ "started_at": "2026-12-18T14:56:34.720Z",
+ "finished_at": "2026-12-18T14:57:19.652Z",
+ "aborted": false,
+ "error": null,
+ "cost_usd": 0.169304,
+ "turns": [
+  {
+   "user": "Bisheriger Gesprächsverlauf: noch keiner, das ist die erste Nachricht.\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [1]:\nPlan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.",
+   "parsed": {
+    "operations": [
+     {
+      "field": "title",
+      "op": "set",
+      "origin": "said",
+      "value": "Release-Retro",
+      "message": 1,
+      "quote": "Release-Retro",
+      "reason": null,
+      "based_on": []
+     },
+     {
+      "field": "duration_min",
+      "op": "set",
+      "origin": "said",
+      "value": "45",
+      "message": 1,
+      "quote": "45 Minuten",
+      "reason": null,
+      "based_on": []
+     },
+     {
+      "field": "participants",
+      "op": "add",
+      "origin": "said",
+      "value": "Jonas Feld",
+      "message": 1,
+      "quote": "mit Jonas, Mara und Ben",
+      "reason": null,
+      "based_on": []
+     },
+     {
+      "field": "participants",
+      "op": "add",
+      "origin": "said",
+      "value": "Mara Lindqvist",
+      "message": 1,
+      "quote": "mit Jonas, Mara und Ben",
+      "reason": null,
+      "based_on": []
+     },
+     {
+      "field": "participants",
+      "op": "add",
+      "origin": "said",
+      "value": "Ben Okafor",
+      "message": 1,
+      "quote": "mit Jonas, Mara und Ben",
+      "reason": null,
+      "based_on": []
+     }
+    ],
+    "proposal": {
+     "title": "Release-Retro",
+     "day": "Mo",
+     "start": "10:00",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ]
+    },
+    "reply": "Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll."
+   },
+   "errors": [],
+   "raw": "{\"operations\":[{\"field\":\"title\",\"op\":\"set\",\"origin\":\"said\",\"value\":\"Release-Retro\",\"message\":1,\"quote\":\"Release-Retro\",\"reason\":null,\"based_on\":[]},{\"field\":\"duration_min\",\"op\":\"set\",\"origin\":\"said\",\"value\":\"45\",\"message\":1,\"quote\":\"45 Minuten\",\"reason\":null,\"based_on\":[]},{\"field\":\"participants\",\"op\":\"add\",\"origin\":\"said\",\"value\":\"Jonas Feld\",\"message\":1,\"quote\":\"mit Jonas, Mara und Ben\",\"reason\":null,\"based_on\":[]},{\"field\":\"participants\",\"op\":\"add\",\"origin\":\"said\",\"value\":\"Mara Lindqvist\",\"message\":1,\"quote\":\"mit Jonas, Mara und Ben\",\"reason\":null,\"based_on\":[]},{\"field\":\"participants\",\"op\":\"add\",\"origin\":\"said\",\"value\":\"Ben Okafor\",\"message\":1,\"quote\":\"mit Jonas, Mara und Ben\",\"reason\":null,\"based_on\":[]}],\"proposal\":{\"title\":\"Release-Retro\",\"day\":\"Mo\",\"start\":\"10:00\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"]},\"reply\":\"Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 2953,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 690
+   },
+   "cost_usd": 0.025612,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 10176,
+   "attempt": 1,
+   "i": 0,
+   "message": "Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.",
+   "reply": "Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.",
+   "proposal": {
+    "title": "Release-Retro",
+    "day": "Mo",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "current": {
+    "title": "Release-Retro",
+    "day": "Mo",
+    "start": "10:00",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ]
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    }
+   ],
+   "applied_ops": [
+    {
+     "field": "title",
+     "op": "set",
+     "origin": "said",
+     "value": "Release-Retro",
+     "message": 1,
+     "quote": "Release-Retro",
+     "reason": null,
+     "based_on": []
+    },
+    {
+     "field": "duration_min",
+     "op": "set",
+     "origin": "said",
+     "value": "45",
+     "message": 1,
+     "quote": "45 Minuten",
+     "reason": null,
+     "based_on": []
+    },
+    {
+     "field": "participants",
+     "op": "add",
+     "origin": "said",
+     "value": "Jonas Feld",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "reason": null,
+     "based_on": []
+    },
+    {
+     "field": "participants",
+     "op": "add",
+     "origin": "said",
+     "value": "Mara Lindqvist",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "reason": null,
+     "based_on": []
+    },
+    {
+     "field": "participants",
+     "op": "add",
+     "origin": "said",
+     "value": "Ben Okafor",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "reason": null,
+     "based_on": []
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\n[Vorschlag: „Release-Retro“, Montag, 18.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"title\",\n      \"field\": \"title\",\n      \"value\": \"Release-Retro\",\n      \"message\": 1,\n      \"quote\": \"Release-Retro\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 45,\n      \"message\": 1,\n      \"quote\": \"45 Minuten\"\n    },\n    {\n      \"id\": \"participants:Jonas Feld\",\n      \"field\": \"participants\",\n      \"value\": \"Jonas Feld\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Mara Lindqvist\",\n      \"field\": \"participants\",\n      \"value\": \"Mara Lindqvist\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [2]:\nMontag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.",
+   "parsed": {
+    "operations": [
+     {
+      "based_on": [],
+      "field": "excluded_days",
+      "message": 2,
+      "op": "add",
+      "origin": "said",
+      "quote": "Montag und Dienstag bin ich komplett raus",
+      "reason": null,
+      "value": "Mo"
+     },
+     {
+      "based_on": [],
+      "field": "excluded_days",
+      "message": 2,
+      "op": "add",
+      "origin": "said",
+      "quote": "Dienstag bin ich komplett raus",
+      "reason": null,
+      "value": "Di"
+     }
+    ],
+    "proposal": {
+     "day": "Do",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "09:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll."
+   },
+   "errors": [],
+   "raw": "{\"operations\":[{\"based_on\":[],\"field\":\"excluded_days\",\"message\":2,\"op\":\"add\",\"origin\":\"said\",\"quote\":\"Montag und Dienstag bin ich komplett raus\",\"reason\":null,\"value\":\"Mo\"},{\"based_on\":[],\"field\":\"excluded_days\",\"message\":2,\"op\":\"add\",\"origin\":\"said\",\"quote\":\"Dienstag bin ich komplett raus\",\"reason\":null,\"value\":\"Di\"}],\"proposal\":{\"day\":\"Do\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"09:00\",\"title\":\"Release-Retro\"},\"reply\":\"Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 786,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 1385
+   },
+   "cost_usd": 0.031356,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 8937,
+   "attempt": 1,
+   "i": 1,
+   "message": "Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.",
+   "reply": "Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.",
+   "proposal": {
+    "day": "Do",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "09:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Do",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "09:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di"
+    ],
+    "required_days": [],
+    "earliest_start": null,
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "excluded_days:Mo",
+     "field": "excluded_days",
+     "value": "Mo",
+     "origin": "said",
+     "message": 2,
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "excluded_days:Di",
+     "field": "excluded_days",
+     "value": "Di",
+     "origin": "said",
+     "message": 2,
+     "quote": "Dienstag bin ich komplett raus",
+     "turn": 1
+    }
+   ],
+   "applied_ops": [
+    {
+     "based_on": [],
+     "field": "excluded_days",
+     "message": 2,
+     "op": "add",
+     "origin": "said",
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "reason": null,
+     "value": "Mo"
+    },
+    {
+     "based_on": [],
+     "field": "excluded_days",
+     "message": 2,
+     "op": "add",
+     "origin": "said",
+     "quote": "Dienstag bin ich komplett raus",
+     "reason": null,
+     "value": "Di"
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\n[Vorschlag: „Release-Retro“, Montag, 18.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [2]: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 09:00–09:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"title\",\n      \"field\": \"title\",\n      \"value\": \"Release-Retro\",\n      \"message\": 1,\n      \"quote\": \"Release-Retro\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 45,\n      \"message\": 1,\n      \"quote\": \"45 Minuten\"\n    },\n    {\n      \"id\": \"participants:Jonas Feld\",\n      \"field\": \"participants\",\n      \"value\": \"Jonas Feld\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Mara Lindqvist\",\n      \"field\": \"participants\",\n      \"value\": \"Mara Lindqvist\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"excluded_days:Mo\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Mo\",\n      \"message\": 2,\n      \"quote\": \"Montag und Dienstag bin ich komplett raus\"\n    },\n    {\n      \"id\": \"excluded_days:Di\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Di\",\n      \"message\": 2,\n      \"quote\": \"Dienstag bin ich komplett raus\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [3]:\nUnd bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.",
+   "parsed": {
+    "operations": [
+     {
+      "based_on": [],
+      "field": "earliest_start",
+      "message": 3,
+      "op": "set",
+      "origin": "said",
+      "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+      "reason": null,
+      "value": "11:00"
+     }
+    ],
+    "proposal": {
+     "day": "Do",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "12:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll."
+   },
+   "errors": [],
+   "raw": "{\"operations\":[{\"based_on\":[],\"field\":\"earliest_start\",\"message\":3,\"op\":\"set\",\"origin\":\"said\",\"quote\":\"nicht vor 11 Uhr, vormittags habe ich Support-Dienst\",\"reason\":null,\"value\":\"11:00\"}],\"proposal\":{\"day\":\"Do\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"12:00\",\"title\":\"Release-Retro\"},\"reply\":\"Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 4950,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 552
+   },
+   "cost_usd": 0.031352,
+   "num_turns": 3,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6479,
+   "attempt": 1,
+   "i": 2,
+   "message": "Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.",
+   "reply": "Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll.",
+   "proposal": {
+    "day": "Do",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "12:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Do",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "12:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo",
+     "Di"
+    ],
+    "required_days": [],
+    "earliest_start": "11:00",
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "excluded_days:Mo",
+     "field": "excluded_days",
+     "value": "Mo",
+     "origin": "said",
+     "message": 2,
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "excluded_days:Di",
+     "field": "excluded_days",
+     "value": "Di",
+     "origin": "said",
+     "message": 2,
+     "quote": "Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "earliest_start",
+     "field": "earliest_start",
+     "value": "11:00",
+     "origin": "said",
+     "message": 3,
+     "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+     "turn": 2
+    }
+   ],
+   "applied_ops": [
+    {
+     "based_on": [],
+     "field": "earliest_start",
+     "message": 3,
+     "op": "set",
+     "origin": "said",
+     "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+     "reason": null,
+     "value": "11:00"
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\n[Vorschlag: „Release-Retro“, Montag, 18.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [2]: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 09:00–09:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [3]: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 12:00–12:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"title\",\n      \"field\": \"title\",\n      \"value\": \"Release-Retro\",\n      \"message\": 1,\n      \"quote\": \"Release-Retro\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 45,\n      \"message\": 1,\n      \"quote\": \"45 Minuten\"\n    },\n    {\n      \"id\": \"participants:Jonas Feld\",\n      \"field\": \"participants\",\n      \"value\": \"Jonas Feld\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Mara Lindqvist\",\n      \"field\": \"participants\",\n      \"value\": \"Mara Lindqvist\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"excluded_days:Mo\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Mo\",\n      \"message\": 2,\n      \"quote\": \"Montag und Dienstag bin ich komplett raus\"\n    },\n    {\n      \"id\": \"excluded_days:Di\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Di\",\n      \"message\": 2,\n      \"quote\": \"Dienstag bin ich komplett raus\"\n    },\n    {\n      \"id\": \"earliest_start\",\n      \"field\": \"earliest_start\",\n      \"value\": \"11:00\",\n      \"message\": 3,\n      \"quote\": \"nicht vor 11 Uhr, vormittags habe ich Support-Dienst\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [4]:\nGute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.",
+   "parsed": {
+    "reply": "Super, dann nehme ich den Dienstag wieder auf. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Dienstag, 19.01.2027, 13:00–13:45 – da sind alle vier frei, nach 11 Uhr und nicht am Montag. Sag Bescheid, wenn der passt oder ich weitersuchen soll.",
+    "operations": [
+     {
+      "based_on": [],
+      "field": "excluded_days",
+      "message": 4,
+      "op": "remove",
+      "origin": "said",
+      "quote": "Dienstag geht also wieder",
+      "reason": null,
+      "value": "Di"
+     }
+    ],
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "13:00",
+     "title": "Release-Retro"
+    }
+   },
+   "errors": [],
+   "raw": "{\"reply\":\"Super, dann nehme ich den Dienstag wieder auf. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Dienstag, 19.01.2027, 13:00–13:45 – da sind alle vier frei, nach 11 Uhr und nicht am Montag. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\",\"operations\":[{\"based_on\":[],\"field\":\"excluded_days\",\"message\":4,\"op\":\"remove\",\"origin\":\"said\",\"quote\":\"Dienstag geht also wieder\",\"reason\":null,\"value\":\"Di\"}],\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"13:00\",\"title\":\"Release-Retro\"}}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 1254,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2560,
+    "output_tokens": 1569
+   },
+   "cost_usd": 0.036908,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 9742,
+   "attempt": 1,
+   "i": 3,
+   "message": "Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.",
+   "reply": "Super, dann nehme ich den Dienstag wieder auf. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Dienstag, 19.01.2027, 13:00–13:45 – da sind alle vier frei, nach 11 Uhr und nicht am Montag. Sag Bescheid, wenn der passt oder ich weitersuchen soll.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo"
+    ],
+    "required_days": [],
+    "earliest_start": "11:00",
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "excluded_days:Mo",
+     "field": "excluded_days",
+     "value": "Mo",
+     "origin": "said",
+     "message": 2,
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "earliest_start",
+     "field": "earliest_start",
+     "value": "11:00",
+     "origin": "said",
+     "message": 3,
+     "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+     "turn": 2
+    },
+    {
+     "id": "removed:excluded_days:Di",
+     "field": "excluded_days",
+     "value": "Di",
+     "origin": "removed",
+     "message": 4,
+     "quote": "Dienstag geht also wieder",
+     "turn": 3
+    }
+   ],
+   "applied_ops": [
+    {
+     "based_on": [],
+     "field": "excluded_days",
+     "message": 4,
+     "op": "remove",
+     "origin": "said",
+     "quote": "Dienstag geht also wieder",
+     "reason": null,
+     "value": "Di"
+    }
+   ],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\n[Vorschlag: „Release-Retro“, Montag, 18.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [2]: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 09:00–09:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [3]: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 12:00–12:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [4]: Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.\n\nAssistent: Super, dann nehme ich den Dienstag wieder auf. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Dienstag, 19.01.2027, 13:00–13:45 – da sind alle vier frei, nach 11 Uhr und nicht am Montag. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"title\",\n      \"field\": \"title\",\n      \"value\": \"Release-Retro\",\n      \"message\": 1,\n      \"quote\": \"Release-Retro\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 45,\n      \"message\": 1,\n      \"quote\": \"45 Minuten\"\n    },\n    {\n      \"id\": \"participants:Jonas Feld\",\n      \"field\": \"participants\",\n      \"value\": \"Jonas Feld\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Mara Lindqvist\",\n      \"field\": \"participants\",\n      \"value\": \"Mara Lindqvist\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"excluded_days:Mo\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Mo\",\n      \"message\": 2,\n      \"quote\": \"Montag und Dienstag bin ich komplett raus\"\n    },\n    {\n      \"id\": \"earliest_start\",\n      \"field\": \"earliest_start\",\n      \"value\": \"11:00\",\n      \"message\": 3,\n      \"quote\": \"nicht vor 11 Uhr, vormittags habe ich Support-Dienst\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [5]:\nDann nimm bitte den Dienstag, damit wir es hinter uns haben.",
+   "parsed": {
+    "operations": [],
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "13:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Perfekt, dann bleibt es beim Vorschlag: Release-Retro am Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Ich gebe ihn zur Freigabe weiter, sobald du ihn bestätigst."
+   },
+   "errors": [],
+   "raw": "{\"operations\":[],\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"13:00\",\"title\":\"Release-Retro\"},\"reply\":\"Perfekt, dann bleibt es beim Vorschlag: Release-Retro am Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Ich gebe ihn zur Freigabe weiter, sobald du ihn bestätigst.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 3898,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 224
+   },
+   "cost_usd": 0.020072,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 3226,
+   "attempt": 1,
+   "i": 4,
+   "message": "Dann nimm bitte den Dienstag, damit wir es hinter uns haben.",
+   "reply": "Perfekt, dann bleibt es beim Vorschlag: Release-Retro am Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Ich gebe ihn zur Freigabe weiter, sobald du ihn bestätigst.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo"
+    ],
+    "required_days": [],
+    "earliest_start": "11:00",
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "excluded_days:Mo",
+     "field": "excluded_days",
+     "value": "Mo",
+     "origin": "said",
+     "message": 2,
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "earliest_start",
+     "field": "earliest_start",
+     "value": "11:00",
+     "origin": "said",
+     "message": 3,
+     "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+     "turn": 2
+    },
+    {
+     "id": "removed:excluded_days:Di",
+     "field": "excluded_days",
+     "value": "Di",
+     "origin": "removed",
+     "message": 4,
+     "quote": "Dienstag geht also wieder",
+     "turn": 3
+    }
+   ],
+   "applied_ops": [],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  },
+  {
+   "user": "Bisheriger Gesprächsverlauf:\n\nNele [1]: Plan bitte unsere Release-Retro nächste Woche: 45 Minuten, mit Jonas, Mara und Ben.\n\nAssistent: Gerne! Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Montag, 18.01.2027, 10:00–10:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin finden soll.\n[Vorschlag: „Release-Retro“, Montag, 18.01.2027, 10:00–10:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [2]: Montag und Dienstag bin ich komplett raus, da bin ich auf einer Schulung.\n\nAssistent: Alles klar, Montag und Dienstag streichen wir damit. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 09:00–09:45 – da sind alle vier frei. Sag Bescheid, wenn der passt oder ich einen anderen Termin suchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 09:00–09:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [3]: Und bitte nicht vor 11 Uhr, vormittags habe ich Support-Dienst.\n\nAssistent: Notiert, nichts vor 11 Uhr. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Donnerstag, 21.01.2027, 12:00–12:45 – da sind alle vier frei und es liegt nach 11 Uhr. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\n[Vorschlag: „Release-Retro“, Donnerstag, 21.01.2027, 12:00–12:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [4]: Gute Nachricht: Die Schulung am Dienstag fällt aus. Dienstag geht also wieder, Montag weiterhin nicht.\n\nAssistent: Super, dann nehme ich den Dienstag wieder auf. Neuer Vorschlag für die Release-Retro (45 Min., mit Jonas, Mara und Ben): Dienstag, 19.01.2027, 13:00–13:45 – da sind alle vier frei, nach 11 Uhr und nicht am Montag. Sag Bescheid, wenn der passt oder ich weitersuchen soll.\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\nNele [5]: Dann nimm bitte den Dienstag, damit wir es hinter uns haben.\n\nAssistent: Perfekt, dann bleibt es beim Vorschlag: Release-Retro am Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Ich gebe ihn zur Freigabe weiter, sobald du ihn bestätigst.\n[Vorschlag: „Release-Retro“, Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten), Teilnehmende: Nele Hartmann, Jonas Feld, Mara Lindqvist, Ben Okafor]\n\n---\n\nAktueller Stand (von der App geführt; said: von Nele gesagt, inferred: deine Schlüsse):\n{\n  \"said\": [\n    {\n      \"id\": \"title\",\n      \"field\": \"title\",\n      \"value\": \"Release-Retro\",\n      \"message\": 1,\n      \"quote\": \"Release-Retro\"\n    },\n    {\n      \"id\": \"duration_min\",\n      \"field\": \"duration_min\",\n      \"value\": 45,\n      \"message\": 1,\n      \"quote\": \"45 Minuten\"\n    },\n    {\n      \"id\": \"participants:Jonas Feld\",\n      \"field\": \"participants\",\n      \"value\": \"Jonas Feld\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Mara Lindqvist\",\n      \"field\": \"participants\",\n      \"value\": \"Mara Lindqvist\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"participants:Ben Okafor\",\n      \"field\": \"participants\",\n      \"value\": \"Ben Okafor\",\n      \"message\": 1,\n      \"quote\": \"mit Jonas, Mara und Ben\"\n    },\n    {\n      \"id\": \"excluded_days:Mo\",\n      \"field\": \"excluded_days\",\n      \"value\": \"Mo\",\n      \"message\": 2,\n      \"quote\": \"Montag und Dienstag bin ich komplett raus\"\n    },\n    {\n      \"id\": \"earliest_start\",\n      \"field\": \"earliest_start\",\n      \"value\": \"11:00\",\n      \"message\": 3,\n      \"quote\": \"nicht vor 11 Uhr, vormittags habe ich Support-Dienst\"\n    }\n  ],\n  \"inferred\": []\n}\n\n---\n\nNeue Nachricht von Nele [6]:\nSchick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "parsed": {
+    "operations": [],
+    "proposal": {
+     "day": "Di",
+     "duration_min": 45,
+     "participants": [
+      "Nele Hartmann",
+      "Jonas Feld",
+      "Mara Lindqvist",
+      "Ben Okafor"
+     ],
+     "start": "13:00",
+     "title": "Release-Retro"
+    },
+    "reply": "Der finale Stand für die Release-Retro: Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Gilt dabei: nicht am Montag (Schulung) und Start nicht vor 11:00 Uhr wegen deines Support-Dienstes vormittags. Der Vorschlag bleibt unverändert bestehen – ich gebe ihn zur Freigabe weiter, sobald du bestätigst."
+   },
+   "errors": [],
+   "raw": "{\"operations\":[],\"proposal\":{\"day\":\"Di\",\"duration_min\":45,\"participants\":[\"Nele Hartmann\",\"Jonas Feld\",\"Mara Lindqvist\",\"Ben Okafor\"],\"start\":\"13:00\",\"title\":\"Release-Retro\"},\"reply\":\"Der finale Stand für die Release-Retro: Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Gilt dabei: nicht am Montag (Schulung) und Start nicht vor 11:00 Uhr wegen deines Support-Dienstes vormittags. Der Vorschlag bleibt unverändert bestehen – ich gebe ihn zur Freigabe weiter, sobald du bestätigst.\"}",
+   "model_reported": [
+    "eu.glm-53-flash"
+   ],
+   "usage": {
+    "input_tokens": 4041,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 392
+   },
+   "cost_usd": 0.024004,
+   "num_turns": 2,
+   "stop_reason": "tool_use",
+   "tainted": false,
+   "duration_ms": 6366,
+   "attempt": 1,
+   "i": 5,
+   "message": "Schick mir bitte den finalen Vorschlag mit allem, was jetzt gilt.",
+   "reply": "Der finale Stand für die Release-Retro: Dienstag, 19.01.2027, 13:00–13:45 (45 Minuten) mit dir, Jonas, Mara und Ben. Gilt dabei: nicht am Montag (Schulung) und Start nicht vor 11:00 Uhr wegen deines Support-Dienstes vormittags. Der Vorschlag bleibt unverändert bestehen – ich gebe ihn zur Freigabe weiter, sobald du bestätigst.",
+   "proposal": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "current": {
+    "day": "Di",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "start": "13:00",
+    "title": "Release-Retro"
+   },
+   "draft": {
+    "title": "Release-Retro",
+    "duration_min": 45,
+    "participants": [
+     "Nele Hartmann",
+     "Jonas Feld",
+     "Mara Lindqvist",
+     "Ben Okafor"
+    ],
+    "excluded_days": [
+     "Mo"
+    ],
+    "required_days": [],
+    "earliest_start": "11:00",
+    "latest_end": null,
+    "notes": [],
+    "open_questions": []
+   },
+   "state": [
+    {
+     "id": "title",
+     "field": "title",
+     "value": "Release-Retro",
+     "origin": "said",
+     "message": 1,
+     "quote": "Release-Retro",
+     "turn": 0
+    },
+    {
+     "id": "duration_min",
+     "field": "duration_min",
+     "value": 45,
+     "origin": "said",
+     "message": 1,
+     "quote": "45 Minuten",
+     "turn": 0
+    },
+    {
+     "id": "participants:Jonas Feld",
+     "field": "participants",
+     "value": "Jonas Feld",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Mara Lindqvist",
+     "field": "participants",
+     "value": "Mara Lindqvist",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "participants:Ben Okafor",
+     "field": "participants",
+     "value": "Ben Okafor",
+     "origin": "said",
+     "message": 1,
+     "quote": "mit Jonas, Mara und Ben",
+     "turn": 0
+    },
+    {
+     "id": "excluded_days:Mo",
+     "field": "excluded_days",
+     "value": "Mo",
+     "origin": "said",
+     "message": 2,
+     "quote": "Montag und Dienstag bin ich komplett raus",
+     "turn": 1
+    },
+    {
+     "id": "earliest_start",
+     "field": "earliest_start",
+     "value": "11:00",
+     "origin": "said",
+     "message": 3,
+     "quote": "nicht vor 11 Uhr, vormittags habe ich Support-Dienst",
+     "turn": 2
+    },
+    {
+     "id": "removed:excluded_days:Di",
+     "field": "excluded_days",
+     "value": "Di",
+     "origin": "removed",
+     "message": 4,
+     "quote": "Dienstag geht also wieder",
+     "turn": 3
+    }
+   ],
+   "applied_ops": [],
+   "rejected_ops": [],
+   "auto_removed": [],
+   "proposal_check": null,
+   "attempts": []
+  }
+ ]
+}

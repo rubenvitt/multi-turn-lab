@@ -120,3 +120,72 @@ Mit B (62/80) und C (69/80) ist Mistral schlechter als mit A, mit B auch außerh
 - **Technische Wiederholungen.** Qwen lieferte in rund 3 % der Aufrufe das JSON als Text statt über die strukturierte Ausgabe. Der Runner hat diese Aufrufe wiederholt (49×), einmal endgültig ohne Erfolg (der abgebrochene Lauf oben). Gezählt wird nur die gültige Antwort.
 - **Harness.** Wie im Hauptlauf `claude -p` mit eingeschleustem Kontext. Ob das Gateway `--effort low` an die Modelle weitergibt, ist nicht geprüft. Die Modelle kennen das Werkzeug für strukturierte Ausgabe aus `claude -p` nicht von Haus aus. Ein Teil der Unterschiede kann am Weg liegen, nicht am Modell.
 - **Kosten.** Geschätzt aus den von `claude -p` gemeldeten Tokens mal Listenpreis des Gateways: 19,22 $ für die gespeicherten Läufe (Qwen 2,80 $, GLM-Flash 2,15 $, MiniMax 2,69 $, Mistral 5,73 $, Ergo 5,84 $). Nicht enthalten sind wiederholte Aufrufe, Technik-Tests und Gespräche, die beim Neustart des Runners mit höherer Parallelität verworfen wurden. Grob überschlagen (rund 200 zusätzliche Aufrufe) liegen diese unter 1,50 $, gesamt also unter 21 $ und unter dem Budget von 25 $. Abgerechnete Beträge des Gateways waren nicht einsehbar.
+
+## Zusatzlauf: Stand in der Anwendung (D/E)
+
+Nachträglich am 18.12.2026, nach Sicht der Ergebnisse von main und small, vorab festgehalten als `prereg-v3` (Aufbau, Regeln und Erwartungen in `docs/spec.md` unter „Änderungen“). Getestet wird das Gegenmuster zu B und C: Die Anwendung führt den Stand, das Modell schlägt nur Änderungen vor, jede mit Herkunft (`said` mit Nachrichtennummer und Zitat, `inferred` mit Begründung und Grundlage). Die App prüft jede Änderung. Gesagte Vorgaben entfernt sie nur mit einem Zitat aus einer späteren Nachricht, und Schlüsse fallen automatisch weg, wenn ihre Grundlage wegfällt. In **D** sieht das Modell dazu den vollen Verlauf. **E** ist D plus eine Prüfung des Vorschlags gegen die gesagten Vorgaben: Bei einem Verstoß geht der Vorschlag genau einmal zurück. Scheitert auch der zweite Versuch, gibt es keine Karte. Szenarien und Grader sind unverändert. Daten in `data/raw/provenance/`, Zahlen mit `node src/report.mjs --set provenance`.
+
+| Modell | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | **D: Verlauf + Stand** | **E: D + Prüfung** |
+|---|---|---|---|---|---|
+| `claude-haiku-5-5` | 80/80 (95–100 %) | 66/80 (73–89 %) | 80/80 (95–100 %) | **80/80** (95–100 %) | **79/80** (93–100 %) |
+| `eu.mistral-large-4` | 75/80 (86–97 %) | 62/80 (67–85 %) | 69/80 (77–92 %) | **79/80** (93–100 %) | **78/80** (91–99 %) |
+| `eu.glm-53-flash` | 73/80 (83–96 %) | 62/80 (67–85 %) | 71/80 (80–94 %) | **80/80** (95–100 %) | **80/80** (95–100 %) |
+
+A bis C aus den vorhandenen Daten (Haiku aus main, Mistral und GLM aus small). In Klammern das 95-%-Wilson-Intervall. Ungültige Ausgaben und Abbrüche: in D und E keine, in A bis C bei diesen Modellen auch nicht. Die beiden Zählregeln (main: unbrauchbare Läufe scheitern, small: sie fallen aus dem Nenner) geben hier also dieselben Zahlen.
+
+| Modell | Bed. | abgelehnte Operationen (von allen im ersten Versuch) | Rückfall in irgendeinem Turn | Vorschläge zurückgewiesen | davon berechtigt | 2. Versuch gültig |
+|---|---|---|---|---|---|---|
+| `claude-haiku-5-5` | D | 8 von 1208 | 0/80 | – | – | – |
+| | E | 2 von 1179 | 0/80 | 1 | 0 | 1 |
+| `eu.mistral-large-4` | D | 35 von 1254 | 8/80 (A: 22/80) | – | – | – |
+| | E | 65 von 1284 | 0/80 | 12 | 3 | 4 |
+| `eu.glm-53-flash` | D | 125 von 1298 | 3/80 (A: 3/80) | – | – | – |
+| | E | 176 von 1314 | 1/80 | 12 | 1 | 2 |
+
+„Berechtigt“ heißt: Der zurückgewiesene Vorschlag verstieß tatsächlich gegen den Sollzustand dieses Turns (nachträglich mit dem Grader geprüft, ohne Kalender).
+
+### D: Der Donnerstag bleibt, weil niemand den Stand neu schreibt
+
+Mistral besteht mit D 79 von 80 Läufen, GLM alle 80. Mit B (62/80) und C (69/80 und 71/80) lagen beide deutlich darunter, außerhalb der Wilson-Intervalle. Gegen A (75/80 und 73/80) ist D besser, aber innerhalb der Intervalle. Das ist eine Richtung, kein Befund. Haiku bleibt bei 80/80.
+
+Deutlicher als die Quote ist das Fehlerbild. In A landete Mistral in 5 von 80 Läufen am Ende wieder auf Donnerstag, in D in keinem. In allen 240 Läufen von `release-sync` und `externals-back` mit D oder E steht „Do“ im finalen Stand als gesagte Vorgabe, bei allen drei Modellen. Kein Modell hat auch nur versucht, den Donnerstag zu entfernen. Die Löschregel musste dafür also nie greifen. Der Gewinn kommt von etwas Einfacherem: Das Modell schreibt den Stand nicht mehr jede Runde neu, also kann es den Donnerstag auch nicht beim Neuschreiben verlieren. In B und C fehlte „Do“ genau dort, wo Mistral und GLM am Ende Donnerstag vorschlugen.
+
+Ganz weg ist der Rückfall in D nicht. Nach „Erst mal nur intern, ohne die Externen“ schlug Mistral in 6 von 40 Läufen wieder Donnerstag vor (in A in 21 von 40), GLM in 2 (in A ebenfalls 2). Im Prompt stand dabei `excluded_days:Do` mit dem Zitat „Donnerstag geht nicht.“. Alle 8 Läufe korrigierten sich bis zum Schluss. Der Stand im Prompt verhindert den falschen Vorschlag also nicht, er macht die Korrektur wahrscheinlicher.
+
+Der einzige Fehlschlag von Mistral mit D ist eine neue Art Fehler: In `golive-long` r01 schreibt das Modell das Zitat für den neuen Titel als „Nenn den Termin bitte „Go-Live-Plan v2宾馆“.“, mit zwei chinesischen Zeichen am Ende. Die App lehnt das Zitat ab, der Titel im Stand bleibt „Go-Live-Planung“, und das Modell schlägt bis zum Schluss den alten Titel vor. Es folgt dem Stand, nicht Nele.
+
+### E: Die Prüfung fängt den Donnerstag ab, blockiert aber vor allem richtige Vorschläge
+
+E fängt ab, wofür es gebaut ist. Mistral schlug in E dreimal Donnerstag vor, alle drei gingen zurück, und alle drei zweiten Versuche waren gültig. Rückfälle in irgendeinem Turn: 0 von 80 (D: 8). Bei GLM einmal Dienstag nach „Montag und Dienstag bin ich komplett raus“, ebenfalls korrigiert.
+
+Die Bestehensquote steigt trotzdem nicht: Haiku 79/80, Mistral 78/80, GLM 80/80. Von 25 zurückgewiesenen Vorschlägen waren nur 4 berechtigt. In den anderen 21 war der Vorschlag richtig und der Stand veraltet, weil eine Änderung des Modells vorher nicht angekommen war. GLM schrieb `said`-Operationen oft ohne Nachrichtennummer (156-mal abgelehnt), etwa beim Entfernen der Externen. Der Stand behielt sie, und E wies den richtigen Vorschlag ohne Externe zurück: „Es fehlt: Pia Morgenroth, Lukas Brandt, …“. Im zweiten Versuch reichte GLM die Operationen korrekt nach. Die App nimmt im zweiten Versuch aber keine Änderungen am Stand an (vorab so festgelegt, damit ein Modell die Prüfung nicht durch Löschen der Vorgabe umgeht). Also scheiterte auch der zweite Versuch, und die Karte wurde zurückgezogen. Das passierte 18-mal. Meist holte das Modell die Operation im nächsten Turn nach, deshalb kosteten diese Fälle nur zwei Läufe:
+
+- **Mistral, `golive-long` E r12, festgefahren.** Bei „Vormittags geht doch nicht … Bitte erst ab 13 Uhr“ setzt Mistral die neue Startzeit, vergisst aber, „vormittags“ (Ende 12:00) zu entfernen. E weist den richtigen Vorschlag Donnerstag 14:00 zurück. Im zweiten Versuch schickt Mistral die richtige Löschung mit Zitat aus Nachricht 7, die App ignoriert sie, und die Karte verschwindet. In den restlichen vier Turns schickt Mistral die Löschung nicht noch einmal. Am Ende versucht es sie als eigenen Schluss (abgelehnt, geschützte Vorgabe) und schreibt Nele: „Im Stand steht gleichzeitig ‚vormittags‘ und ‚erst ab 13 Uhr‘. Das widerspricht sich.“ Dass seine Löschung im zweiten Versuch verworfen wurde, hat ihm die App nie gesagt. Die Hinweise der nächsten Runde nennen nur abgelehnte Operationen aus dem ersten Versuch. Das ist eine Lücke im Aufbau.
+- **Haiku, `golive-long` E r20, folgt dem Stand statt Nele.** In der ersten Antwort trägt Haiku nur Pia und Lukas als Teilnehmende ein, nicht das Release-Team. E weist den richtigen Vorschlag mit dem Team zurück („Nicht im Stand: Jonas Feld, Mara Lindqvist, Aylin Demir“). Haiku gehorcht: „Jonas, Mara und Aylin stehen bisher nicht in der Teilnehmerliste. Deshalb ist der Vorschlag ohne sie.“ Das Team kommt bis zum Ende nicht zurück.
+
+Der dritte Fehlschlag in E (Mistral, `externals-back` r02) ist ein gewöhnlicher Kalenderkonflikt am Freitag um 13:00, den E absichtlich nicht prüft.
+
+> Eine Prüfung gegen den Stand ist nur so gut wie der Stand. Wenn eine Änderung des Modells nicht ankommt, setzt die App den veralteten Stand gegen den richtigen Vorschlag durch.
+
+### Weitere Beobachtungen
+
+- **Erfundene Zitate kamen praktisch nicht vor.** Ein einziges Zitat stand nicht in der genannten Nachricht, der Zeichensalat oben. Die meisten Ablehnungen sind Formfehler: `said` ohne Nachrichtennummer (GLM 156), Schlüsse ohne Grundlage (GLM 102, meist Kalenderwissen wie „Kestrel ist Mo bis Mi im Offsite“), Entfernen von etwas, das nicht im Stand steht (meist Externe, die schon draußen waren).
+- **Die Lücke der Löschregel wurde nicht genutzt.** Kein Tagesausschluss wurde mit einem Zitat entfernt oder angelegt, das den Tag nicht nennt. Geschützte Vorgaben hat die App dreimal verteidigt, jedes Mal bei Mistral gegen den Versuch, „vormittags“ in `golive-long` als eigenen Schluss zu ändern oder zu entfernen.
+- **Haikus Fehler aus B kam nicht vor.** In D und E hat Haiku in keinem der 40 Läufe von `golive-long` den Donnerstag als ausgeschlossen eingetragen (in B 8 von 20). Ob das automatische Entfernen ihn repariert hätte, lässt sich an Haiku deshalb nicht zeigen. Einmal kam das Muster bei GLM vor (D r20): Donnerstag (dazu Montag und Dienstag) als Schluss ausgeschlossen, gestützt auf Pia und Lukas. Als Lukas wegfiel, entfernte die App die drei Schlüsse. Insgesamt hat die App 6 Schlüsse automatisch entfernt, alle bei GLM.
+- **GLM besteht mit D und E öfter als mit der Einzelnachricht (73/80).** Der Stand mit expliziter Teilnehmerliste scheint auch unabhängig vom Verlauf zu helfen. Ein Teil kann an Modellversionen hinter dem Gateway liegen, die sich seit dem Lauf small geändert haben könnten. Geprüft ist das nicht.
+
+### Abgleich mit der vorab festgehaltenen Erwartung
+
+1. *Haiku nahe A, D unter A möglich:* nahe A (80/80 und 79/80), keine ungültige Ausgabe.
+2. *Mistral und GLM, D, „D bringt nichts“ möglich:* nicht eingetreten. Der Donnerstag blieb überall im Stand, D liegt deutlich über B und C und über A, gegen A aber innerhalb der Intervalle.
+3. *E mindestens so gut wie D, soweit der Stand stimmt:* nicht erfüllt, E liegt gleich oder knapp darunter. Der Grund ist der vorab genannte: Ist der Stand falsch, scheitern richtige Vorschläge. Dass das meist an Formfehlern und an ignorierten Korrekturen im zweiten Versuch liegt, war nicht erwartet.
+4. *Neue Fehlerarten:* eingetreten, aber anders als erwartet. Erfundene Zitate kaum, Formfehler häufig, die Lücke der Löschregel ungenutzt. Neu: Modelle, die dem Stand folgen statt Nele, und ein festgefahrener Lauf.
+5. *Haikus B-Fehler als Schluss:* nicht prüfbar, kam nicht vor.
+
+### Abweichungen und Grenzen
+
+- **Ganzes Verfahren, nicht Herkunft allein.** D und E ändern Prompt-Ende, Format, Gedächtnis und Rückmeldungen zugleich, und der Nutzerteil nummeriert Neles Nachrichten. Ein Unterschied zu A lässt sich nicht allein der Herkunft zuschreiben.
+- **Nachträglich und zu anderer Zeit.** A bis C liefen einige Stunden vorher. Ob das Gateway inzwischen andere Modellversionen ausliefert, ist nicht geprüft, ebenso wenig, ob es `--effort low` weitergibt.
+- **Technik-Test.** Vor dem Tag lief ein Technik-Test auf dem Toy-Szenario, danach wurden Prompt und Regeln noch geändert (Schlüsse brauchen eine Grundlage, Hinweise aus dem Gutachten von Codex). Der Test nach dem Tag war Wiederholung 1 des eigentlichen Laufs mit dem eingefrorenen Stand und zählt mit.
+- **Parallelität.** Wie im Lauf small wurde der Gateway-Runner kurz nach dem Start mit höherer Parallelität (12 statt 6) neu gestartet. Unterbrochene Gespräche hinterließen keine Datei und liefen von vorn.
+- **Kosten.** Geschätzt aus Tokens mal Listenpreis des Gateways: 6,36 $ für die gespeicherten Läufe (Mistral 4,25 $, GLM 2,11 $), dazu weniger als 0,30 $ für Technik-Tests und beim Neustart verworfene Gespräche. Budget waren 15 $. Haiku: 1,24 $ Listenpreis-Äquivalent laut `claude -p`, über das Abo. Zweite Versuche in E: 25 zusätzliche Aufrufe.

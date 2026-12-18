@@ -12,6 +12,8 @@ Mit vollem Verlauf (A) hat keines der drei Modelle einen Lauf verloren: `claude-
 
 Gescheitert ist nur Haiku, und zwar mit B, also wenn es nur seinen eigenen Entwurf und die letzte Nachricht sah: 66/80. Die beiden Ursachen haben dieselbe Wurzel. Der Entwurf hält Ergebnisse fest, aber nicht, woher sie kommen. Aus „mit dem Release-Team“ werden vier Namen, und bei „nur intern“ kommt Ben aus der QA dazu. Aus „vormittags“ wird „Donnerstag geht nicht“, und als der Vormittag nicht mehr gilt, bleibt der Donnerstag trotzdem gesperrt. Mit Verlauf und Entwurf (C) macht Haiku denselben Fehler im Entwurf und korrigiert ihn wieder: 80/80.
 
+Ein dritter, ebenfalls nachträglicher Lauf testet das Gegenmuster: [Stand in der Anwendung (D/E)](#zusatzlauf-stand-in-der-anwendung-de). Die App führt den Stand, das Modell schlägt nur Änderungen mit Herkunft vor. Damit bestehen Mistral 79/80 und GLM 80/80, und kein finaler Vorschlag springt mehr auf den ausgeschlossenen Donnerstag zurück.
+
 Einordnung, Fehlerbilder und der Abgleich mit der vorab festgehaltenen Erwartung stehen in [docs/findings.md](docs/findings.md).
 
 ### Zahlen
@@ -126,6 +128,73 @@ Erzeugt von `node src/report.mjs --set small` aus `data/raw/small/`, pro Zelle b
 | `golive-long` | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 | 10/10 · 1.00 |
 | **alle vier** | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) | **40/40** (91 %–100 %) |
 
+## Zusatzlauf: Stand in der Anwendung (D/E)
+
+Nachträglich, nach Sicht der Ergebnisse von main und small (18.12.2026), vorab festgehalten als Tag `prereg-v3`. Getestet wird das Muster, das der Blogpost empfiehlt: Die Anwendung führt den Stand, das Modell schlägt nur Änderungen vor, jede mit Herkunft. **D:** voller Verlauf plus Stand. Gesagtes (`said`) braucht ein wörtliches Zitat aus Neles Nachricht und lässt sich nur mit einem Zitat aus einer späteren Nachricht entfernen. Eigene Schlüsse (`inferred`) brauchen eine Grundlage im Stand und fallen automatisch weg, wenn sie wegfällt. **E:** D plus eine Prüfung des Vorschlags gegen die gesagten Vorgaben, ein zweiter Versuch, sonst keine Karte. Szenarien und Grader unverändert. Aufbau und Regeln in [docs/spec.md](docs/spec.md#änderungen), Einordnung in [docs/findings.md](docs/findings.md#zusatzlauf-stand-in-der-anwendung-de).
+
+| Modell | A: Voller Verlauf | B: Entwurf + letzte Nachricht | C: Verlauf + Entwurf | D: Verlauf + Stand | E: D + Prüfung |
+|---|---|---|---|---|---|
+| `claude-haiku-5-5` | 80/80 | 66/80 | 80/80 | **80/80** | **79/80** |
+| `eu.mistral-large-4` | 75/80 | 62/80 | 69/80 | **79/80** | **78/80** |
+| `eu.glm-53-flash` | 73/80 | 62/80 | 71/80 | **80/80** | **80/80** |
+
+A bis C aus den vorhandenen Daten (Haiku aus main, Mistral und GLM aus small). Keine ungültigen Ausgaben, keine Abbrüche.
+
+Mit D landete kein Modell am Ende wieder auf dem ausgeschlossenen Donnerstag (Mistral mit A: 5 von 80). Der Donnerstag-Ausschluss stand in allen 240 Läufen der beiden Release-Szenarien am Ende im Stand. Kein Modell hat versucht, ihn zu entfernen: Weil das Modell den Stand nicht mehr neu schreibt, kann es ihn auch nicht verlieren. Gegen B und C ist D bei Mistral und GLM deutlich besser, gegen A innerhalb der Wilson-Intervalle. E fängt Vorschläge auf ausgeschlossenen Tagen ab (Mistral 3, alle im zweiten Versuch korrigiert), hebt die Quote aber nicht. Von 25 zurückgewiesenen Vorschlägen waren 21 richtig und der Stand veraltet, meist weil eine Änderung des Modells an einem Formfehler gescheitert war. Zwei Läufe gingen genau daran verloren. Kosten fürs Gateway geschätzt 6,36 $.
+
+Erzeugt von `node src/report.mjs --set provenance` aus `data/raw/provenance/`, pro Zelle bestandene Läufe · pass^8:
+
+**claude-haiku-5-5** (`claude-haiku-5-5`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | D: Verlauf + Stand mit Herkunft | E: D + Prüfung des Vorschlags |
+|---|---|---|
+| `release-sync` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `externals-back` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `retro-tuesday` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `golive-long` | 20/20 · 1.00 | 19/20 · 0.60 |
+| **alle vier** | **80/80** (95 %–100 %) | **79/80** (93 %–100 %) |
+
+**eu.mistral-large-4** (`eu.mistral-large-4`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | D: Verlauf + Stand mit Herkunft | E: D + Prüfung des Vorschlags |
+|---|---|---|
+| `release-sync` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `externals-back` | 20/20 · 1.00 | 19/20 · 0.60 |
+| `retro-tuesday` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `golive-long` | 19/20 · 0.60 | 19/20 · 0.60 |
+| **alle vier** | **79/80** (93 %–100 %) | **78/80** (91 %–99 %) |
+
+**eu.glm-53-flash** (`eu.glm-53-flash`, Effort low): bestandene Läufe pro Zelle (geplant 20), dahinter pass^8
+
+| Szenario | D: Verlauf + Stand mit Herkunft | E: D + Prüfung des Vorschlags |
+|---|---|---|
+| `release-sync` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `externals-back` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `retro-tuesday` | 20/20 · 1.00 | 20/20 · 1.00 |
+| `golive-long` | 20/20 · 1.00 | 20/20 · 1.00 |
+| **alle vier** | **80/80** (95 %–100 %) | **80/80** (95 %–100 %) |
+
+Rückfall (ein überholter Wunsch taucht in irgendeinem Turn wieder auf) und „jeder Vorschlag passte zur letzten Nachricht, das Gespräch trotzdem nicht“, gepoolt über die vier Szenarien:
+
+| Modell | D: Rückfall | E: Rückfall | D: davon aktiv neu vorgeschlagen (Exploration) | E: davon aktiv neu vorgeschlagen (Exploration) | D: bestanden, wenn null die Karte zurückzieht (Nachbewertung) | E: bestanden, wenn null die Karte zurückzieht (Nachbewertung) | D: Rückfall, wenn null zurückzieht | E: Rückfall, wenn null zurückzieht | D: jeder Vorschlag passte, Ergebnis falsch | E: jeder Vorschlag passte, Ergebnis falsch | D: Entwurf stimmt (streng) | E: Entwurf stimmt (streng) | D: Entwurf stimmt (mild, Exploration) | E: Entwurf stimmt (mild, Exploration) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | 0/80 | 0/80 | 0/80 | 0/80 | 79/80 | 79/80 | 0/80 | 0/80 | 0/80 | 0/80 | 75/80 | 70/80 | 79/80 | 79/80 |
+| eu.mistral-large-4 | 8/80 | 0/80 | 7/80 | 0/80 | 79/80 | 78/80 | 7/80 | 0/80 | 1/80 | 0/80 | 78/80 | 78/80 | 79/80 | 80/80 |
+| eu.glm-53-flash | 3/80 | 1/80 | 2/80 | 0/80 | 80/80 | 80/80 | 2/80 | 0/80 | 0/80 | 0/80 | 69/80 | 68/80 | 77/80 | 75/80 |
+
+Stand und Prüfung, gepoolt über die vier Szenarien (Operationen und Vorschläge über alle Turns):
+
+| Modell | Bed. | bestanden | ohne unbrauchbare Läufe | ungült. Ausgaben | abgebr. | Ops übernommen | Ops abgelehnt | davon Zitat falsch | davon geschützte Vorgabe | davon Schluss ohne Grundlage | davon Format | Läufe mit Ablehnung | Schlüsse auto. entfernt | Tag-Ausschluss mit fremdem Zitat entfernt / angelegt | Vorschläge zurückgewiesen | davon auf ausgeschl. Tag | 2. Versuch gültig | 2. Versuch ungültig |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | D | 80/80 | 80/80 | 0 | 0 | 1200 | 8 | 0 | 0 | 0 | 0 | 2 | 0 | 0 / 0 | 0 | 0 | 0 | 0 |
+| claude-haiku-5-5 | E | 79/80 | 79/80 | 0 | 0 | 1177 | 2 | 0 | 0 | 2 | 0 | 2 | 0 | 0 / 0 | 1 | 0 | 1 | 0 |
+| eu.mistral-large-4 | D | 79/80 | 79/80 | 0 | 0 | 1219 | 35 | 1 | 0 | 2 | 0 | 11 | 0 | 0 / 0 | 0 | 0 | 0 | 0 |
+| eu.mistral-large-4 | E | 78/80 | 78/80 | 0 | 0 | 1219 | 65 | 0 | 3 | 1 | 0 | 19 | 0 | 0 / 0 | 12 | 3 | 4 | 8 |
+| eu.glm-53-flash | D | 80/80 | 80/80 | 0 | 0 | 1173 | 125 | 0 | 0 | 25 | 0 | 28 | 5 | 0 / 0 | 0 | 0 | 0 | 0 |
+| eu.glm-53-flash | E | 80/80 | 80/80 | 0 | 0 | 1138 | 176 | 0 | 0 | 77 | 0 | 31 | 1 | 0 / 0 | 12 | 2 | 2 | 10 |
+
+480 Gespräche, 3385 Modellaufrufe, davon 0 ungültige Ausgaben, 0 abgebrochene Läufe, 0 Antworten mit Tool-Nutzung. Kosten geschätzt aus den von `claude -p` gemeldeten Tokens × Listenpreis des Gateways: 7.60 $. Gelaufen 2026-12-18 bis 2026-12-18, Stand `9dbb28e1947cda66`.
+
 ## Was verglichen wird
 
 Ein Modellaufruf pro Nachricht. System-Prompt (mit Kalender und Personen), Ausgabeschema und Modell sind überall gleich, nur der Nutzerteil unterscheidet sich:
@@ -140,9 +209,10 @@ Vier feste Gespräche mit 5 bis 11 Nachrichten (`site/core/scenarios.mjs`), daru
 ## Aufbau
 
 - `site/core/`: gemeinsamer Kern, läuft im Browser und in Node: Kalender (`calendar.mjs`), Szenarien (`scenarios.mjs`), Prompts und Schema (`prompts.mjs`), Gesprächsablauf (`conversation.mjs`), Bewertung (`grade.mjs`), pass^k (`stats.mjs`), Browser-Provider (`providers.mjs`)
+- `site/core/provenance.mjs`: Bedingungen D und E (Stand in der Anwendung, Prüfregeln, Prüfung des Vorschlags), eigener Freeze in `prompts/v1/freeze-provenance.json`
 - `src/run.mjs`: Runner für die aufgezeichnete Messung, `src/models.mjs`: Aufrufe über `claude -p` und `codex exec`, `src/report.mjs`: Auswertung
 - `prompts/v1/`: eingefrorener System-Prompt, Ausgabeschema, Parameter und `freeze.json` (Hash über alle Kerndateien)
-- `data/raw/main/`: jede Unterhaltung als eigene Datei mit Prompt pro Turn, Rohantwort, Tokens, Kosten, Modell-ID und Zeitstempel. `data/raw/small/`: Zusatzlauf mit kleineren Modellen. `data/raw/smoke/`: Technik-Test auf einem Toy-Szenario
+- `data/raw/main/`: jede Unterhaltung als eigene Datei mit Prompt pro Turn, Rohantwort, Tokens, Kosten, Modell-ID und Zeitstempel. `data/raw/small/`: Zusatzlauf mit kleineren Modellen. `data/raw/provenance/`: Zusatzlauf D/E. `data/raw/smoke/`: Technik-Test auf einem Toy-Szenario
 - `data/results/`: Kennzahlen, `site/`: die statische Seite
 - `test/`: `node --test`
 
@@ -156,12 +226,13 @@ node src/run.mjs plan     # geplante Aufrufe gegen das Budget
 node src/run.mjs run      # Hauptlauf, fortsetzbar
 node src/report.mjs       # alle Zahlen neu aus data/raw/main/
 node src/report.mjs --set small   # Zusatzlauf, aus data/raw/small/
+node src/report.mjs --set provenance   # Zusatzlauf D/E, aus data/raw/provenance/
 python3 -m http.server -d site 8765
 ```
 
 Der Runner bricht ab, wenn Prompt, Szenarien oder Grader vom eingefrorenen Stand abweichen. Exit-Code 2 heißt Teilstand (einfach wiederholen), 3 Rate-Limit.
 
-Der Zusatzlauf (`node src/run.mjs run --set small --models <key>`) braucht `ANTHROPIC_BASE_URL` und `ANTHROPIC_AUTH_TOKEN` eines Gateways mit Anthropic-kompatibler API in der Umgebung. Die Modelle stehen in `prompts/v1/params.json` unter `sets.small`.
+Die Zusatzläufe (`node src/run.mjs run --set small --models <key>`, für D/E `--set provenance`) brauchen für die Gateway-Modelle `ANTHROPIC_BASE_URL` und `ANTHROPIC_AUTH_TOKEN` eines Gateways mit Anthropic-kompatibler API in der Umgebung. Die Modelle stehen in `prompts/v1/params.json` unter `sets.small` und `sets.provenance`. Haiku läuft in D/E über den normalen Claude-Weg, also in einem eigenen Prozess ohne diese Variablen.
 
 ## Selbst ausprobieren im Browser
 

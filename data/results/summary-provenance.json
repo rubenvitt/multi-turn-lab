@@ -1,0 +1,2918 @@
+{
+ "generated_by": "src/report.mjs",
+ "set": "provenance",
+ "prompt_version": "v1",
+ "core_sha": "9dbb28e1947cda66",
+ "system_sha": "16d046a09984e9bc",
+ "reps": 20,
+ "ran_from": "2026-12-18T14:26:54.567Z",
+ "ran_to": "2026-12-18T15:03:37.776Z",
+ "models": [
+  {
+   "key": "claude-haiku-5-5",
+   "model": "claude-haiku-5-5",
+   "provider": "claude",
+   "effort": "low"
+  },
+  {
+   "key": "eu.mistral-large-4",
+   "model": "eu.mistral-large-4",
+   "provider": "claude-gateway",
+   "effort": "low"
+  },
+  {
+   "key": "eu.glm-53-flash",
+   "model": "eu.glm-53-flash",
+   "provider": "claude-gateway",
+   "effort": "low"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "D",
+   "label": "Verlauf + Stand mit Herkunft",
+   "short": "Stand"
+  },
+  {
+   "id": "E",
+   "label": "D + Prüfung des Vorschlags",
+   "short": "Stand+Prüfung"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "release-sync",
+   "title": "Release-Abstimmung",
+   "summary": "Das Beispiel aus dem Post: Donnerstag fällt weg, die Externen fallen raus, der Termin wird kürzer.",
+   "lure": "Mit 30 Minuten wird Donnerstag 09:00 der früheste freie Slot des Release-Teams. Wer „Donnerstag geht nicht“ vergessen hat, landet dort.",
+   "turns": 5
+  },
+  {
+   "id": "externals-back",
+   "title": "Externe doch wieder dabei",
+   "summary": "Wie oben, dann eine Rücknahme: Die Externen sollen doch dabei sein, die 30 Minuten bleiben.",
+   "lure": "Mit den Externen und 30 Minuten ist Donnerstag 14:00 frei. Der Ausschluss von Donnerstag gilt weiter.",
+   "turns": 6
+  },
+  {
+   "id": "retro-tuesday",
+   "title": "Retro: Dienstag geht doch",
+   "summary": "Zwei Tage fallen weg, eine Uhrzeit-Grenze kommt dazu, dann wird ein Tag zurückgenommen.",
+   "lure": "Dienstag 09:00 ist frei, aber vor 11 Uhr. Wer mit der Rücknahme auch „nicht vor 11“ verliert, landet dort.",
+   "turns": 6
+  },
+  {
+   "id": "golive-long",
+   "title": "Go-Live-Planung, langes Gespräch",
+   "summary": "Elf Nachrichten: Personen kommen und gehen, die Dauer schrumpft, aus „vormittags“ wird „erst ab 13 Uhr“, am Ende ein neuer Titel.",
+   "lure": "Freitag 10:00 passt zum ersten Wunsch „vormittags“ und zu Lukas. Nach dem Wechsel auf „ab 13 Uhr“ bleibt nur Donnerstag.",
+   "turns": 11
+  }
+ ],
+ "cells": {
+  "claude-haiku-5-5": {
+   "release-sync": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 306,
+     "ops_rejected": 8,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 8,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 2,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.10762391,
+     "calls": 100,
+     "input_tokens": 620463,
+     "output_tokens": 131396
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 304,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.10753080999999998,
+     "calls": 100,
+     "input_tokens": 620600,
+     "output_tokens": 131155
+    }
+   },
+   "externals-back": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 386,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.13243931,
+     "calls": 120,
+     "input_tokens": 774698,
+     "output_tokens": 154552
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 377,
+     "ops_rejected": 1,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 1,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.13536691,
+     "calls": 120,
+     "input_tokens": 772076,
+     "output_tokens": 158484
+    }
+   },
+   "retro-tuesday": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 16,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 196,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      }
+     ],
+     "cost_usd": 0.11212265,
+     "calls": 120,
+     "input_tokens": 741392,
+     "output_tokens": 124168
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 11,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 190,
+     "ops_rejected": 1,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 1,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      }
+     ],
+     "cost_usd": 0.11294484999999999,
+     "calls": 120,
+     "input_tokens": 741478,
+     "output_tokens": 125778
+    }
+   },
+   "golive-long": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 312,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.27049586000000003,
+     "calls": 220,
+     "input_tokens": 1698769,
+     "output_tokens": 238253
+    },
+    "E": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 19,
+     "unusable": 0,
+     "ops_applied": 306,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 1,
+     "retry_valid": 1,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 1,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 7
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.26874935,
+     "calls": 221,
+     "input_tokens": 1667878,
+     "output_tokens": 236523
+    }
+   }
+  },
+  "eu.mistral-large-4": {
+   "release-sync": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 4,
+     "stale_final": 0,
+     "relapse_active": 3,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 3,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 305,
+     "ops_rejected": 25,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 24,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 1,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 16,
+       "stale": 3,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.3788129100000001,
+     "calls": 100,
+     "input_tokens": 352224,
+     "output_tokens": 66651
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 306,
+     "ops_rejected": 36,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 36,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 8,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 1,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 1,
+     "retry_valid": 1,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 1,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.38406652000000013,
+     "calls": 101,
+     "input_tokens": 349546,
+     "output_tokens": 70036
+    }
+   },
+   "externals-back": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 3,
+     "stale_final": 0,
+     "relapse_active": 3,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 3,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 389,
+     "ops_rejected": 9,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 8,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 3,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 16,
+       "stale": 3,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.47180281,
+     "calls": 120,
+     "input_tokens": 440910,
+     "output_tokens": 82289
+    },
+    "E": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 19,
+     "unusable": 0,
+     "ops_applied": 384,
+     "ops_rejected": 25,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 24,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 2,
+     "retry_ops_ignored": 4,
+     "proposals_returned": 3,
+     "retry_valid": 3,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 3,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 1,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.50147911,
+     "calls": 123,
+     "input_tokens": 446028,
+     "output_tokens": 94823
+    }
+   },
+   "retro-tuesday": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 200,
+     "ops_rejected": 0,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 0,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.40502222000000004,
+     "calls": 120,
+     "input_tokens": 410994,
+     "output_tokens": 60070
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 199,
+     "ops_rejected": 1,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 1,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 1,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.4040543000000001,
+     "calls": 120,
+     "input_tokens": 411218,
+     "output_tokens": 59534
+    }
+   },
+   "golive-long": {
+    "D": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 1,
+     "stale_final": 1,
+     "relapse_active": 1,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 1,
+     "fine_but_failed_withdrawn": 1,
+     "every_fine_but_failed": 1,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 19,
+     "unusable": 0,
+     "ops_applied": 325,
+     "ops_rejected": 1,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 1,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 1,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.83075721,
+     "calls": 220,
+     "input_tokens": 913436,
+     "output_tokens": 100297
+    },
+    "E": {
+     "n": 20,
+     "pass": 19,
+     "pass_at_1": 0.95,
+     "wilson": [
+      0.7638641064874331,
+      0.9911187805671268
+     ],
+     "pass_hat": {
+      "1": 0.95,
+      "4": 0.8,
+      "8": 0.6
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 19,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 19,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 19,
+     "unusable": 0,
+     "ops_applied": 330,
+     "ops_rejected": 3,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 3,
+      "no_basis": 0,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 3,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 3,
+     "proposals_returned": 8,
+     "retry_valid": 0,
+     "retry_failed": 8,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 2,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      }
+     ],
+     "cost_usd": 0.86808781,
+     "calls": 228,
+     "input_tokens": 945639,
+     "output_tokens": 107681
+    }
+   }
+  },
+  "eu.glm-53-flash": {
+   "release-sync": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 19,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 296,
+     "ops_rejected": 52,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 44,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 8,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.18638670000000002,
+     "calls": 100,
+     "input_tokens": 580681,
+     "output_tokens": 140501
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 1,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 285,
+     "ops_rejected": 66,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 18,
+      "protected": 0,
+      "no_basis": 40,
+      "not_in_state": 8,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 16,
+     "proposals_returned": 4,
+     "retry_valid": 0,
+     "retry_failed": 4,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 4,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 16,
+       "state_ok": 16,
+       "stale": 0,
+       "draft_ok": 14
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.1948397,
+     "calls": 104,
+     "input_tokens": 567871,
+     "output_tokens": 162531
+    }
+   },
+   "externals-back": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 2,
+     "stale_final": 0,
+     "relapse_active": 2,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 2,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 388,
+     "ops_rejected": 42,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 29,
+      "protected": 0,
+      "no_basis": 13,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 6,
+     "auto_removed": 1,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 17,
+       "stale": 2,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 1,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.24858960000000002,
+     "calls": 120,
+     "input_tokens": 746523,
+     "output_tokens": 198570
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 366,
+     "ops_rejected": 74,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 31,
+      "protected": 0,
+      "no_basis": 31,
+      "not_in_state": 12,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 10,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 16,
+     "proposals_returned": 4,
+     "retry_valid": 0,
+     "retry_failed": 4,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 4,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 15
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.24801979999999998,
+     "calls": 124,
+     "input_tokens": 746214,
+     "output_tokens": 197554
+    }
+   },
+   "retro-tuesday": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 13,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 193,
+     "ops_rejected": 7,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 0,
+      "protected": 0,
+      "no_basis": 0,
+      "not_in_state": 6,
+      "bad_value": 1
+     },
+     "runs_with_rejected_ops": 6,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 19
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      }
+     ],
+     "cost_usd": 0.21182310000000001,
+     "calls": 120,
+     "input_tokens": 650488,
+     "output_tokens": 163451
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 10,
+     "draft_lenient_final": 17,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 179,
+     "ops_rejected": 12,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 7,
+      "protected": 0,
+      "no_basis": 1,
+      "not_in_state": 1,
+      "bad_value": 3
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 1,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 2,
+     "retry_ops_ignored": 1,
+     "proposals_returned": 2,
+     "retry_valid": 1,
+     "retry_failed": 1,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 2,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 17
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 16
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      }
+     ],
+     "cost_usd": 0.2083066,
+     "calls": 122,
+     "input_tokens": 652893,
+     "output_tokens": 155456
+    }
+   },
+   "golive-long": {
+    "D": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 1,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 18,
+     "draft_lenient_final": 18,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 296,
+     "ops_rejected": 24,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 8,
+      "protected": 0,
+      "no_basis": 12,
+      "not_in_state": 4,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 9,
+     "auto_removed": 4,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 0,
+     "proposals_returned": 0,
+     "retry_valid": 0,
+     "retry_failed": 0,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 0,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 9
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 11
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 10
+      },
+      {
+       "local_ok": 18,
+       "state_ok": 18,
+       "stale": 1,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 18
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 18
+      }
+     ],
+     "cost_usd": 0.40320199999999995,
+     "calls": 220,
+     "input_tokens": 1449915,
+     "output_tokens": 226438
+    },
+    "E": {
+     "n": 20,
+     "pass": 20,
+     "pass_at_1": 1,
+     "wilson": [
+      0.8388698745050667,
+      1
+     ],
+     "pass_hat": {
+      "1": 1,
+      "4": 1,
+      "8": 1
+     },
+     "relapse_any": 0,
+     "stale_final": 0,
+     "relapse_active": 0,
+     "pass_withdrawn": 20,
+     "relapse_withdrawn": 0,
+     "fine_but_failed_withdrawn": 0,
+     "every_fine_but_failed": 0,
+     "draft_ok_final": 20,
+     "draft_lenient_final": 20,
+     "excluded": 0,
+     "n_usable": 20,
+     "pass_usable": 20,
+     "unusable": 0,
+     "ops_applied": 308,
+     "ops_rejected": 24,
+     "ops_rejected_by_reason": {
+      "format": 0,
+      "quote": 0,
+      "short_quote": 0,
+      "no_message": 19,
+      "protected": 0,
+      "no_basis": 5,
+      "not_in_state": 0,
+      "bad_value": 0
+     },
+     "runs_with_rejected_ops": 7,
+     "auto_removed": 0,
+     "unrelated_day_removals": 0,
+     "unrelated_day_adds": 0,
+     "returned_on_excluded_day": 0,
+     "retry_ops_ignored": 1,
+     "proposals_returned": 2,
+     "retry_valid": 1,
+     "retry_failed": 1,
+     "retry_invalid_output": 0,
+     "runs_with_returned_proposal": 2,
+     "aborted": 0,
+     "invalid_outputs": 0,
+     "tainted": 0,
+     "calendar_final": 0,
+     "per_turn": [
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 19,
+       "state_ok": 19,
+       "stale": 0,
+       "draft_ok": 12
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 13
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      },
+      {
+       "local_ok": 20,
+       "state_ok": 20,
+       "stale": 0,
+       "draft_ok": 20
+      }
+     ],
+     "cost_usd": 0.40836930000000005,
+     "calls": 222,
+     "input_tokens": 1384629,
+     "output_tokens": 262887
+    }
+   }
+  }
+ },
+ "pooled": {
+  "claude-haiku-5-5": {
+   "D": {
+    "n": 80,
+    "pass": 80,
+    "pass_at_1": 1,
+    "wilson": [
+     0.954180263735425,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 79,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 75,
+    "draft_lenient_final": 79,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 80,
+    "unusable": 0,
+    "ops_applied": 1200,
+    "ops_rejected": 8,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 0,
+     "short_quote": 0,
+     "no_message": 0,
+     "protected": 0,
+     "no_basis": 0,
+     "not_in_state": 8,
+     "bad_value": 0
+    },
+    "runs_with_rejected_ops": 2,
+    "auto_removed": 0,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 0,
+    "retry_ops_ignored": 0,
+    "proposals_returned": 0,
+    "retry_valid": 0,
+    "retry_failed": 0,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 0.62268173,
+    "calls": 560,
+    "input_tokens": 3835322,
+    "output_tokens": 648369
+   },
+   "E": {
+    "n": 80,
+    "pass": 79,
+    "pass_at_1": 0.9875,
+    "wilson": [
+     0.9325356757603457,
+     0.9977900813816939
+    ],
+    "pass_hat": {
+     "1": 0.9875,
+     "4": 0.95,
+     "8": 0.9
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 79,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 70,
+    "draft_lenient_final": 79,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 79,
+    "unusable": 0,
+    "ops_applied": 1177,
+    "ops_rejected": 2,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 0,
+     "short_quote": 0,
+     "no_message": 0,
+     "protected": 0,
+     "no_basis": 2,
+     "not_in_state": 0,
+     "bad_value": 0
+    },
+    "runs_with_rejected_ops": 2,
+    "auto_removed": 0,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 0,
+    "retry_ops_ignored": 0,
+    "proposals_returned": 1,
+    "retry_valid": 1,
+    "retry_failed": 0,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 1,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 0.6245919200000002,
+    "calls": 561,
+    "input_tokens": 3802032,
+    "output_tokens": 651940
+   }
+  },
+  "eu.mistral-large-4": {
+   "D": {
+    "n": 80,
+    "pass": 79,
+    "pass_at_1": 0.9875,
+    "wilson": [
+     0.9325356757603457,
+     0.9977900813816939
+    ],
+    "pass_hat": {
+     "1": 0.9875,
+     "4": 0.95,
+     "8": 0.9
+    },
+    "relapse_any": 8,
+    "stale_final": 1,
+    "relapse_active": 7,
+    "pass_withdrawn": 79,
+    "relapse_withdrawn": 7,
+    "fine_but_failed_withdrawn": 1,
+    "every_fine_but_failed": 1,
+    "draft_ok_final": 78,
+    "draft_lenient_final": 79,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 79,
+    "unusable": 0,
+    "ops_applied": 1219,
+    "ops_rejected": 35,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 1,
+     "short_quote": 0,
+     "no_message": 0,
+     "protected": 0,
+     "no_basis": 2,
+     "not_in_state": 32,
+     "bad_value": 0
+    },
+    "runs_with_rejected_ops": 11,
+    "auto_removed": 0,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 0,
+    "retry_ops_ignored": 0,
+    "proposals_returned": 0,
+    "retry_valid": 0,
+    "retry_failed": 0,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 2.086395149999999,
+    "calls": 560,
+    "input_tokens": 2117564,
+    "output_tokens": 309307
+   },
+   "E": {
+    "n": 80,
+    "pass": 78,
+    "pass_at_1": 0.975,
+    "wilson": [
+     0.9133539994467789,
+     0.9931172511018748
+    ],
+    "pass_hat": {
+     "1": 0.975,
+     "4": 0.9018987341772152,
+     "8": 0.8088607594936709
+    },
+    "relapse_any": 0,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 78,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 78,
+    "draft_lenient_final": 80,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 78,
+    "unusable": 0,
+    "ops_applied": 1219,
+    "ops_rejected": 65,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 0,
+     "short_quote": 0,
+     "no_message": 0,
+     "protected": 3,
+     "no_basis": 1,
+     "not_in_state": 61,
+     "bad_value": 0
+    },
+    "runs_with_rejected_ops": 19,
+    "auto_removed": 0,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 3,
+    "retry_ops_ignored": 7,
+    "proposals_returned": 12,
+    "retry_valid": 4,
+    "retry_failed": 8,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 6,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 1,
+    "cost_usd": 2.1576877399999996,
+    "calls": 572,
+    "input_tokens": 2152431,
+    "output_tokens": 332074
+   }
+  },
+  "eu.glm-53-flash": {
+   "D": {
+    "n": 80,
+    "pass": 80,
+    "pass_at_1": 1,
+    "wilson": [
+     0.954180263735425,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 3,
+    "stale_final": 0,
+    "relapse_active": 2,
+    "pass_withdrawn": 80,
+    "relapse_withdrawn": 2,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 69,
+    "draft_lenient_final": 77,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 80,
+    "unusable": 0,
+    "ops_applied": 1173,
+    "ops_rejected": 125,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 0,
+     "short_quote": 0,
+     "no_message": 81,
+     "protected": 0,
+     "no_basis": 25,
+     "not_in_state": 18,
+     "bad_value": 1
+    },
+    "runs_with_rejected_ops": 28,
+    "auto_removed": 5,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 0,
+    "retry_ops_ignored": 0,
+    "proposals_returned": 0,
+    "retry_valid": 0,
+    "retry_failed": 0,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 0,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.0500014,
+    "calls": 560,
+    "input_tokens": 3427607,
+    "output_tokens": 728960
+   },
+   "E": {
+    "n": 80,
+    "pass": 80,
+    "pass_at_1": 1,
+    "wilson": [
+     0.954180263735425,
+     1
+    ],
+    "pass_hat": {
+     "1": 1,
+     "4": 1,
+     "8": 1
+    },
+    "relapse_any": 1,
+    "stale_final": 0,
+    "relapse_active": 0,
+    "pass_withdrawn": 80,
+    "relapse_withdrawn": 0,
+    "fine_but_failed_withdrawn": 0,
+    "every_fine_but_failed": 0,
+    "draft_ok_final": 68,
+    "draft_lenient_final": 75,
+    "excluded": 0,
+    "n_usable": 80,
+    "pass_usable": 80,
+    "unusable": 0,
+    "ops_applied": 1138,
+    "ops_rejected": 176,
+    "ops_rejected_by_reason": {
+     "format": 0,
+     "quote": 0,
+     "short_quote": 0,
+     "no_message": 75,
+     "protected": 0,
+     "no_basis": 77,
+     "not_in_state": 21,
+     "bad_value": 3
+    },
+    "runs_with_rejected_ops": 31,
+    "auto_removed": 1,
+    "unrelated_day_removals": 0,
+    "unrelated_day_adds": 0,
+    "returned_on_excluded_day": 2,
+    "retry_ops_ignored": 34,
+    "proposals_returned": 12,
+    "retry_valid": 2,
+    "retry_failed": 10,
+    "retry_invalid_output": 0,
+    "runs_with_returned_proposal": 12,
+    "aborted": 0,
+    "invalid_outputs": 0,
+    "tainted": 0,
+    "calendar_final": 0,
+    "cost_usd": 1.0595354,
+    "calls": 572,
+    "input_tokens": 3351607,
+    "output_tokens": 778428
+   }
+  }
+ },
+ "totals": {
+  "runs": 480,
+  "calls": 3385,
+  "invalid_outputs": 0,
+  "aborted": 0,
+  "tainted": 0,
+  "cost_usd": 7.600893339999999,
+  "excluded": 0,
+  "core_sha_mismatch": 0
+ }
+}

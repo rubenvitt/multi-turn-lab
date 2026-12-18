@@ -72,7 +72,7 @@
             <div><dt>C: beides</dt><dd>Verlauf und Entwurf zusammen.</dd></div>
             <div><dt>Einzelnachricht</dt><dd>Zur Kontrolle der ganze Endwunsch in einer Nachricht. Kann das Modell die Aufgabe überhaupt lösen?</dd></div>
           </dl>
-          <p class="finding"><strong>Das Ergebnis vorweg:</strong> Mit vollem Verlauf hat keines der drei Modelle einen Lauf verloren, im finalen Vorschlag ist die Karte nie auf Donnerstag zurückgesprungen. Gescheitert ist nur Claude Haiku 5.5, und zwar mit B, also mit dem Entwurf allein: 66 von 80 Läufen bestanden. Der Entwurf hielt Ergebnisse fest, aber nicht, woher sie kamen. Aus „mit dem Release-Team“ wurden vier Namen, und bei „nur intern“ kam Ben aus der QA dazu. Mit Verlauf und Entwurf zusammen (C) bestand Haiku alle 80. Der Vergleich darunter öffnet mit genau diesem Unterschied. Mehr in <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md">docs/findings.md</a>.</p>
+          <p class="finding"><strong>Das Ergebnis vorweg:</strong> Im Hauptlauf hat mit vollem Verlauf keines der drei Modelle einen Lauf verloren. Gescheitert ist nur Claude Haiku 5.5 mit B, dem Entwurf allein: 66 von 80 Läufen bestanden. Der Entwurf hielt Ergebnisse fest, aber nicht, woher sie kamen. Bei kleineren Modellen kommt das Fehlerbild auch mit vollem Verlauf vor: Mistral Large 4 landet in 5 von 80 Läufen am Ende wieder auf dem ausgeschlossenen Donnerstag, und ein selbst gepflegter Entwurf (B, C) macht es schlechter, nicht besser. In einem dritten Lauf führt die Anwendung den Stand, und das Modell schlägt nur Änderungen mit Herkunft vor (D). Damit bestehen Mistral 79 und GLM 5.3 Flash 80 von 80 Läufen, und kein finaler Vorschlag springt mehr auf Donnerstag zurück. Prüft die App zusätzlich jeden Vorschlag (E), wird es nicht besser: Meist blockierte sie richtige Vorschläge, weil der Stand veraltet war. Die beiden Zusatzläufe waren nicht vorab geplant und stehen unten getrennt. Der Vergleich darunter zeigt Läufe aus dem Hauptlauf. Mehr in <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md">docs/findings.md</a>.</p>
         </div>
       </section>
 
@@ -160,6 +160,31 @@
         <div class="section-head prose" style="margin-top: 1.25rem">
           <p>
             Hier kommt das Fehlerbild vor: Mistral Large 4 löst alles als Einzelnachricht, mit vollem Verlauf landet der finale Vorschlag in 5 von 80 Läufen wieder auf Donnerstag, jedes Mal nach „Erst mal nur intern, ohne die Externen“. Qwen und MiniMax scheitern schon an der Einzelnachricht oft, meist an belegten Personen. Einordnung und ein Transkript im <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md#zusatzlauf-kleinere-modelle">Befund</a>.
+          </p>
+        </div>
+
+        <div class="section-head prose" id="state-run">
+          <h3>Zusatzlauf: Stand in der Anwendung (D und E)</h3>
+          <p>
+            Ebenfalls nachträglich, aber vor dem Lauf festgehalten (Tag <code>prereg-v3</code>). <strong>D:</strong> voller Verlauf plus ein Stand, den die App führt. Das Modell schreibt ihn nicht neu, sondern schlägt Änderungen vor: Gesagtes mit wörtlichem Zitat aus Neles Nachricht, eigene Schlüsse mit Grundlage. Eine gesagte Vorgabe entfernt die App nur mit einem Zitat aus einer späteren Nachricht. <strong>E:</strong> D plus eine Prüfung des Vorschlags gegen die gesagten Vorgaben, mit einem zweiten Versuch. Gespräche und Bewertung wie oben.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Bestandene Läufe, über alle vier Gespräche (A bis C aus den Läufen oben)</caption>
+            <thead>
+              <tr><th scope="col">Modell</th><th scope="col">A: Voller Verlauf</th><th scope="col">B: Entwurf + letzte Nachricht</th><th scope="col">C: Verlauf + Entwurf</th><th scope="col">D: Verlauf + Stand</th><th scope="col">E: D + Prüfung</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Claude Haiku 5.5</th><td>80/80</td><td>66/80</td><td>80/80</td><td>80/80</td><td>79/80</td></tr>
+              <tr><th scope="row">Mistral Large 4</th><td>75/80</td><td>62/80</td><td>69/80</td><td>79/80</td><td>78/80</td></tr>
+              <tr><th scope="row">GLM 5.3 Flash</th><td>73/80</td><td>62/80</td><td>71/80</td><td>80/80</td><td>80/80</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-head prose" style="margin-top: 1.25rem">
+          <p>
+            Der Donnerstag-Ausschluss stand in allen 240 Läufen der beiden Release-Gespräche am Ende im Stand, kein Modell hat versucht, ihn zu entfernen. Wer den Stand nicht neu schreibt, verliert ihn nicht. Gegen A liegt D innerhalb der Wilson-Intervalle, gegen B und C deutlich darüber. E fing dreimal einen Donnerstag ab, aber von 25 zurückgewiesenen Vorschlägen waren 21 richtig: Eine Änderung des Modells war vorher an einem Formfehler gescheitert, und die App setzte den veralteten Stand durch. Einordnung im <a href="https://github.com/rubenvitt/multi-turn-lab/blob/main/docs/findings.md#zusatzlauf-stand-in-der-anwendung-de">Befund</a>.
           </p>
         </div>
       </section>
